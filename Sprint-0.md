@@ -186,4 +186,11 @@ PaneLingo podrá interactuar con los siguientes sistemas:
 | Product Owner | Persona responsable de definir la visión del producto, priorizar las funcionalidades y representar las necesidades de los usuarios. |
 
 
+## Sección 2. Determinación de necesidades
+
+### Requisitos funcionales
+
+
+### Análisis de la competencia
+
 
