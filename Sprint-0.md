@@ -209,11 +209,35 @@ El Product Owner explicará o demostrará cómo traduce actualmente una página 
 
 Los siguientes requisitos constituyen un resultado preliminar y deberán validarse con el Product Owner
 
-RF-01
-RF-01
+1. RF-01 El sistema debe permitir que el usuario cree una cuenta personal.
+2. RF-02 El sistema debe permitir iniciar y cerrar sesión.
+3. RF-03 El sistema debe permitir recuperar el acceso a una cuenta.
+4. RF-04 El usuario debe poder crear, editar y eliminar un álbum para cada cómic.
+5. RF-05 Cada álbum debe almacenar sus páginas, idiomas y progreso de traducción.
+6. RF-06 El usuario debe poder cargar imágenes completas de páginas de cómic.
+7. RF-07 El sistema debe detectar y extraer el texto presente en las imágenes mediante OCR.
+8. RF-08 El usuario debe poder revisar y corregir el texto detectado por el OCR.
+9. RF-09 El sistema debe generar una traducción asistida por IA considerando el contenido de la página.
+10. RF-10 El usuario debe poder editar y aprobar las traducciones generadas.
+11. RF-11 El sistema debe guardar el trabajo realizado y permitir continuarlo posteriormente.
+12. RF-12 El usuario debe poder consultar el progreso de cada álbum y página.
+13. RF-13 El usuario debe poder identificar sus proyectos en progreso y finalizados.
+14. RF-14 El sistema debe permitir exportar o descargar los resultados de la traducción.
+
 
 ### Análisis de la competencia
 
+Análisis realizado el 1 de agosto de 2026. Los precios pueden cambiar.
+
+| Aplicación | Empresa o proveedor | Costo | Factor diferenciador de PaneLingo |
+| --- | --- | --- | --- |
+| Ichigo Reader | Ichigo LLC | Prueba gratuita; plan Tier 1 por USD 5,99 mensuales y Tier 2 por USD 19,99 mensuales. Ofrece traducción mediante IA, OCR y carga de imágenes, PDF y ZIP. | PaneLingo se enfocará en guardar y organizar el trabajo por álbumes, permitiendo consultar el progreso y retomar traducciones pendientes. |
+| AI Manga Translator | Peter’s Lab | Versión gratuita; paquetes desde USD 0,01 por página y suscripciones desde USD 0,009 por página. Incluye detección de texto, OCR, traducción contextual y composición del texto traducido. | PaneLingo se plantea como un espacio permanente de trabajo donde el traductor pueda revisar, modificar, aprobar y administrar sus proyectos. |
+| ImageTrans | BasicCAT | Licencia personal por USD 10,99 y comercial por USD 299, ambas mediante pago único. Es una aplicación de escritorio para detectar, extraer, traducir, eliminar y reinsertar texto en imágenes. | PaneLingo será una plataforma web basada en cuentas personales, con acceso a los proyectos guardados y organización mediante álbumes desde diferentes dispositivos. |
+
+**Conclusión del análisis**
+
+PaneLingo se diferencia por combinar la traducción asistida de páginas de cómic con la gestión persistente del trabajo del usuario. Su propuesta central es permitir que cada persona organice sus cómics en álbumes, conserve su progreso y mantenga control sobre la revisión de los textos y traducciones.
 
 ## Sección 3. User Story Mapping y Backlog del producto
 
