@@ -194,3 +194,39 @@ PaneLingo podrá interactuar con los siguientes sistemas:
 ### Análisis de la competencia
 
 
+## Sección 3. User Story Mapping y Backlog del producto
+
+### Story mapping
+
+
+### Backlog
+
+
+
+### Sprint 1 planning
+
+
+# Diseño de la Arquitectura
+
+### Alcance
+
+
+### Dimensiones del sistema y Requisitos no funcionales
+
+
+### Modelado del dominio
+
+
+### Descripción de los componentes
+
+
+### Diagrama de componentes del sistema
+
+
+
+# Diseño de Interfaces
+
+### Prototipo
+
+
+### Prueba de prototipo
