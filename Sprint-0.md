@@ -209,20 +209,8 @@ El Product Owner explicará o demostrará cómo traduce actualmente una página 
 
 Los siguientes requisitos constituyen un resultado preliminar y deberán validarse con el Product Owner
 
-RF-01 El sistema debe permitir que el usuario cree una cuenta personal.
-RF-02 El sistema debe permitir iniciar y cerrar sesión.
-RF-03 El sistema debe permitir recuperar el acceso a una cuenta.
-RF-04 El usuario debe poder crear, editar y eliminar un álbum para cada cómic.
-RF-05 Cada álbum debe almacenar sus páginas, idiomas y progreso de traducción.
-RF-06 El usuario debe poder cargar imágenes completas de páginas de cómic.
-RF-07 El sistema debe detectar y extraer el texto presente en las imágenes mediante OCR.
-RF-08 El usuario debe poder revisar y corregir el texto detectado por el OCR.
-RF-09 El sistema debe generar una traducción asistida por IA considerando el contenido de la página.
-RF-10 El usuario debe poder editar y aprobar las traducciones generadas.
-RF-11 El sistema debe guardar el trabajo realizado y permitir continuarlo posteriormente.
-RF-12 El usuario debe poder consultar el progreso de cada álbum y página.
-RF-13 El usuario debe poder identificar sus proyectos en progreso y finalizados.
-RF-14 El sistema debe permitir exportar o descargar los resultados de la traducción.
+RF-01
+RF-01
 
 ### Análisis de la competencia
 
