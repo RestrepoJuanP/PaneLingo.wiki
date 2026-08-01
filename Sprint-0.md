@@ -23,27 +23,167 @@ PaneLingo es una plataforma web para la traducción asistida de cómics, mangas 
 
 ### Personas y roles del proyecto
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Integrante | Correo institucional | Rol | Responsabilidades
--- | -- | -- | --
-[Nombre del integrante] | [correo@institucion.edu] | Product Owner | Define la visión del producto, prioriza los requisitos y valida que la solución responda a las necesidades reales de los traductores.
-[Nombre del integrante] | [correo@institucion.edu] | Líder de proyecto / Scrum Master | Coordina las actividades, facilita la comunicación del equipo y realiza seguimiento al avance del proyecto.
-[Nombre del integrante] | [correo@institucion.edu] | Desarrollador frontend | Implementa la interfaz de usuario, el diseño responsivo y la interacción con álbumes, páginas y traducciones.
-[Nombre del integrante] | [correo@institucion.edu] | Desarrollador backend | Implementa la lógica de negocio, autenticación, almacenamiento, gestión de proyectos y comunicación con servicios externos.
-[Nombre del integrante] | [correo@institucion.edu] | Responsable de OCR e IA | Integra y evalúa los servicios de reconocimiento de texto y traducción asistida por inteligencia artificial.
-[Nombre del integrante] | [correo@institucion.edu] | Diseñador UX/UI | Diseña los flujos, prototipos y componentes visuales para que la aplicación sea intuitiva y eficiente.
-[Nombre del integrante] | [correo@institucion.edu] | QA / Pruebas | Diseña y ejecuta pruebas funcionales, de usabilidad, seguridad y rendimiento.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Integrante | Correo | Rol | Responsabilidades |
+| --- | --- | --- | --- |
+| Juan Sebastián Lopez | js.lopez.academic.2003@gmail.com | Product Owner | Define la visión del producto, prioriza los requisitos y valida que la solución responda a las necesidades reales de los traductores. |
+| Tomás Sepúlveda Franco | tsepulvedf@eafit.edu.co | Líder del proyecto/Scrum master | Coordina las actividades, facilita la comunicación del equipo y realiza seguimiento al avance del proyecto. |
+| Sebastian Salazar Henao | ssalazarh3@eafit.edu.co | Desarrollador frontend | Implementa la interfaz de usuario, el diseño responsivo y la interacción con álbumes, páginas y traducciones. |
+| Simon Mazo Gomez | smazog@eafit.edu.co | Desarrollador backend | Implementa la lógica de negocio, autenticación, almacenamiento, gestión de proyectos y comunicación con servicios externos. |
+| Andres Felipe Velez | afveleza@eafit.edu.co | Responsable de OCR e IA | Integra y evalúa los servicios de reconocimiento de texto y traducción asistida por inteligencia artificial. |
+| Juan Pablo Restrepo | jprestrep@eafit.edu.co | Diseñador UX/UI | Diseña los flujos, prototipos y componentes visuales para que la aplicación sea intuitiva y eficiente. |
+
+El Product Owner es un traductor e intérprete profesional independiente. Su experiencia permite validar los procesos del sistema desde la perspectiva de un usuario real del sector de la traducción.
+
 
 ### Público objetivo y contexto
 
+**Público objetivo principal**
+**Traductores profesionales independientes**
+
+Personas que trabajan como traductores freelance y necesitan reducir el tiempo empleado en transcribir, organizar y traducir páginas de cómics.
+
+Sus principales necesidades son:
+
+- Administrar varios proyectos.
+- Guardar y recuperar el trabajo en progreso.
+- Revisar las traducciones generadas automáticamente.
+- Mantener el control sobre la calidad final.
+- Mejorar su productividad y capacidad de entrega.
+
+**Público objetivo secundario**
+**Equipos pequeños de traducción y localización**
+
+Grupos que colaboran en la traducción, revisión y edición de cómics, mangas o webtoons. Necesitan centralizar la información y conocer el estado de cada página.
+
+**Creadores de contenido independientes**
+
+Autores o ilustradores que desean publicar sus obras en diferentes idiomas sin depender de procesos de localización complejos.
+
+**Editoriales pequeñas**
+
+Organizaciones que requieren una herramienta para agilizar las primeras etapas de traducción y revisión de sus publicaciones.
+
+**Estudiantes y aficionados**
+
+Usuarios interesados en traducir contenido visual con fines educativos, personales o colaborativos.
+
+**Contexto de uso**
+
+PaneLingo será utilizado principalmente desde navegadores web en computadores de escritorio y portátiles. También podrá consultarse desde tabletas o dispositivos móviles mediante una interfaz responsiva.
+
+El usuario podrá obtener las imágenes mediante:
+
+- Escáner.
+- Cámara fotográfica o teléfono móvil.
+- Capturas digitales.
+- Archivos proporcionados por autores o editoriales.
+
+**Sistemas de software relacionados**
+PaneLingo podrá interactuar con los siguientes sistemas:
+
+- Servicio externo de OCR.
+- Modelo o API de inteligencia artificial.
+- Servicio de autenticación.
+- Base de datos.
+- Almacenamiento de imágenes en la nube.
+- Servicio de notificaciones.
+- Plataforma de pagos, en una futura versión comercial.
+- Herramientas de exportación de imágenes o documentos.
+- Sistemas de hardware relacionados
+- Computador de escritorio o portátil.
+- Teléfono móvil o tableta.
+- Cámara digital.
+- Escáner.
+- Servidores o infraestructura en la nube.
+- Conexión a Internet.
+
+**Diagrama de contexto**
+
+<img width="1325" height="838" alt="image" src="https://github.com/user-attachments/assets/0212eb24-bc8d-4781-a9f0-0ef1e0ab14ec" />
 
 ### Descripción del proceso de interacción
 
+**Traductor profesional o freelance**
+
+1. El usuario crea una cuenta o inicia sesión.
+2. Accede a su panel principal.
+3. Crea un álbum para un nuevo cómic.
+4. Registra el título y los idiomas de origen y destino.
+5. Carga una o varias imágenes de páginas completas.
+6. PaneLingo analiza la calidad de las imágenes.
+7. El sistema detecta las regiones que contienen texto.
+8. El OCR extrae el texto de los globos y cuadros narrativos.
+9. El usuario revisa y corrige el texto detectado.
+10. La IA genera una traducción considerando el contexto disponible.
+11. El usuario modifica, aprueba o vuelve a generar cada traducción.
+12. El sistema guarda automáticamente los cambios.
+13. El usuario marca la página como revisada o finalizada.
+14. Cuando termina el álbum, exporta los resultados.
+
+**Creador independiente o editorial**
+
+1. Inicia sesión en la plataforma.
+2. Crea un álbum para una obra.
+3. Carga las páginas que desea localizar.
+4. Selecciona los idiomas correspondientes.
+5. Revisa los textos extraídos y las traducciones generadas.
+6. Realiza correcciones o solicita la participación de un traductor.
+7. Comprueba el estado general del álbum.
+8. Descarga o exporta el trabajo final.
+
+**Integrante de un equipo de localización**
+
+1. Accede a un proyecto compartido.
+2. Consulta las páginas que tiene asignadas.
+3. Revisa el texto detectado mediante OCR.
+4. Modifica o aprueba las traducciones.
+5. Añade comentarios o notas terminológicas.
+6. Cambia el estado de la página.
+7. El resto del equipo puede consultar el progreso actualizado.
+
+> La colaboración simultánea y la asignación de páginas pueden considerarse características de una versión posterior al producto mínimo viable.
+
+**Administrador del sistema**
+
+1. Accede al panel administrativo.
+2. Consulta el estado general de la plataforma.
+3. Gestiona usuarios y permisos.
+4. Revisa errores de procesamiento.
+5. Supervisa el consumo de OCR, IA y almacenamiento.
+6. Gestiona reportes o solicitudes de soporte.
+7. Configura límites y parámetros generales del sistema.
+
+**Flujo general de traducción**
+
+<img width="441" height="1250" alt="image" src="https://github.com/user-attachments/assets/dbbb8ae4-5106-4865-8680-68f22571fc4d" />
+
 
 ### Glosario de términos
+
+| Término | Definición | 
+| --- | --- | 
+| PaneLingo | Plataforma web para gestionar y realizar traducciones asistidas de cómics mediante OCR e inteligencia artificial.| 
+| OCR | Reconocimiento óptico de caracteres. Tecnología que identifica y extrae texto presente dentro de una imagen. | 
+| Inteligencia artificial | Tecnología empleada para analizar información y generar sugerencias de traducción a partir del texto extraído. | 
+| Traducción asistida | Traducción generada o apoyada por una herramienta automática, pero revisada y controlada por una persona. | 
+| Álbum | Espacio dentro de PaneLingo que agrupa las páginas y traducciones pertenecientes a un mismo cómic. | 
+| Página | Imagen completa de una página de cómic, manga o webtoon cargada en un álbum. | 
+| Panel o viñeta | Sección visual de una página que representa una escena o momento específico de la historia. | 
+| Globo de diálogo | Elemento gráfico que contiene las palabras pronunciadas o pensadas por un personaje. | 
+| Cuadro narrativo | Área de texto utilizada para narraciones, descripciones, cambios de tiempo o información contextual. | 
+| Región de texto | Zona de la imagen identificada por el sistema como contenedora de texto. | 
+| Orden de lectura | Secuencia en la que deben interpretarse los paneles y textos de una página. | 
+| Texto de origen | Texto original extraído de la página antes de realizar la traducción. | 
+| Texto de destino | Resultado traducido al idioma seleccionado por el usuario. | 
+| Idioma de origen | Idioma en el que se encuentra originalmente el contenido. |
+| Idioma de destino | Idioma al cual se traducirá el contenido. |
+| Confianza del OCR | Indicador que representa el nivel de certeza del sistema sobre el texto reconocido. |
+| Revisión humana | Verificación y corrección realizada por el usuario sobre los resultados generados automáticamente. |
+| Localización | Adaptación de una obra a otro idioma y contexto cultural, no limitada a una traducción literal. |
+| API | Interfaz que permite que PaneLingo se comunique con servicios externos, como OCR o modelos de IA. |
+| Producto mínimo viable — MVP | Primera versión funcional del producto que contiene las características esenciales para validar la solución con usuarios reales. |
+| Product Owner | Persona responsable de definir la visión del producto, priorizar las funcionalidades y representar las necesidades de los usuarios. |
+
+
+
