@@ -253,7 +253,7 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 # Diseño de la Arquitectura
 
-### Alcance
+## Alcance
 
 El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-14: gestión de cuenta (crear, iniciar/cerrar sesión, recuperar acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión/edición manual, guardado automático del progreso, consulta del estado de los proyectos y exportación de resultados.
 
@@ -268,7 +268,7 @@ Quedan fuera del alcance del MVP, y se consideran para versiones posteriores:
 
 El objetivo del MVP es validar, con el Product Owner y traductores reales, que el flujo "cargar página → OCR → traducción asistida → revisión → exportación" reduce el tiempo del proceso actual, antes de invertir en las funcionalidades colaborativas y comerciales de la solución completa.
 
-### Dimensiones del sistema y Requisitos no funcionales
+## Dimensiones del sistema y Requisitos no funcionales
 
 **Dimensiones esperadas (escenario MVP)**
 
@@ -300,7 +300,7 @@ Estas cifras corresponden a un MVP orientado a validar el producto con un grupo 
 - **Portabilidad**: aplicación 100% web, sin dependencias de sistema operativo, ejecutable en navegadores modernos.
 - **Interoperabilidad**: comunicación con servicios externos (OCR, IA) mediante adaptadores/API, de forma que el proveedor concreto pueda cambiarse sin afectar el resto del sistema.
 
-### Modelado del dominio
+## Modelado del dominio
 
 **Entidades principales**
 
@@ -380,7 +380,7 @@ classDiagram
     Album "1" --> "1" Idioma : idiomaDestino
 ```
 
-### Descripción de los componentes
+## Descripción de los componentes
 
 | Componente | Función | Tecnología propuesta |
 | --- | --- | --- |
@@ -396,7 +396,7 @@ classDiagram
 | **Servicio de Exportación** | Genera el archivo/paquete descargable con los textos traducidos aprobados por álbum o página. | Módulo dentro del backend |
 | **Panel administrativo (básico)** | Consulta de estado general de la plataforma y consumo de OCR/IA/almacenamiento. | Vista restringida dentro del mismo backend/frontend (rol administrador) |
 
-### Diagrama de componentes del sistema
+## Diagrama de componentes del sistema
 
 ```mermaid
 graph TD
@@ -435,14 +435,15 @@ La única excepción deliberada a ese monolito es el **procesamiento de OCR e IA
 El uso de **adaptadores** para OCR e IA (en vez de acoplar el backend directamente a un proveedor específico) responde al requisito de interoperabilidad: el equipo aún debe evaluar y comparar proveedores de OCR/IA (responsabilidad explícita del rol "Responsable de OCR e IA"), por lo que el proveedor concreto debe poder cambiarse sin reescribir la lógica de negocio.
 
 Finalmente, se separa el **almacenamiento de imágenes** (objetos grandes y binarios) de la **base de datos relacional** (datos estructurados: usuarios, álbumes, páginas, traducciones), siguiendo la práctica estándar de no almacenar archivos binarios pesados directamente en la base de datos, lo que mantiene las consultas del backend rápidas y el almacenamiento de imágenes económicamente escalable.
-### Diseño de Interfaces
 
-# Prototipo
+# Diseño de Interfaces
+
+## Prototipo
 
 En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación para verificar que el usuario comprenda y complete correctamente los flujos principales: iniciar sesión, crear un álbum, cargar una página de cómic, visualizar el texto detectado mediante OCR, revisar o editar la traducción generada, guardar el progreso y consultar proyectos en curso o finalizados. Se evaluó con el Product Owner si la navegación es intuitiva, si la información presentada es clara y si el diseño responde adecuadamente a las necesidades.
 
 
-# Prueba de prototipo
+## Prueba de prototipo
 
 ## Flujo de creación de cuenta e inicio de sesión.
 
