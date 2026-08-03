@@ -320,4 +320,6 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 ### Pantalla de edición de página con traducción previa con IA
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/ddcb8454-cb23-4583-92c5-736a66f7a462" />
 
+### Pantalla de revisión general del album
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/7724436e-573d-4567-8664-4198e83099fd" />
 
