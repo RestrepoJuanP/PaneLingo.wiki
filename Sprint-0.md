@@ -281,29 +281,43 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 ## Flujo de creación de cuenta e inicio de sesión.
 
 ### Pantalla de creación de cuenta
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/1a1ec07e-de7e-427f-85e4-2efa848151aa" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/1a1ec07e-de7e-427f-85e4-2efa848151aa" />
 
 ### Pantalla de inicio de sesión
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/f78532c1-9740-4adf-95e5-09148be62edc" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/f78532c1-9740-4adf-95e5-09148be62edc" />
 
 ### Pantalla de Menú Principal
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/833a70f6-c835-448f-ad3a-f9efedff45d8" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/833a70f6-c835-448f-ad3a-f9efedff45d8" />
 
-## Flujo de creación de album, visualización, eliminación de album
+## Flujo de creación de album y subida de páginas, visualización, eliminación de album
 
 ### Pantalla de Menú Principal
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/e735f024-d3d8-4d34-b7cc-977014fa1d92" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/e735f024-d3d8-4d34-b7cc-977014fa1d92" />
 
 ### Pantalla de creación de album
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/268a4102-cc5d-4879-8804-41e6bfd51c26" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/268a4102-cc5d-4879-8804-41e6bfd51c26" />
 
 ### Visualización de albumes 
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
 
 ### Visualización de páginas del album 
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/28dc50fd-6897-4f5f-8793-de23f4d99d7c" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/28dc50fd-6897-4f5f-8793-de23f4d99d7c" />
 
 ### Eliminación de album
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/ae02161a-4380-4823-88d9-f35f74968d87" />
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/ae02161a-4380-4823-88d9-f35f74968d87" />
+
+## Flujo de subida individual de páginas, revisión y edición de traducción y guardado de progreso 
+
+### Pantalla principal de subida y escaneo de páginas 
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/70c315b6-92aa-4c0b-b462-08dc8bcc2158" />
+
+### Pantalla de visualización de albumes 
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
+
+### Pantalla de visualización de información de album, páginas y progreso individual de cada una
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/39b93226-05fc-460c-a1b1-19a49d0e156a" />
+
+### Pantalla de edición de página con traducción previa con IA
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/ddcb8454-cb23-4583-92c5-736a66f7a462" />
 
 
