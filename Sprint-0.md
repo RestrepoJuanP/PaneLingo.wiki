@@ -289,7 +289,7 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 ### Pantalla de Menú Principal
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/833a70f6-c835-448f-ad3a-f9efedff45d8" />
 
-## Flujo de creación de album y subida de páginas, visualización, eliminación de album
+## Flujo de creación de album y subida de páginas, visualización y eliminación de album
 
 ### Pantalla de Menú Principal
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/e735f024-d3d8-4d34-b7cc-977014fa1d92" />
