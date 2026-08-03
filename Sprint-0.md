@@ -281,7 +281,7 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 ## Flujo de creación de cuenta e inicio de sesión.
 
 ### Pantalla de creación de cuenta
-<img width="1500" height="1000" alt="image" src="https://github.com/user-attachments/assets/1a1ec07e-de7e-427f-85e4-2efa848151aa" />
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/1a1ec07e-de7e-427f-85e4-2efa848151aa" />
 
 ### Pantalla de inicio de sesión
 <img width="2224" height="1504" alt="image" src="https://github.com/user-attachments/assets/f78532c1-9740-4adf-95e5-09148be62edc" />
