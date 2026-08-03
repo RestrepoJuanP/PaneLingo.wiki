@@ -255,20 +255,186 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 ### Alcance
 
+El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-14: gestión de cuenta (crear, iniciar/cerrar sesión, recuperar acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión/edición manual, guardado automático del progreso, consulta del estado de los proyectos y exportación de resultados.
+
+Quedan fuera del alcance del MVP, y se consideran para versiones posteriores:
+
+- Colaboración simultánea entre varios integrantes de un equipo y asignación de páginas (mencionado explícitamente en la Sección 1 como funcionalidad post-MVP).
+- Comentarios y notas terminológicas compartidas.
+- Integración con una plataforma de pagos.
+- Servicio de notificaciones (correo o push).
+- Panel administrativo completo (gestión avanzada de usuarios, reportes de soporte, configuración de límites); en el MVP se contempla como máximo una vista básica de monitoreo interno.
+- Reinserción automática del texto traducido dentro de la imagen (edición de imagen); el MVP exporta el texto traducido asociado a cada región, no una imagen recompuesta.
+
+El objetivo del MVP es validar, con el Product Owner y traductores reales, que el flujo "cargar página → OCR → traducción asistida → revisión → exportación" reduce el tiempo del proceso actual, antes de invertir en las funcionalidades colaborativas y comerciales de la solución completa.
 
 ### Dimensiones del sistema y Requisitos no funcionales
 
+**Dimensiones esperadas (escenario MVP)**
+
+| Dimensión | Estimación para el MVP |
+| --- | --- |
+| Usuarios registrados | 50 – 200 (traductores freelance, equipos pequeños y estudiantes) |
+| Usuarios concurrentes | 10 – 30 simultáneos |
+| Álbumes por usuario | 5 – 30 en promedio |
+| Páginas por álbum | 10 – 60 (típico de un capítulo de manga/webtoon) |
+| Peticiones API (CRUD, consultas) | Carga baja–moderada, del orden de pocas decenas de peticiones/segundo en hora pico |
+| Peticiones de OCR/IA | Procesos costosos y no instantáneos; se manejan como trabajos asíncronos, no como peticiones síncronas de alta frecuencia |
+| Tiempo de respuesta UI (CRUD, navegación) | < 300 ms percibido |
+| Tiempo de extracción OCR por página | Meta: < 10 s |
+| Tiempo de generación de traducción IA por página | Meta: < 8 s |
+| Tamaño promedio de imagen | 1–8 MB por página |
+
+Estas cifras corresponden a un MVP orientado a validar el producto con un grupo reducido de usuarios reales, no a un escenario de escala masiva; el diseño, sin embargo, evita decisiones que impidan escalar horizontalmente más adelante (ver justificación en el diagrama de componentes).
+
+**Otros requisitos no funcionales**
+
+- **Seguridad**: autenticación basada en tokens (JWT) con contraseñas cifradas (hash + salt); comunicación exclusivamente por HTTPS; control de acceso para que un usuario solo pueda ver/editar sus propios álbumes; las claves de los servicios externos de OCR e IA se manejan en el backend, nunca expuestas al cliente.
+- **Privacidad de datos**: las imágenes de páginas (que pueden ser obra inédita de autores) se almacenan de forma privada por usuario, sin acceso público por defecto.
+- **Disponibilidad**: meta de disponibilidad del 99% para el MVP (no es un sistema de misión crítica); se acepta una ventana de mantenimiento.
+- **Usabilidad**: flujo de revisión pensado para minimizar clics repetitivos (aprobar/editar por región de texto), guardado automático para no perder trabajo en curso.
+- **Accesibilidad**: cumplimiento base de pautas WCAG nivel AA en el frontend (contraste, navegación por teclado, textos alternativos en imágenes de interfaz).
+- **Usabilidad/Contexto de uso**: diseño responsivo, priorizando escritorio/portátil (uso principal) con soporte funcional en tablet/móvil.
+- **Escalabilidad**: separación de las tareas de OCR e IA en procesos asíncronos (colas de trabajo) para poder escalar esos workers de forma independiente del resto del backend si el volumen de páginas crece.
+- **Mantenibilidad**: arquitectura por capas y módulos con responsabilidades claras, para facilitar que el equipo (5 personas) pueda trabajar en paralelo sobre frontend, backend y el módulo de OCR/IA.
+- **Portabilidad**: aplicación 100% web, sin dependencias de sistema operativo, ejecutable en navegadores modernos.
+- **Interoperabilidad**: comunicación con servicios externos (OCR, IA) mediante adaptadores/API, de forma que el proveedor concreto pueda cambiarse sin afectar el resto del sistema.
 
 ### Modelado del dominio
 
+**Entidades principales**
+
+- **Usuario**: persona registrada en PaneLingo (traductor, creador, integrante de equipo o administrador). Tiene credenciales de acceso y es propietario de sus álbumes.
+- **Álbum**: agrupa las páginas y el progreso de traducción de un mismo cómic/manga/webtoon. Define idioma de origen, idioma de destino y estado general (en progreso / finalizado).
+- **Página**: imagen completa cargada en un álbum. Tiene un estado propio (pendiente, en revisión, revisada/finalizada) y contiene una o varias regiones de texto.
+- **RegionDeTexto**: zona de la imagen detectada como contenedora de texto (puede ser un globo de diálogo o un cuadro narrativo). Incluye texto de origen, texto de destino, confianza del OCR y estado de revisión humana.
+- **Traducción**: resultado generado por IA para una región de texto; puede ser editada y aprobada por el usuario; conserva relación con el texto de origen y el texto de destino final.
+- **Idioma**: catálogo de idiomas soportados, usado como idioma de origen o destino en un álbum.
+- **Exportación**: resultado descargable generado a partir de un álbum (o página) una vez que sus traducciones fueron revisadas/aprobadas.
+
+**Diagrama de clases (modelo de dominio)**
+
+```mermaid
+classDiagram
+    class Usuario {
+        +id
+        +nombre
+        +correo
+        +passwordHash
+        +rol
+    }
+
+    class Album {
+        +id
+        +titulo
+        +idiomaOrigen
+        +idiomaDestino
+        +estado
+        +fechaCreacion
+    }
+
+    class Pagina {
+        +id
+        +numero
+        +imagenUrl
+        +estado
+        +fechaActualizacion
+    }
+
+    class RegionDeTexto {
+        +id
+        +tipo
+        +coordenadas
+        +textoOrigen
+        +textoDestino
+        +confianzaOCR
+        +revisadaPorUsuario
+    }
+
+    class Traduccion {
+        +id
+        +textoGenerado
+        +textoAprobado
+        +estado
+        +fechaGeneracion
+    }
+
+    class Idioma {
+        +codigo
+        +nombre
+    }
+
+    class Exportacion {
+        +id
+        +formato
+        +fechaGeneracion
+        +url
+    }
+
+    Usuario "1" --> "0..*" Album : posee
+    Album "1" --> "1..*" Pagina : contiene
+    Pagina "1" --> "0..*" RegionDeTexto : contiene
+    RegionDeTexto "1" --> "0..1" Traduccion : genera
+    Album "1" --> "0..*" Exportacion : produce
+    Album "1" --> "1" Idioma : idiomaOrigen
+    Album "1" --> "1" Idioma : idiomaDestino
+```
 
 ### Descripción de los componentes
 
+| Componente | Función | Tecnología propuesta |
+| --- | --- | --- |
+| **Cliente Web (SPA)** | Interfaz de usuario: login, gestión de álbumes/páginas, visor de páginas con regiones de texto, editor de traducciones, panel de progreso. Diseño responsivo. | React (o Next.js) + TypeScript, Tailwind CSS |
+| **API Gateway / Backend de aplicación** | Expone la API REST consumida por el cliente; orquesta la lógica de negocio (álbumes, páginas, traducciones); valida autenticación y autorización en cada petición. | Node.js con Express o NestJS |
+| **Servicio de Autenticación** | Registro, inicio/cierre de sesión, recuperación de acceso; emisión y validación de tokens JWT; hash de contraseñas. | JWT + bcrypt (o proveedor externo tipo Firebase Auth/Auth0 si se prefiere no gestionarlo directamente) |
+| **Módulo de Álbumes y Páginas** | Lógica de negocio de creación/edición/eliminación de álbumes, carga de páginas, cálculo de progreso por álbum. | Módulo dentro del backend, capa de servicios/casos de uso |
+| **Adaptador de OCR** | Traduce las peticiones del sistema hacia un proveedor externo de OCR (o motor propio), normaliza el resultado (regiones + texto + confianza) al modelo de dominio de PaneLingo. | Adaptador/wrapper en backend sobre un servicio externo de OCR (p. ej. Google Cloud Vision) o motor propio |
+| **Adaptador de IA de traducción** | Envía el texto de origen (con contexto de la página) a un modelo/API de IA y recibe la propuesta de traducción. | Adaptador/wrapper en backend sobre un modelo/API de IA de lenguaje |
+| **Cola de trabajos (Job Queue)** | Ejecuta el OCR y la traducción IA como procesos asíncronos, evitando bloquear al usuario mientras se procesan páginas; permite reintentos y escalado independiente de estos workers. | Redis + BullMQ (o equivalente) |
+| **Base de datos relacional** | Persiste usuarios, álbumes, páginas, regiones de texto, traducciones y su estado. | PostgreSQL |
+| **Almacenamiento de imágenes** | Guarda las imágenes originales de las páginas cargadas, de forma privada por usuario. | Almacenamiento de objetos en la nube (p. ej. Amazon S3 / Google Cloud Storage) |
+| **Servicio de Exportación** | Genera el archivo/paquete descargable con los textos traducidos aprobados por álbum o página. | Módulo dentro del backend |
+| **Panel administrativo (básico)** | Consulta de estado general de la plataforma y consumo de OCR/IA/almacenamiento. | Vista restringida dentro del mismo backend/frontend (rol administrador) |
 
 ### Diagrama de componentes del sistema
 
+```mermaid
+graph TD
+    U[Usuario / Traductor] -->|HTTPS| FE[Cliente Web SPA<br/>React]
+    FE -->|REST API / JWT| GW[API Gateway / Backend<br/>Node.js]
 
+    GW --> AUTH[Servicio de Autenticación]
+    GW --> ALB[Módulo de Álbumes y Páginas]
+    GW --> EXP[Servicio de Exportación]
 
+    ALB --> DB[(Base de datos<br/>PostgreSQL)]
+    AUTH --> DB
+    EXP --> DB
+
+    ALB -->|encola trabajo| QUEUE[[Cola de trabajos<br/>Redis / BullMQ]]
+
+    QUEUE --> OCRW[Worker OCR]
+    QUEUE --> IAW[Worker Traducción IA]
+
+    OCRW --> OCR_EXT[(Servicio externo de OCR)]
+    IAW --> IA_EXT[(API / Modelo de IA)]
+
+    OCRW --> DB
+    IAW --> DB
+
+    ALB --> STORAGE[(Almacenamiento de imágenes<br/>S3 / Cloud Storage)]
+    FE -->|carga/lectura de imágenes| STORAGE
+```
+
+**Justificación del diseño**
+
+Se propone un **monolito modular** (un único backend desplegable, dividido internamente en módulos con responsabilidades claras: autenticación, álbumes/páginas, exportación) en lugar de microservicios independientes. Esta decisión responde a las dimensiones del sistema estimadas para el MVP (decenas de usuarios concurrentes, no miles) y al tamaño del equipo (cinco personas cubriendo frontend, backend y OCR/IA): un monolito modular reduce la complejidad operativa (un solo servicio para desplegar, monitorear y depurar) y acelera el desarrollo, sin cerrar la puerta a extraer módulos como servicios independientes más adelante si el volumen de usuarios lo justifica.
+
+La única excepción deliberada a ese monolito es el **procesamiento de OCR e IA mediante una cola de trabajos asíncrona**. Estas operaciones son las más costosas en tiempo (varios segundos por página) y dependen de servicios externos; ejecutarlas de forma síncrona dentro de la misma petición HTTP bloquearía al usuario y degradaría el tiempo de respuesta general definido como requisito no funcional. Separarlas en workers permite: (1) que el usuario siga navegando mientras su página se procesa, (2) reintentar automáticamente si el proveedor externo de OCR/IA falla, y (3) escalar horizontalmente solo esos workers si el volumen de páginas crece, sin necesidad de escalar todo el backend.
+
+El uso de **adaptadores** para OCR e IA (en vez de acoplar el backend directamente a un proveedor específico) responde al requisito de interoperabilidad: el equipo aún debe evaluar y comparar proveedores de OCR/IA (responsabilidad explícita del rol "Responsable de OCR e IA"), por lo que el proveedor concreto debe poder cambiarse sin reescribir la lógica de negocio.
+
+Finalmente, se separa el **almacenamiento de imágenes** (objetos grandes y binarios) de la **base de datos relacional** (datos estructurados: usuarios, álbumes, páginas, traducciones), siguiendo la práctica estándar de no almacenar archivos binarios pesados directamente en la base de datos, lo que mantiene las consultas del backend rápidas y el almacenamiento de imágenes económicamente escalable.
 ### Diseño de Interfaces
 
 # Prototipo
