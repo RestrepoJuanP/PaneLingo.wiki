@@ -269,41 +269,41 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 
 
-# Diseño de Interfaces
+### Diseño de Interfaces
 
-### Prototipo
+# Prototipo
 
 En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación para verificar que el usuario comprenda y complete correctamente los flujos principales: iniciar sesión, crear un álbum, cargar una página de cómic, visualizar el texto detectado mediante OCR, revisar o editar la traducción generada, guardar el progreso y consultar proyectos en curso o finalizados. Se evaluó con el Product Owner si la navegación es intuitiva, si la información presentada es clara y si el diseño responde adecuadamente a las necesidades.
 
 
-### Prueba de prototipo
+# Prueba de prototipo
 
 ## Flujo de creación de cuenta e inicio de sesión.
 
-# Pantalla de creación de cuenta
+### Pantalla de creación de cuenta
 <img width="2218" height="1500" alt="image" src="https://github.com/user-attachments/assets/1a1ec07e-de7e-427f-85e4-2efa848151aa" />
 
-# Pantalla de inicio de sesión
+### Pantalla de inicio de sesión
 <img width="2224" height="1504" alt="image" src="https://github.com/user-attachments/assets/f78532c1-9740-4adf-95e5-09148be62edc" />
 
-# Pantalla de Menú Principal
+### Pantalla de Menú Principal
 <img width="2222" height="1498" alt="image" src="https://github.com/user-attachments/assets/833a70f6-c835-448f-ad3a-f9efedff45d8" />
 
 ## Flujo de creación de album, visualización, eliminación de album
 
-# Pantalla de Menú Principal
+### Pantalla de Menú Principal
 <img width="2222" height="1498" alt="image" src="https://github.com/user-attachments/assets/e735f024-d3d8-4d34-b7cc-977014fa1d92" />
 
-# Pantalla de creación de album
+### Pantalla de creación de album
 <img width="2222" height="1504" alt="image" src="https://github.com/user-attachments/assets/268a4102-cc5d-4879-8804-41e6bfd51c26" />
 
-# Visualización de albumes 
+### Visualización de albumes 
 <img width="2220" height="1494" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
 
-# Visualización de páginas del album 
+### Visualización de páginas del album 
 <img width="2224" height="1498" alt="image" src="https://github.com/user-attachments/assets/28dc50fd-6897-4f5f-8793-de23f4d99d7c" />
 
-#Eliminación de album
+### Eliminación de album
 <img width="2228" height="1502" alt="image" src="https://github.com/user-attachments/assets/ae02161a-4380-4823-88d9-f35f74968d87" />
 
 
