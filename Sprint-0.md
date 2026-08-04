@@ -490,3 +490,9 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 ### Pantalla de revisión general del album
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/7724436e-573d-4567-8664-4198e83099fd" />
 
+## Acuerdos con el Prodcut Owner
+
+El product owner ha aceptado el diseño y el desarrollo teniendo en cuenta los siguientes elementos a mejorar:
+1. Permitir que el usuario decida si dejar la hoja en blanco, eliminando el texto de las burbujas o casillas correspondientes.
+2. Permitir cambiar las fuentes del texto e incluir nuevas fuentes si se dispone de la licencia correspondiente.
+
