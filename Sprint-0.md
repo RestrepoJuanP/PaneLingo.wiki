@@ -190,20 +190,47 @@ PaneLingo podrá interactuar con los siguientes sistemas:
 
 **Proceso de elicitación**
 
-Para identificar las principales necesidades de PaneLingo se utilizarán las siguientes técnicas:
+Para identificar las principales necesidades de PaneLingo se utilizamos la siguiente técnica:
 
 **Entrevista semiestructurada**
 
 Se realizará una entrevista con el Product Owner, quien es traductor e intérprete profesional independiente. Su objetivo será conocer cómo realiza actualmente la traducción de cómics, qué herramientas utiliza, cuáles son las actividades que consumen más tiempo y qué espera de PaneLingo.
 
-**Observación del proceso actual**
+### Resultados de la entrevista
 
-El Product Owner explicará o demostrará cómo traduce actualmente una página de cómic. Durante la observación se identificarán las tareas manuales, las herramientas empleadas, los problemas del reconocimiento de texto y la forma en que organiza sus proyectos.
+La entrevista fue realizada por el Scrum Master al Product Owner el día 8 de agosto de 2026, lo que se encuentra a continuación es la transcripción de dicha entrevista.
 
-| Técnica | Participantes | Fecha | Evidencia |
-| --- | --- | --- | --- |
-| Entrevista Semiestructurada | Product owner y scrum master | Fecha | Evidencia |
-| Observación del proceso de traducción | Product owner y scrum master | Fecha | Evidencia |
+**¿Cómo realiza actualmente la traducción de una página de cómic?**
+
+- Primero se debe obtener el script del comic, se coloca en una herramienta de texto con el texto original, y abajo la traducción que se realiza. Después se limpia la pagina cerciorándose que todo el texto del lenguaje original haya sido limpiado, cosas como SFX se pueden dejar dentro de las paginas en su idioma original a no ser que queramos hacer el esfuerzo. Como ultimo una vez que hayamos limpiado la pagina y hayamos hecho el script, con un programa colocamos  el texto ya traducido en el comic. 
+
+**¿Qué herramientas utiliza durante el proceso?**
+
+- Photoshop, Indesign, Illustrator para los titulos y caratulas,  DokiDokiDic / Yomininja para lenguajes asiaticos, Clip Studio Paint, Google Docs / Write / Word, Herramienta para propia para pegar scripts con mayor facilidad. 
+
+**¿Qué actividades requieren más tiempo?**
+
+- Depende de la persona, pero usualmente el control de calidad, la traducción son los que usualmente o la limpieza de paginas pueden tomar la mayoría de tiempo. 
+
+**¿Cómo organiza sus traducciones en progreso y finalizadas?**
+
+- Se colocan en diferentes carpetas. Los archivos del comic original van en una carpeta llamada "Raw". Usualmente guardo los archivos de Photoshop en una llamada "Cleaned". Guardo todo lo relacionado a SFX en png transparentes hechos en Clip Studio Paint en una carpeta llamada "SFX". El script se sube y se edita en Google Docs. Y el archivo InDesign e Illustrator van en una carpeta aparte llamada "InDesign". Por ultimo al exportar los archivos de InDesign con todo ya colocado se genera una carpeta con el nombre del comic. 
+
+**¿Qué errores encuentra al extraer texto de imágenes?**
+
+- Cuando es texto de un lenguaje que utiliza nuestra alfabeto rara vez presenta errores, principalmente estos problemas aparece cuando el comic es japones, chino o coreano, ya que le cuesta de vez en cuando obtener los caracteres y muchas veces imprime el texto en desorden.
+
+**¿Qué información debería conservar PaneLingo entre sesiones?**
+
+- Las paginas ya editadas, las fuentes de texto ya subidas por el usuario, la traducción y los cambios hechos en esta misma. 
+
+**¿Qué nivel de control necesita sobre la traducción generada por IA?**
+
+- El poder editar la traducción original, y pedir modificaciones si es posible en algunos textos para que esta se conecte mejor o suene mas natural dependiendo del contexto. 
+
+**¿Qué resultados espera descargar o exportar?**
+
+- Archivos PNG con la pagina ya completamente modificada, con su traducción y las paginas limpias del texto en su lenguaje original, con la resolución, y el formato de color correcto.
 
 ### Requisitos funcionales
 
