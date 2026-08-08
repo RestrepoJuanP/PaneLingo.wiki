@@ -243,6 +243,7 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 ### Story mapping
 
+Enlace al tablero en Miro: https://miro.com/app/board/uXjVHzh1o-s=/
 
 ### Backlog
 
@@ -250,6 +251,262 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 ### Sprint 1 planning
 
+Objetivo: habilitar el acceso del usuario, la creación/configuración de proyectos y la gestión inicial de páginas, incluyendo su carga y eliminación.
+
+Modelo de estimación por tallas: S = esfuerzo bajo, M = esfuerzo medio, L = esfuerzo alto y XL = esfuerzo muy alto. La talla expresa esfuerzo relativo considerando complejidad, incertidumbre y trabajo técnico.
+
+### US-01 - Crear cuenta de usuario
+
+Actividad: Gestionar acceso    |    Tarea: Crear cuenta
+
+Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo y gestionar mis proyectos de traducción.
+
+### Tareas propuestas para el Sprint 1
+
+- Diseñar e implementar el formulario de registro.
+- Validar los campos obligatorios y el formato de los datos ingresados.
+- Implementar la creación y persistencia de la cuenta de usuario.
+- Mostrar mensajes de confirmación o error según el resultado del registro.
+- Realizar pruebas funcionales del flujo de creación de cuenta.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede ingresar los datos requeridos para crear una cuenta personal.
+- El sistema valida que los campos obligatorios estén completos antes de crear la cuenta.
+- Si la información es válida, el sistema registra la cuenta y confirma que fue creada correctamente.
+- Si la creación de la cuenta falla, el sistema informa al usuario y no crea un registro incompleto.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Simon Mazo**
+
+### US-02 - Iniciar sesión
+
+Actividad: Gestionar acceso    |    Tarea: Iniciar sesión
+
+Como traductor, quiero iniciar sesión para acceder a mis álbumes y traducciones guardadas.
+
+### Tareas propuestas para el Sprint 1
+
+- Diseñar e implementar el formulario de inicio de sesión.
+- Validar las credenciales ingresadas por el usuario.
+- Implementar la creación de la sesión autenticada.
+- Redirigir al panel principal cuando el acceso sea válido.
+- Manejar los errores de autenticación y realizar pruebas funcionales.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede ingresar sus credenciales de acceso.
+- El sistema valida las credenciales antes de permitir el acceso.
+- Con credenciales válidas, el usuario accede a su panel principal.
+- Con credenciales inválidas, el sistema rechaza el acceso e informa al usuario.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Simon Mazo**
+
+### US-03 - Cerrar sesión
+
+Actividad: Gestionar acceso    |    Tarea: Cerrar sesión
+
+Como traductor, quiero cerrar sesión para proteger el acceso a mi información y proyectos.
+
+### Tareas propuestas para el Sprint 1
+
+- Agregar la opción de cerrar sesión en la interfaz.
+- Invalidar la sesión activa del usuario.
+- Restringir el acceso a vistas privadas después del cierre de sesión.
+- Redirigir al usuario a la pantalla de inicio de sesión.
+- Realizar pruebas del cierre de sesión.
+
+### Criterios de aceptación propuestos
+
+- El usuario autenticado dispone de una opción para cerrar sesión.
+- Al cerrar sesión, el sistema finaliza el acceso activo del usuario.
+- Después de cerrar sesión, las vistas privadas ya no pueden consultarse sin autenticación.
+- El sistema redirige al usuario a una pantalla pública o de inicio de sesión.
+
+**Estimación de esfuerzo: S (modelo de tallas)**
+
+**Responsable: Simon Mazo/Sebastian Salazar**
+
+### US-04 - Recuperar contraseña
+
+Actividad: Gestionar acceso    |    Tarea: Recuperar contraseña
+
+Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contraseña para poder continuar trabajando en mis proyectos.
+
+### Tareas propuestas para el Sprint 1
+
+Diseñar el flujo de recuperación de contraseña.
+
+- Permitir que el usuario solicite la recuperación desde la pantalla de autenticación.
+- Implementar la identificación de la cuenta y el mecanismo seguro de recuperación.
+- Permitir el establecimiento de una nueva contraseña.
+- Mostrar mensajes de confirmación o error y probar el flujo completo.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede iniciar el proceso de recuperación de acceso desde la pantalla de autenticación.
+- El sistema solicita la información necesaria para identificar la cuenta.
+- Si la cuenta puede ser identificada, el sistema permite completar el proceso de recuperación de acceso.
+- Al finalizar correctamente el proceso, el usuario puede volver a autenticarse con su cuenta.
+
+**Estimación de esfuerzo: L (modelo de tallas)**
+
+**Responsable: Simon Mazo**
+
+### US-05 - Crear álbum
+
+Actividad: Gestionar proyectos    |    Tarea: Crear álbum
+
+Como traductor, quiero crear un álbum para organizar las páginas pertenecientes a un mismo cómic, manga o webtoon.
+
+### Tareas propuestas para el Sprint 1
+
+- Diseñar e implementar el formulario de creación de álbum.
+- Implementar la estructura de datos necesaria para almacenar un álbum.
+- Asociar el álbum creado con el usuario autenticado.
+- Persistir la información del nuevo álbum.
+- Mostrar el álbum creado y realizar pruebas funcionales.
+
+### Criterios de aceptación propuestos
+
+- El usuario autenticado puede iniciar la creación de un nuevo álbum.
+- El sistema permite registrar la información requerida del álbum.
+- Al guardar correctamente, el nuevo álbum aparece asociado al usuario que lo creó.
+- El álbum creado queda disponible para agregar páginas y continuar el proceso de traducción.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Simon Mazo/Sebastian Salazar**
+
+### US-06 - Asignar título al álbum
+
+Actividad: Gestionar proyectos    |    Tarea: Configurar álbum
+
+Como traductor, quiero asignar un título a un álbum para identificar fácilmente mi proyecto de traducción.
+
+### Tareas propuestas para el Sprint 1
+
+- Agregar el campo de título al formulario del álbum.
+- Validar el valor ingresado para el título.
+- Guardar el título asociado al álbum.
+- Mostrar el título al consultar el proyecto.
+- Verificar que las modificaciones del título se persistan correctamente.
+
+### Criterios de aceptación propuestos
+
+- Durante la creación o edición de un álbum, el usuario puede definir su título.
+- El sistema almacena el título asociado al álbum correspondiente.
+- El título se muestra al usuario cuando consulta sus álbumes.
+- Si el título es modificado, el sistema refleja el cambio al volver a consultar el álbum.
+
+**Estimación de esfuerzo: S (modelo de tallas)**
+
+**Responsable: Sebastian Salazar**
+
+### US-07 - Configurar idiomas del álbum
+
+Actividad: Gestionar proyectos    |    Tarea: Configurar álbum
+
+Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de un álbum para definir cómo se realizará la traducción.
+
+### Tareas propuestas para el Sprint 1
+
+- Definir la lista inicial de idiomas disponibles.
+- Implementar los selectores de idioma de origen y destino.
+- Validar la selección de ambos idiomas.
+- Guardar la configuración de idiomas del álbum.
+- Recuperar la configuración al consultar el álbum y realizar pruebas.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede seleccionar un idioma de origen para el álbum.
+- El usuario puede seleccionar un idioma de destino para el álbum.
+- El sistema guarda ambos idiomas como parte de la configuración del álbum.
+- Los idiomas configurados están disponibles cuando se procesa y revisa la traducción del álbum.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Sebastian Salazar/Simon Mazo**
+
+### US-08 - Editar álbum
+
+Actividad: Gestionar proyectos    |    Tarea: Editar álbum
+
+Como traductor, quiero modificar la información de un álbum para mantener actualizados los datos de mi proyecto.
+
+### Tareas propuestas para el Sprint 1
+
+- Agregar una opción para editar un álbum propio.
+- Cargar en el formulario la información actual del álbum.
+- Permitir modificar los campos editables definidos.
+- Guardar los cambios o conservar la información anterior si se cancela.
+- Realizar pruebas de edición y persistencia.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede abrir un álbum propio y acceder a una opción de edición.
+- El sistema permite modificar la información editable definida para el álbum.
+- Al guardar los cambios, la información actualizada queda asociada al mismo álbum.
+- Si el usuario cancela la edición, el sistema conserva la información previa.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Sebastian Salazar/Simon Mazo**
+
+### US-09 - Cargar páginas
+
+Actividad: Gestionar páginas    |    Tarea: Cargar páginas
+
+Como traductor, quiero cargar imágenes completas de páginas de cómic para comenzar el proceso de extracción y traducción del contenido.
+
+### Tareas propuestas para el Sprint 1
+
+- Diseñar e implementar el componente para cargar páginas.
+- Permitir seleccionar una o varias imágenes.
+- Validar el tipo y las condiciones básicas de los archivos cargados.
+- Almacenar las imágenes y asociarlas con el álbum correspondiente.
+- Mostrar las páginas cargadas dentro del álbum.
+- Manejar errores de carga y realizar pruebas funcionales.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede seleccionar una o varias imágenes para cargarlas en un álbum.
+- Las imágenes cargadas quedan asociadas al álbum seleccionado.
+- El sistema muestra las páginas cargadas dentro del álbum.
+- Una página cargada queda disponible para iniciar su procesamiento de OCR.
+
+**Estimación de esfuerzo: L (modelo de tallas)**
+
+**Responsable: Simon Mazo**
+
+### US-10 - Eliminar imágenes de páginas
+
+Actividad: Gestionar páginas    |    Tarea: Eliminar páginas
+
+Como usuario, quiero eliminar imágenes completas de páginas de cómic para retirar del álbum las páginas que ya no necesito o que fueron cargadas por error.
+
+### Tareas propuestas para el Sprint 1
+
+- Agregar una opción para eliminar una página cargada desde el álbum.
+- Mostrar una confirmación antes de ejecutar la eliminación.
+- Implementar la eliminación del registro de la página y del archivo almacenado correspondiente.
+- Actualizar la visualización del álbum después de eliminar la página.
+- Manejar posibles errores de eliminación y realizar pruebas funcionales.
+
+### Criterios de aceptación propuestos
+
+- El usuario puede solicitar la eliminación de una página perteneciente a uno de sus álbumes.
+- El sistema identifica claramente la página que se eliminará y solicita confirmación antes de completar la acción.
+- Si el usuario confirma, la página deja de aparecer en el álbum y ya no queda disponible para su procesamiento.
+- Si el usuario cancela la acción, la página y su información se conservan sin cambios.
+- El usuario no puede eliminar páginas pertenecientes a álbumes de otras cuentas.
+
+**Estimación de esfuerzo: M (modelo de tallas)**
+
+**Responsable: Simon Mazo/Sebastian Salazar**
 
 # Diseño de la Arquitectura
 
