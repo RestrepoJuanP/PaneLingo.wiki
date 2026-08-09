@@ -303,7 +303,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 - Si la información es válida, el sistema registra la cuenta y confirma que fue creada correctamente.
 - Si la creación de la cuenta falla, el sistema informa al usuario y no crea un registro incompleto.
 
-**Estimación de esfuerzo: M (modelo de tallas)**
+**Estimación de esfuerzo: S (modelo de tallas)**
 
 **Responsable: Simon Mazo**
 
@@ -328,7 +328,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 - Con credenciales válidas, el usuario accede a su panel principal.
 - Con credenciales inválidas, el sistema rechaza el acceso e informa al usuario.
 
-**Estimación de esfuerzo: M (modelo de tallas)**
+**Estimación de esfuerzo: S (modelo de tallas)**
 
 **Responsable: Simon Mazo**
 
