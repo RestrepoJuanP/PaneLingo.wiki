@@ -729,6 +729,8 @@ En el mockup interactivo de PaneLingo se pueden realizar pruebas de aceptación 
 
 ## Prueba de prototipo
 
+A continuación se muestran diferentes flujos propuestos y probados en el desarrollo inicial. Adicional a esto, en el final enunciamos algunas apreciaciones realizadas por parte del product owner.
+
 ## Flujo de creación de cuenta e inicio de sesión.
 
 ### Pantalla de creación de cuenta
