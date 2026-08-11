@@ -270,7 +270,7 @@ PaneLingo se diferencia por combinar la traducción asistida de páginas de cóm
 
 ### Story mapping
 
-- Enlace al tablero en Miro: https://miro.com/app/board/uXjVHzh1o-s=/
+- Enlace al tablero en Miro: https://miro.com/app/board/uXjVHzh1o-s=/?share_link_id=482611323852
 
 ### Backlog
 
