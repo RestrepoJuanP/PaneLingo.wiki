@@ -172,3 +172,304 @@ El esquema del Caso de Negocio solicita explícitamente que la propuesta de valo
 
 De esta forma, las funcionalidades no se plantean de manera independiente: cada épica contribuye directamente a uno o varios atributos de la propuesta de valor, mientras que las historias de usuario descomponen dichos atributos en comportamientos concretos que pueden implementarse y validar.
 
+# Casos de prueba
+
+## 1. Objetivo
+
+Validar que las funcionalidades comprometidas para el Sprint 1 de PaneLingo cumplen con las historias de usuario y sus criterios de aceptación antes de ser consideradas terminadas.
+
+El alcance de las pruebas comprende:
+
+- Registro y acceso de usuarios.
+- Cierre y recuperación de sesión.
+- Creación y configuración de álbumes.
+- Edición de álbumes.
+- Carga de páginas.
+- Eliminación de páginas.
+
+## 2. Diseño de Casos de Prueba
+
+### 2.1 Convención utilizada
+
+Se utilizarán los siguientes identificadores:
+
+- HU: Historia de Usuario.
+- CA: Criterio de Aceptación.
+- CP: Caso de Prueba.
+- BUG: Error encontrado durante la ejecución.
+
+Ejemplo:
+
+HU-01 → CA-01.1 → CP-01.1 → BUG-001
+
+Los criterios de aceptación se redactan utilizando la estructura especificada por el documento maestro:
+
+Dado que... / Cuando... / Entonces...
+
+El backlog original ya define criterios verificables para las historias del Sprint 1. A continuación se reformulan para adaptarlos al formato solicitado.
+
+## 3. Criterios de aceptación y casos de prueba
+
+### HU-01 — Crear cuenta de usuario
+
+**Historia de usuario:**  
+Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo y gestionar mis proyectos.
+
+### Criterios de aceptación
+
+**CA-01.1:** Dado que un visitante se encuentra en el formulario de registro, cuando completa correctamente todos los campos obligatorios y confirma el registro, entonces el sistema debe crear su cuenta.
+
+**CA-01.2:** Dado que existen campos obligatorios incompletos o inválidos, cuando el usuario intenta registrarse, entonces el sistema debe impedir la creación de la cuenta e informar los errores.
+
+### CP-01.1 — Registro exitoso — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | El usuario no posee una cuenta con el correo utilizado. |
+| **Datos** | Nombre válido, correo válido y contraseña válida. |
+| **Pasos** | 1. Abrir registro. 2. Completar campos. 3. Presionar “Crear cuenta”. |
+| **Resultado esperado** | Se crea la cuenta y se muestra confirmación. |
+| **CA relacionado** | CA-01.1 |
+| **Estado** | Pendiente de ejecución |
+
+### CP-01.2 — Registro con datos incompletos — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario en pantalla de registro. |
+| **Datos** | Campo obligatorio vacío. |
+| **Pasos** | Completar parcialmente el formulario e intentar registrarse. |
+| **Resultado esperado** | No se crea la cuenta y se indican los campos que requieren corrección. |
+| **CA relacionado** | CA-01.2 |
+| **Estado** | Pendiente de ejecución |
+
+## HU-02 — Iniciar sesión
+
+**Historia de usuario:**  
+Como traductor, quiero iniciar sesión para acceder a mis álbumes y traducciones guardadas.
+
+### Criterios de aceptación
+
+**CA-02.1:** Dado que el usuario posee una cuenta válida, cuando introduce correctamente sus credenciales, entonces debe acceder al panel principal.
+
+**CA-02.2:** Dado que las credenciales son incorrectas, cuando intenta iniciar sesión, entonces el sistema debe rechazar el acceso e informar el error.
+
+### CP-02.1 — Inicio de sesión exitoso — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe una cuenta registrada. |
+| **Pasos** | Introducir correo y contraseña correctos y seleccionar “Iniciar sesión”. |
+| **Resultado esperado** | El usuario accede al panel principal. |
+| **CA relacionado** | CA-02.1 |
+| **Estado** | Pendiente |
+
+### CP-02.2 — Contraseña incorrecta — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe una cuenta registrada. |
+| **Pasos** | Introducir correo correcto y contraseña incorrecta. |
+| **Resultado esperado** | El acceso es rechazado y aparece un mensaje de error. |
+| **CA relacionado** | CA-02.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-03 — Cerrar sesión
+
+**Historia de usuario:**  
+Como traductor, quiero cerrar sesión para proteger el acceso a mi información y proyectos.
+
+### Criterios de aceptación
+
+**CA-03.1:** Dado que el usuario tiene una sesión activa, cuando selecciona cerrar sesión, entonces el sistema debe finalizarla y redirigirlo a una pantalla pública.
+
+**CA-03.2:** Dado que el usuario ya cerró sesión, cuando intenta acceder a una vista privada, entonces el sistema debe impedir el acceso.
+
+### CP-03.1 — Cierre correcto — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario autenticado. |
+| **Pasos** | Seleccionar “Cerrar sesión”. |
+| **Resultado esperado** | Sesión cerrada y redirección al inicio/login. |
+| **CA relacionado** | CA-03.1 |
+| **Estado** | Pendiente |
+
+### CP-03.2 — Acceso después de cerrar sesión — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario acaba de cerrar sesión. |
+| **Pasos** | Intentar abrir directamente una URL privada. |
+| **Resultado esperado** | El sistema bloquea el acceso y solicita autenticación. |
+| **CA relacionado** | CA-03.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-04 — Recuperar contraseña
+
+**Historia de usuario:**  
+Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contraseña para poder continuar trabajando en mis proyectos.
+
+### Criterios de aceptación
+
+**CA-04.1:** Dado que existe una cuenta asociada al usuario, cuando inicia correctamente el proceso de recuperación, entonces debe poder restablecer su acceso.
+
+**CA-04.2:** Dado que los datos suministrados no permiten identificar una cuenta, cuando se solicita recuperación, entonces el sistema no debe modificar ninguna contraseña.
+
+### CP-04.1 — Recuperación exitosa — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe la cuenta indicada. |
+| **Pasos** | Solicitar recuperación, completar el procedimiento y definir una nueva contraseña. |
+| **Resultado esperado** | La nueva contraseña permite iniciar sesión. |
+| **CA relacionado** | CA-04.1 |
+| **Estado** | Pendiente |
+
+### CP-04.2 — Cuenta inexistente — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | El correo ingresado no corresponde a una cuenta. |
+| **Pasos** | Solicitar recuperación utilizando ese correo. |
+| **Resultado esperado** | No se modifica ninguna cuenta y el sistema maneja correctamente la solicitud. |
+| **CA relacionado** | CA-04.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-05 — Crear álbum
+
+**Historia de usuario:**  
+Como traductor, quiero crear un álbum para organizar las páginas pertenecientes a un mismo cómic, manga o webtoon.
+
+### Criterios de aceptación
+
+**CA-05.1:** Dado que un usuario está autenticado, cuando registra correctamente la información requerida para un álbum, entonces el sistema debe crear el álbum y asociarlo a su cuenta.
+
+**CA-05.2:** Dado que falta información obligatoria del álbum, cuando intenta crearlo, entonces el sistema debe impedir la operación e indicar la información faltante.
+
+### CP-05.1 — Crear álbum correctamente — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario autenticado. |
+| **Pasos** | Seleccionar “Nuevo álbum”, completar datos y guardar. |
+| **Resultado esperado** | Se crea el álbum y queda disponible para agregar páginas. |
+| **CA relacionado** | CA-05.1 |
+| **Estado** | Pendiente |
+
+### CP-05.2 — Crear álbum incompleto — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario autenticado. |
+| **Pasos** | Dejar un dato obligatorio sin completar e intentar guardar. |
+| **Resultado esperado** | El álbum no se crea y se muestra validación. |
+| **CA relacionado** | CA-05.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-06 — Asignar título al álbum
+
+**Historia de usuario:**  
+Como traductor, quiero asignar un título a un álbum para identificar fácilmente mi proyecto de traducción.
+
+### Criterios de aceptación
+
+**CA-06.1:** Dado que el usuario crea o edita un álbum, cuando introduce un título válido y guarda, entonces este debe almacenarse y mostrarse asociado al álbum.
+
+**CA-06.2:** Dado que el título es obligatorio, cuando el usuario intenta guardar un título vacío, entonces el sistema debe impedir la operación.
+
+### CP-06.1 — Asignación correcta del título — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario creando o editando un álbum. |
+| **Pasos** | Escribir un título válido y guardar. |
+| **Resultado esperado** | El título aparece correctamente asociado al álbum. |
+| **CA relacionado** | CA-06.1 |
+| **Estado** | Pendiente |
+
+### CP-06.2 — Título vacío — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario creando/editando álbum. |
+| **Pasos** | Dejar título vacío e intentar guardar. |
+| **Resultado esperado** | El sistema solicita un título y no guarda información inválida. |
+| **CA relacionado** | CA-06.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-07 — Configurar idiomas del álbum
+
+**Historia de usuario:**  
+Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de un álbum para definir cómo se realizará la traducción.
+
+### Criterios de aceptación
+
+**CA-07.1:** Dado que el usuario configura un álbum, cuando selecciona los idiomas de origen y destino y guarda, entonces ambos deben quedar asociados al álbum.
+
+**CA-07.2:** Dado que falta uno de los idiomas requeridos, cuando se intenta guardar la configuración, entonces el sistema debe impedir guardar una configuración incompleta.
+
+### CP-07.1 — Configurar idiomas — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Álbum en creación o edición. |
+| **Pasos** | Seleccionar idioma origen, idioma destino y guardar. |
+| **Resultado esperado** | Ambos idiomas quedan almacenados. |
+| **CA relacionado** | CA-07.1 |
+| **Estado** | Pendiente |
+
+### CP-07.2 — Idioma faltante — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Álbum en configuración. |
+| **Pasos** | Seleccionar únicamente uno de los idiomas e intentar guardar. |
+| **Resultado esperado** | Se solicita completar la configuración. |
+| **CA relacionado** | CA-07.2 |
+| **Estado** | Pendiente |
+
+---
+
+## HU-08 — Editar álbum
+
+**Historia de usuario:**  
+Como traductor, quiero modificar la información de un álbum para mantener actualizados los datos de mi proyecto.
+
+### Criterios de aceptación
+
+**CA-08.1:** Dado que el usuario posee un álbum, cuando modifica información válida y guarda, entonces los nuevos valores deben persistir.
+
+**CA-08.2:** Dado que el usuario inició una edición, cuando selecciona cancelar, entonces el sistema debe conservar la información anterior.
+
+### CP-08.1 — Editar y guardar — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe un álbum perteneciente al usuario. |
+| **Pasos** | Abrir álbum, editar título o idiomas y guardar. |
+| **Resultado esperado** | Se muestran los nuevos valores al volver a consultar el álbum. |
+| **CA relacionado** | CA-08.1 |
+| **Estado** | Pendiente |
+
+### CP-08.2 — Cancelar edición — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe un álbum. |
+| **Pasos** | Modificar información y seleccionar “Cancelar”. |
+| **Resultado esperado** | Los cambios se descartan y se mantienen los valores anteriores. |
+| **CA relacionado** | CA-08.2 |
+| **Estado** | Pendiente |
+
+---
