@@ -40,5 +40,9 @@ Esta internacionalización también puede observarse en plataformas de distribuc
 
 El mercado ya contiene productos que resuelven diferentes partes del mismo problema:
 
-
+| Solución | Características relevantes | Modelo / precio actual | 
+| --- | --- | --- | 
+| Ichigo Reader | Traducción de manga, OCR para japonés, chino y coreano, traducción mediante extensión y carga de imágenes. | Prueba gratuita; Tier 1 USD 5,99/mes y Tier 2 USD 19,99/mes. | 
+| AI Manga Translator | OCR, detección automática de globos, traducción mediante IA, eliminación del texto y composición automática. | Desde USD 4,99 por 100 páginas; suscripción de 900 páginas por USD 12,90/mes. | 
+| ImageTrans | Herramienta especializada en imágenes y cómics con detección de texto, múltiples OCR, traducción, edición y exportación. | USD 10,99 para uso personal y USD 299 para uso comercial, pago único. | 
 
