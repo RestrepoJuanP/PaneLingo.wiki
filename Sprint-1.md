@@ -243,7 +243,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 | **CA relacionado** | CA-01.2 |
 | **Estado** | Pendiente de ejecución |
 
-## HU-02 — Iniciar sesión
+### HU-02 — Iniciar sesión
 
 **Historia de usuario:**  
 Como traductor, quiero iniciar sesión para acceder a mis álbumes y traducciones guardadas.
@@ -276,7 +276,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 
 ---
 
-## HU-03 — Cerrar sesión
+### HU-03 — Cerrar sesión
 
 **Historia de usuario:**  
 Como traductor, quiero cerrar sesión para proteger el acceso a mi información y proyectos.
@@ -309,7 +309,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 
 ---
 
-## HU-04 — Recuperar contraseña
+### HU-04 — Recuperar contraseña
 
 **Historia de usuario:**  
 Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contraseña para poder continuar trabajando en mis proyectos.
@@ -342,7 +342,7 @@ Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contrase
 
 ---
 
-## HU-05 — Crear álbum
+### HU-05 — Crear álbum
 
 **Historia de usuario:**  
 Como traductor, quiero crear un álbum para organizar las páginas pertenecientes a un mismo cómic, manga o webtoon.
@@ -375,7 +375,7 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 
 ---
 
-## HU-06 — Asignar título al álbum
+### HU-06 — Asignar título al álbum
 
 **Historia de usuario:**  
 Como traductor, quiero asignar un título a un álbum para identificar fácilmente mi proyecto de traducción.
@@ -408,7 +408,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 
 ---
 
-## HU-07 — Configurar idiomas del álbum
+### HU-07 — Configurar idiomas del álbum
 
 **Historia de usuario:**  
 Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de un álbum para definir cómo se realizará la traducción.
@@ -441,7 +441,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 
 ---
 
-## HU-08 — Editar álbum
+### HU-08 — Editar álbum
 
 **Historia de usuario:**  
 Como traductor, quiero modificar la información de un álbum para mantener actualizados los datos de mi proyecto.
@@ -471,5 +471,189 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 | **Resultado esperado** | Los cambios se descartan y se mantienen los valores anteriores. |
 | **CA relacionado** | CA-08.2 |
 | **Estado** | Pendiente |
+
+---
+
+### HU-09 — Cargar páginas
+
+**Historia de usuario:**  
+Como traductor, quiero cargar imágenes completas de páginas de cómic para comenzar el proceso de extracción y traducción del contenido.
+
+### Criterios de aceptación
+
+**CA-09.1:** Dado que el usuario está dentro de un álbum, cuando selecciona imágenes válidas y realiza la carga, entonces estas deben quedar asociadas y visibles en el álbum.
+
+**CA-09.2:** Dado que se intenta cargar un archivo no permitido o inválido, cuando el sistema procesa la solicitud, entonces debe rechazar el archivo e informar al usuario.
+
+### CP-09.1 — Carga de página válida — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario autenticado y álbum existente. |
+| **Datos** | Imagen válida, por ejemplo PNG/JPG según formatos implementados. |
+| **Pasos** | Abrir álbum, seleccionar “Cargar página”, seleccionar imagen y confirmar. |
+| **Resultado esperado** | La página aparece dentro del álbum. |
+| **CA relacionado** | CA-09.1 |
+| **Estado** | Pendiente |
+
+### CP-09.2 — Archivo no permitido — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Usuario dentro de un álbum. |
+| **Datos** | Archivo con formato no soportado. |
+| **Pasos** | Intentar cargar el archivo. |
+| **Resultado esperado** | El archivo no se almacena y se informa el motivo. |
+| **CA relacionado** | CA-09.2 |
+| **Estado** | Pendiente |
+
+---
+
+### HU-10 — Eliminar imágenes completas de páginas
+
+**Historia de usuario:**  
+Como usuario, quiero eliminar imágenes completas de páginas de cómic para retirar páginas que ya no necesito dentro de un álbum.
+
+### Criterios de aceptación
+
+**CA-10.1:** Dado que una página pertenece a un álbum del usuario, cuando solicita eliminarla y confirma la acción, entonces la página debe eliminarse del álbum.
+
+**CA-10.2:** Dado que el usuario inicia la eliminación, cuando cancela la confirmación, entonces la página debe permanecer sin cambios.
+
+### CP-10.1 — Eliminar página — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | El álbum contiene al menos una página. |
+| **Pasos** | Seleccionar página, elegir “Eliminar” y confirmar. |
+| **Resultado esperado** | La página deja de aparecer en el álbum. |
+| **CA relacionado** | CA-10.1 |
+| **Estado** | Pendiente |
+
+### CP-10.2 — Cancelar eliminación — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | El álbum contiene una página. |
+| **Pasos** | Solicitar eliminación y seleccionar “Cancelar”. |
+| **Resultado esperado** | La imagen permanece dentro del álbum. |
+| **CA relacionado** | CA-10.2 |
+| **Estado** | Pendiente |
+
+---
+
+## 4. Resumen del diseño
+
+| HU | Funcionalidad | Happy Path | Flujo alternativo |
+|---|---|---|---|
+| HU-01 | Crear cuenta | CP-01.1 | CP-01.2 |
+| HU-02 | Iniciar sesión | CP-02.1 | CP-02.2 |
+| HU-03 | Cerrar sesión | CP-03.1 | CP-03.2 |
+| HU-04 | Recuperar contraseña | CP-04.1 | CP-04.2 |
+| HU-05 | Crear álbum | CP-05.1 | CP-05.2 |
+| HU-06 | Asignar título | CP-06.1 | CP-06.2 |
+| HU-07 | Configurar idiomas | CP-07.1 | CP-07.2 |
+| HU-08 | Editar álbum | CP-08.1 | CP-08.2 |
+| HU-09 | Cargar páginas | CP-09.1 | CP-09.2 |
+| HU-10 | Eliminar página | CP-10.1 | CP-10.2 |
+| **Total** | **10 historias** | **10 CP** | **10 CP** |
+
+Se diseñan inicialmente **20 casos de prueba**, correspondientes a un *happy path* y un flujo alternativo por cada historia de usuario del Sprint 1.
+
+---
+## 5. Ejecución de las Pruebas y Reporte de Errores
+
+### 5.1 Procedimiento de ejecución
+
+Para cada caso de prueba, el integrante responsable deberá:
+
+1. Preparar las precondiciones indicadas.
+2. Ejecutar exactamente los pasos definidos.
+3. Comparar el resultado obtenido con el resultado esperado.
+4. Clasificar la prueba como **Aprobada**, **Fallida** o **Bloqueada**.
+5. Adjuntar evidencia de la ejecución.
+6. Si falla, registrar un bug.
+7. Asociar el bug con el caso de prueba y la historia de usuario correspondientes.
+
+**Estados propuestos**
+
+| Estado | Significado |
+|---|---|
+| **Pendiente** | Todavía no se ha ejecutado. |
+| **Aprobada** | El resultado real coincide con el esperado. |
+| **Fallida** | El resultado real no coincide con el esperado. |
+| **Bloqueada** | No puede ejecutarse debido a otra funcionalidad o error. |
+
+### 5.2 Registro de ejecución
+
+| CP | Estado | Fecha | Responsable | Evidencia | Bug |
+|---|---|---|---|---|---|
+| CP-01.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-01.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-02.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-02.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-03.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-03.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-04.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-04.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-05.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-05.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-06.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-06.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-07.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-07.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-08.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-08.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-09.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-09.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP-10.1 | Pendiente | — | `[Nombre]` | — | — |
+| CP-10.2 | Pendiente | — | `[Nombre]` | — | — |
+
+## 6. Conexión HU–CA–CP–Errores
+
+Para garantizar la trazabilidad, cada caso de prueba debe estar relacionado con un criterio de aceptación y una historia de usuario. En caso de fallo, el bug correspondiente deberá conservar esta misma relación.
+
+### 6.1 Matriz de trazabilidad
+
+| Historia | Criterio | Caso de prueba | Tipo | Bug si falla |
+|---|---|---|---|---|
+| HU-01 | CA-01.1 | CP-01.1 | Happy Path | BUG-XXX |
+| HU-01 | CA-01.2 | CP-01.2 | Alternativo | BUG-XXX |
+| HU-02 | CA-02.1 | CP-02.1 | Happy Path | BUG-XXX |
+| HU-02 | CA-02.2 | CP-02.2 | Alternativo | BUG-XXX |
+| HU-03 | CA-03.1 | CP-03.1 | Happy Path | BUG-XXX |
+| HU-03 | CA-03.2 | CP-03.2 | Alternativo | BUG-XXX |
+| HU-04 | CA-04.1 | CP-04.1 | Happy Path | BUG-XXX |
+| HU-04 | CA-04.2 | CP-04.2 | Alternativo | BUG-XXX |
+| HU-05 | CA-05.1 | CP-05.1 | Happy Path | BUG-XXX |
+| HU-05 | CA-05.2 | CP-05.2 | Alternativo | BUG-XXX |
+| HU-06 | CA-06.1 | CP-06.1 | Happy Path | BUG-XXX |
+| HU-06 | CA-06.2 | CP-06.2 | Alternativo | BUG-XXX |
+| HU-07 | CA-07.1 | CP-07.1 | Happy Path | BUG-XXX |
+| HU-07 | CA-07.2 | CP-07.2 | Alternativo | BUG-XXX |
+| HU-08 | CA-08.1 | CP-08.1 | Happy Path | BUG-XXX |
+| HU-08 | CA-08.2 | CP-08.2 | Alternativo | BUG-XXX |
+| HU-09 | CA-09.1 | CP-09.1 | Happy Path | BUG-XXX |
+| HU-09 | CA-09.2 | CP-09.2 | Alternativo | BUG-XXX |
+| HU-10 | CA-10.1 | CP-10.1 | Happy Path | BUG-XXX |
+| HU-10 | CA-10.2 | CP-10.2 | Alternativo | BUG-XXX |
+
+El flujo de trazabilidad utilizado será:
+
+```text
+Historia de Usuario
+        ↓
+Criterio de Aceptación
+        ↓
+Caso de Prueba
+        ↓
+Ejecución
+        ↓
+Bug (si falla)
+        ↓
+Corrección
+        ↓
+Reejecución
+```
 
 ---
