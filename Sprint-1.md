@@ -25,3 +25,16 @@ Aunque el producto parte de las necesidades de un traductor profesional independ
 La misión y visión se relacionan directamente con PaneLingo porque la solución no busca reemplazar al traductor, sino asistirlo y centralizar su trabajo. El OCR disminuye la necesidad de transcripción manual, la IA proporciona una propuesta inicial de traducción y las herramientas de organización permiten conservar y continuar los proyectos.
 
 A largo plazo, esta estructura también permite que PaneLingo evolucione desde una herramienta utilizada por traductores individuales hacia una plataforma capaz de apoyar procesos más amplios de localización.
+
+## Sección 2. Análisis del Mercado
+
+### 2.1 Investigación de Mercado
+
+PaneLingo se encuentra en la intersección de tres áreas: traducción asistida por inteligencia artificial, reconocimiento de texto mediante OCR y distribución/localización de cómics digitales.
+
+Existe un mercado internacional considerable para el contenido gráfico digital. La Korea Creative Content Agency reportó que la industria surcoreana de webtoons alcanzó aproximadamente 2,285.6 mil millones de wones en ingresos durante 2024, un crecimiento del 4,4 % frente al año anterior. Además, las exportaciones se distribuyeron principalmente entre Japón, Norteamérica, China, Sudeste Asiático y Europa, evidenciando la necesidad de distribuir contenido entre mercados que utilizan diferentes idiomas.
+
+Esta internacionalización también puede observarse en plataformas de distribución. WEBTOON Entertainment reporta actualmente alrededor de 155 millones de usuarios activos mensuales, más de 27 millones de creadores y presencia en más de 150 países. Estos datos no representan directamente el mercado de PaneLingo, pero sí muestran la escala internacional del ecosistema de historias gráficas digitales en el cual pueden existir necesidades de traducción y localización.
+
+
+
