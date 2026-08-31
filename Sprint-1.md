@@ -36,5 +36,9 @@ Existe un mercado internacional considerable para el contenido gráfico digital.
 
 Esta internacionalización también puede observarse en plataformas de distribución. WEBTOON Entertainment reporta actualmente alrededor de 155 millones de usuarios activos mensuales, más de 27 millones de creadores y presencia en más de 150 países. Estos datos no representan directamente el mercado de PaneLingo, pero sí muestran la escala internacional del ecosistema de historias gráficas digitales en el cual pueden existir necesidades de traducción y localización.
 
+### Soluciones existentes
+
+El mercado ya contiene productos que resuelven diferentes partes del mismo problema:
+
 
 
