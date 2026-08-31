@@ -63,3 +63,112 @@ https://ichigoreader.com/subscription?utm_source
 
 - AI Manga Translator e ImageTrans: características, alcance y precios de alternativas especializadas.
 https://ai-manga-translator.com/es/pricing
+
+### 2.2 Segmentación del Mercado
+
+Se identifican inicialmente cuatro segmentos potenciales:
+
+| Segmento | Necesidades principales | 
+| --- | --- | 
+| Traductores profesionales freelance | Reducir tareas repetitivas, organizar varios proyectos, conservar avances y mantener control sobre la calidad de la traducción. | 
+| Pequeños equipos de traducción/localización | Centralizar páginas y traducciones, mantener consistencia y conocer el estado del trabajo. | 
+| Creadores y pequeñas editoriales | Llevar sus obras a otros idiomas mediante un proceso más accesible y organizado. | 
+| Estudiantes y aficionados | Traducir contenido gráfico mediante una herramienta sencilla que combine OCR y traducción asistida. | 
+
+### Segmento prioritario
+
+Durante las primeras etapas del producto, el segmento prioritario será el de traductores profesionales independientes.
+
+La elección se fundamenta principalmente en que el Product Owner de PaneLingo pertenece directamente a este segmento, permitiendo validar el producto con experiencia profesional real y observar si las funcionalidades propuestas responden efectivamente a las necesidades del proceso de traducción.
+
+Los demás segmentos representan oportunidades posteriores de expansión y deberán ser validados independientemente antes de considerarse mercados objetivo consolidados.
+
+### 2.3 Clientes Objetivo
+
+**Cliente objetivo principal: traductor freelance**
+
+El cliente inicial de PaneLingo es un profesional que realiza trabajos de traducción de manera independiente y que necesita administrar su tiempo y proyectos eficientemente.
+
+Entre sus comportamientos y preferencias relevantes se encuentran:
+
+- Trabaja con varios archivos y recursos digitales durante un proyecto.
+- Necesita poder detener y continuar su trabajo sin perder avances.
+- Valora la automatización cuando reduce tareas mecánicas.
+- Necesita revisar y modificar las traducciones antes de considerarlas terminadas.
+- Requiere mantener sus proyectos organizados independientemente.
+- Busca reducir el tiempo dedicado a transcribir manualmente textos presentes en imágenes.
+- Prefiere que la inteligencia artificial actúe como herramienta de asistencia y no como sustitución de su criterio profesional.
+
+**Cliente objetivo secundario**
+
+Como expansión futura se contemplan pequeños equipos de localización, traductores especializados en manga/webtoon, creadores independientes y pequeñas editoriales que necesiten realizar traducciones sin construir una infraestructura propia para OCR, almacenamiento y procesamiento mediante IA.
+
+Una de las hipótesis de negocio a validar durante el desarrollo será determinar cuáles de estos grupos muestran una mayor disposición real a utilizar y eventualmente pagar por PaneLingo.
+
+## Sección 3. Producto o Servicio
+
+### 3.1 Descripción del Producto / Servicio
+
+PaneLingo es una aplicación web especializada en la gestión y traducción asistida de cómics, manga y webtoons.
+
+El producto centraliza las principales etapas del proceso dentro de una cuenta personal. Entre las funcionalidades planteadas se encuentran:
+
+- Creación e inicio de sesión de usuarios.
+- Organización de cada cómic mediante álbumes independientes.
+- Configuración de idiomas de origen y destino.
+- Carga y administración de imágenes completas de páginas.
+- Detección de regiones que contienen texto.
+- Extracción del texto mediante OCR.
+- Corrección manual del texto reconocido.
+- Generación de propuestas de traducción mediante IA.
+- Revisión, edición y aprobación humana de las traducciones.
+- Almacenamiento y recuperación del progreso.
+- Consulta del estado de páginas y proyectos.
+- Exportación de los resultados.
+
+El uso de la imagen completa de la página busca proporcionar mayor contexto durante el procesamiento, en lugar de trabajar exclusivamente con frases aisladas.
+
+El MVP se desarrolla progresivamente. El Sprint 1 se concentra en la base del sistema: acceso del usuario, creación y configuración de álbumes y administración inicial de páginas; el procesamiento OCR y la traducción asistida se incorporan en etapas posteriores del backlog. Las historias existentes ya reflejan esta progresión funcional.
+
+**Problema que resuelve**
+
+PaneLingo reduce la fragmentación ocasionada por utilizar varias aplicaciones independientes para organizar archivos, extraer texto, traducir y registrar el progreso.
+
+En lugar de trasladar constantemente información entre herramientas, el usuario podrá gestionar el proceso desde un proyecto persistente asociado a su cuenta.
+
+### 3.2 Propuesta de Valor
+
+**Propuesta de valor principal**
+
+- PaneLingo permite a traductores de cómics centralizar la extracción, traducción, revisión y gestión de sus proyectos en una sola plataforma, utilizando OCR e IA para reducir trabajo repetitivo mientras el profesional conserva el control sobre el resultado final.
+
+Los principales beneficios para el cliente son:
+
+**Mayor eficiencia:** automatización de actividades como la detección y extracción inicial del texto.
+
+**Organización:** cada obra dispone de su propio álbum, páginas y estado de progreso.
+
+**Continuidad:** los proyectos pueden guardarse y retomarse posteriormente.
+
+**Control profesional:** el traductor puede revisar y modificar tanto el OCR como la traducción generada.
+
+**Contexto:** el procesamiento parte de imágenes completas de páginas para disponer de más información que una frase aislada.
+
+**Centralización:** las diferentes etapas del flujo se realizan desde una misma plataforma.
+
+**Relación entre la propuesta de valor y las épicas**
+
+El esquema del Caso de Negocio solicita explícitamente que la propuesta de valor se encuentre conectada con las épicas y alineada con las historias de usuario. En PaneLingo esta relación puede documentarse así:
+
+| Atributo de valor | Épica relacionada | Cómo aporta valor | 
+| --- | --- | --- | 
+| Acceso persistente | EP-01 Gestión de acceso y cuenta | Permite conservar el trabajo dentro de una cuenta personal. | 
+| Organización | EP-02 Gestión de álbumes y proyectos | Separa y administra cada obra como un proyecto independiente. | 
+| Manejo del contenido | EP-03 Gestión de páginas | Centraliza las imágenes que serán traducidas. | 
+| Reducción de transcripción manual | EP-04 Extracción y revisión mediante OCR | Detecta y extrae automáticamente texto de las páginas. | 
+| Aceleración de la traducción | EP-05 Traducción asistida y revisión | Genera propuestas mediante IA manteniendo la revisión humana. | 
+| Continuidad del trabajo | EP-06 Gestión del progreso | Guarda los avances y permite continuar posteriormente. | 
+| Utilización del resultado | EP-07 Finalización y exportación | Permite obtener el trabajo terminado fuera de PaneLingo. | 
+
+De esta forma, las funcionalidades no se plantean de manera independiente: cada épica contribuye directamente a uno o varios atributos de la propuesta de valor, mientras que las historias de usuario descomponen dichos atributos en comportamientos concretos que pueden implementarse y validar.
+
