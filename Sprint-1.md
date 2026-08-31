@@ -46,3 +46,20 @@ El mercado ya contiene productos que resuelven diferentes partes del mismo probl
 | AI Manga Translator | OCR, detección automática de globos, traducción mediante IA, eliminación del texto y composición automática. | Desde USD 4,99 por 100 páginas; suscripción de 900 páginas por USD 12,90/mes. | 
 | ImageTrans | Herramienta especializada en imágenes y cómics con detección de texto, múltiples OCR, traducción, edición y exportación. | USD 10,99 para uso personal y USD 299 para uso comercial, pago único. | 
 
+Ichigo Reader confirma públicamente sus modalidades y precios actuales. AI Manga Translator ofrece paquetes y suscripciones por número de páginas y afirma incluir detección de globos, traducción IA e inserción del contenido. ImageTrans ofrece un conjunto amplio de funciones de OCR, traducción y edición especializado en cómics, además de licencias personales y comerciales.
+
+La existencia de estas herramientas confirma que existe interés por automatizar parte del proceso de traducción de contenido gráfico. Al mismo tiempo, PaneLingo pretende diferenciarse poniendo mayor énfasis en la administración persistente del proyecto y en el flujo de trabajo del traductor, en lugar de limitarse a proporcionar una traducción inmediata de una imagen.
+
+### Fuentes consultadas
+
+- Korea Creative Content Agency (KOCCA), 2025 Webtoon Industry Survey: estadísticas de tamaño y exportación de la industria.
+https://sitehomebos.kocca.kr/kocca/koccanews/reportview.do?menuNo=204767&nttNo=1079&utm_source
+
+- WEBTOON Entertainment — Investor Relations: alcance internacional, usuarios y creadores. 
+https://ir.webtoon.com/?utm_source
+
+- Ichigo Reader — Pricing: características y modelo comercial de un competidor especializado.
+ichigoreader.com/subscription?utm_source
+
+- AI Manga Translator e ImageTrans: características, alcance y precios de alternativas especializadas.
+https://ai-manga-translator.com/es/pricing
