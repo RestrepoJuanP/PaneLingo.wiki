@@ -59,7 +59,7 @@ https://sitehomebos.kocca.kr/kocca/koccanews/reportview.do?menuNo=204767&nttNo=1
 https://ir.webtoon.com/?utm_source
 
 - Ichigo Reader — Pricing: características y modelo comercial de un competidor especializado.
-ichigoreader.com/subscription?utm_source
+https://ichigoreader.com/subscription?utm_source
 
 - AI Manga Translator e ImageTrans: características, alcance y precios de alternativas especializadas.
 https://ai-manga-translator.com/es/pricing
