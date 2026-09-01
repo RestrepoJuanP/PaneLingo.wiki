@@ -657,3 +657,329 @@ Reejecución
 ```
 
 ---
+
+# Calidad del Software
+
+## 1. Tecnologías base
+
+Para el desarrollo de PaneLingo se utilizarán:
+
+| Tecnología | Uso |
+|---|---|
+| **Python** | Lenguaje principal del backend |
+| **Django** | Framework web |
+| **HTML/CSS/JavaScript** | Interfaz web |
+| **Django Templates** | Renderizado inicial de vistas |
+| **Git + GitHub** | Control de versiones |
+| **Ruff** | Análisis estático |
+| **Black** | Formateo automático |
+
+---
+
+## 2. Estándares de nombramiento
+
+### 2.1 Estándares seleccionados
+
+PaneLingo seguirá principalmente:
+
+1. **PEP 8 – Style Guide for Python Code**.
+2. **Django Coding Style** como referencia adicional específica del framework.
+
+PEP 8 establece las convenciones oficiales para nombres de módulos, clases, funciones, variables y constantes en Python. Django indica además que, salvo excepciones propias del framework, su código debe seguir PEP 8.
+
+### Convenciones de PaneLingo
+
+| Elemento | Convención | Ejemplo |
+|---|---|---|
+| Variables | `snake_case` | `current_user` |
+| Funciones | `snake_case` | `create_album()` |
+| Métodos | `snake_case` | `validate_password()` |
+| Parámetros | `snake_case` | `album_id` |
+| Clases | `PascalCase` | `AlbumService` |
+| Modelos Django | `PascalCase` | `ComicAlbum` |
+| Formularios | `PascalCase` + `Form` | `AlbumForm` |
+| Vistas basadas en clases | `PascalCase` + `View` | `AlbumCreateView` |
+| Constantes | `UPPER_SNAKE_CASE` | `MAX_FILE_SIZE` |
+| Módulos Python | minúsculas / `snake_case` | `album_service.py` |
+| Apps Django | minúsculas | `accounts`, `albums` |
+| Tests | prefijo `test_` | `test_create_album()` |
+| Archivos de tests | prefijo `test_` | `test_album_views.py` |
+
+### Reglas adicionales
+
+El código fuente utilizará nombres principalmente en **inglés**, manteniendo consistencia con Python, Django, librerías externas y APIs.
+
+Se evitarán nombres ambiguos como:
+
+```python
+a = Album()
+x = request.user
+img = request.FILES["file"]
+```
+
+Se preferirán nombres descriptivos:
+
+```python
+album = ComicAlbum()
+current_user = request.user
+comic_page = request.FILES["page"]
+```
+
+Los booleanos utilizarán nombres semánticos:
+
+```python
+is_authenticated = True
+has_pages = False
+is_completed = False
+```
+
+### Referencias
+
+- PEP 8: https://peps.python.org/pep-0008/
+- Django Coding Style: https://docs.djangoproject.com/en/stable/internals/contributing/writing-code/coding-style/
+
+---
+
+### 2.2 Ejemplo del estándar
+
+#### Correcto
+
+```python
+MAX_FILE_SIZE = 10_000_000
+
+
+class ComicAlbum:
+    def __init__(self, title, source_language, target_language):
+        self.title = title
+        self.source_language = source_language
+        self.target_language = target_language
+
+
+def create_album(album_data):
+    pass
+```
+
+#### Evitar
+
+```python
+maxfilesize = 10000000
+
+
+class comic_album:
+    def __init__(self, t, lang1, lang2):
+        self.t = t
+        self.lang1 = lang1
+        self.lang2 = lang2
+
+
+def CreateAlbum(x):
+    pass
+```
+
+---
+
+### 2.3 Justificación
+
+La utilización de PEP 8 permite que todos los integrantes escriban código siguiendo convenciones reconocidas por la comunidad de Python.
+
+Esto facilita:
+
+- Lectura del código.
+- Mantenimiento.
+- Revisión mediante Pull Requests.
+- Incorporación de nuevos desarrolladores.
+- Uso de herramientas automáticas de calidad.
+
+Además, el estándar es coherente con las recomendaciones oficiales de Django.
+
+---
+
+## 3. Análisis estático de código
+
+### 3.1 Herramienta seleccionada: Ruff
+
+Se utilizará **Ruff** como herramienta principal de análisis estático para Python.
+
+Ruff puede configurarse desde `pyproject.toml` y permite ejecutar reglas relacionadas con errores de Python, estilo, complejidad y convenciones de nombres. También incluye soporte para reglas de `pep8-naming`.
+
+### Instalación
+
+```bash
+python -m pip install ruff
+```
+
+### Uso
+
+```bash
+ruff check .
+```
+
+Para aplicar automáticamente correcciones seguras:
+
+```bash
+ruff check . --fix
+```
+
+### Referencia
+
+- Ruff: https://docs.astral.sh/ruff/
+
+---
+
+## 4. Configuración de Ruff
+
+Se utilizará `pyproject.toml` como archivo central de configuración.
+
+```toml
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "N",
+    "B",
+    "I",
+    "C90",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+```
+
+> `target-version` deberá modificarse para coincidir con la versión de Python que finalmente adopte el equipo.
+
+### Significado de las reglas
+
+| Código | Función |
+|---|---|
+| `E` | Errores relacionados con estilo |
+| `F` | Errores comunes de Python |
+| `N` | Convenciones de nombres PEP 8 |
+| `B` | Posibles errores mediante flake8-bugbear |
+| `I` | Organización de imports |
+| `C90` | Complejidad ciclomática |
+
+La inclusión de `N` permite que la herramienta ayude a **hacer cumplir el estándar de nombramiento**.
+
+---
+
+## 5. Formateo automático
+
+### 5.1 Herramienta seleccionada: Black
+
+Se utilizará **Black** para mantener automáticamente un formato consistente en todos los archivos Python.
+
+### Instalación
+
+```bash
+python -m pip install black
+```
+
+### Formatear el proyecto
+
+```bash
+black .
+```
+
+### Verificar sin modificar archivos
+
+```bash
+black --check .
+```
+
+Configuración:
+
+```toml
+[tool.black]
+line-length = 88
+```
+
+La separación de responsabilidades será:
+
+| Herramienta | Responsabilidad |
+|---|---|
+| **Ruff** | Analizar calidad y detectar problemas |
+| **Ruff `--fix`** | Corregir automáticamente determinados problemas |
+| **Black** | Formatear el código |
+| **Django check** | Comprobar configuración del proyecto |
+
+### Referencia
+
+- Black: https://black.readthedocs.io/
+
+---
+
+## 6. Validaciones propias de Django
+
+Django proporciona su propio sistema de comprobación.
+
+Durante el desarrollo se ejecutará:
+
+```bash
+python manage.py check
+```
+
+Antes de un despliegue se utilizará:
+
+```bash
+python manage.py check --deploy
+```
+
+Estas comprobaciones ayudan a detectar problemas de configuración y seguridad propios del framework.
+
+### Referencia
+
+- Django Deployment Checklist: https://docs.djangoproject.com/en/stable/howto/deployment/checklist/
+
+---
+
+## 7. Pruebas automáticas
+
+Para las primeras versiones se podrá utilizar el framework de pruebas integrado con Django.
+
+Ejecutar todas las pruebas:
+
+```bash
+python manage.py test
+```
+
+Una estructura propuesta sería:
+
+```text
+albums/
+├── models.py
+├── views.py
+├── forms.py
+├── urls.py
+└── tests/
+    ├── __init__.py
+    ├── test_models.py
+    ├── test_views.py
+    └── test_forms.py
+```
+
+Por ejemplo:
+
+```python
+from django.test import TestCase
+
+from albums.models import Album
+
+
+class AlbumModelTest(TestCase):
+    def test_album_can_be_created(self):
+        album = Album.objects.create(
+            title="Example Comic",
+            source_language="Japanese",
+            target_language="Spanish",
+        )
+
+        self.assertEqual(album.title, "Example Comic")
+```
+
+Estas pruebas automáticas complementan, pero **no sustituyen**, los casos de prueba funcionales HU–CA–CP diseñados para el Sprint 1.
+
+---
