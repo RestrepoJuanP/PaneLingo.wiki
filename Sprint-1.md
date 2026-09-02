@@ -983,3 +983,519 @@ class AlbumModelTest(TestCase):
 Estas pruebas automáticas complementan, pero **no sustituyen**, los casos de prueba funcionales HU–CA–CP diseñados para el Sprint 1.
 
 ---
+
+## 8. Estrategia de ramas
+
+### GitHub Flow
+
+Se utilizará **GitHub Flow** como estrategia de control de versiones.
+
+La rama:
+
+```text
+main
+```
+
+contendrá código estable.
+
+Cada historia de usuario se desarrollará en una rama independiente.
+
+Ejemplos:
+
+```text
+feature/HU-01-create-account
+feature/HU-05-create-album
+feature/HU-09-upload-pages
+feature/HU-10-delete-page
+```
+
+Para bugs:
+
+```text
+fix/BUG-001-invalid-login
+```
+
+Para documentación:
+
+```text
+docs/software-quality
+```
+
+Para configuración:
+
+```text
+chore/configure-ruff
+```
+
+### Flujo
+
+```text
+main
+  │
+  └── feature/HU-05-create-album
+                │
+                ▼
+          Pull Request
+                │
+          ┌─────┴─────┐
+          ▼           ▼
+     Quality CI   Code Review
+          │           │
+          └─────┬─────┘
+                ▼
+             Approval
+                │
+                ▼
+              Merge
+                │
+                ▼
+              main
+```
+
+### Justificación
+
+GitHub Flow facilita una integración frecuente de cambios y utiliza Pull Requests como punto central para revisión y validación antes de modificar la rama principal.
+
+También permite asociar claramente cada historia de usuario o bug con una rama y Pull Request específicos.
+
+---
+
+## 9. Integración continua
+
+### 9.1 GitHub Actions
+
+El pipeline de **Continuous Integration (CI)** utilizará Python y Django.
+
+Cada Pull Request hacia `main` deberá realizar:
+
+```text
+Pull Request
+      ↓
+Instalar Python
+      ↓
+Instalar dependencias
+      ↓
+Ruff
+      ↓
+Black --check
+      ↓
+Django check
+      ↓
+Django tests
+      ↓
+Security audit
+      ↓
+Pipeline Green
+      ↓
+Code Review
+      ↓
+Approval
+      ↓
+Merge
+```
+
+### Workflow propuesto
+
+Archivo:
+
+```text
+.github/workflows/quality.yml
+```
+
+```yaml
+name: Quality
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff black pip-audit
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Check formatting
+        run: black --check .
+
+      - name: Run Django checks
+        run: python manage.py check
+
+      - name: Run tests
+        run: python manage.py test
+
+      - name: Audit dependencies
+        run: pip-audit
+```
+
+La versión de Python deberá coincidir con la definida oficialmente para el proyecto.
+
+---
+
+## 10. Protección de `main`
+
+La configuración recomendada es:
+
+| Regla | Configuración |
+|---|---|
+| Pull Request obligatorio | Sí |
+| Aprobaciones mínimas | 1 |
+| Quality pipeline | Obligatorio |
+| Resolver conversaciones | Obligatorio |
+| Push directo | No |
+| Force push | No |
+| Eliminar `main` | No |
+
+Esto permite impedir un merge hasta tener el pipeline en verde y una aprobación de revisión de pares.
+
+### Referencia
+
+- GitHub Protected Branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+
+---
+
+## 11. Análisis de vulnerabilidades
+
+### 11.1 pip-audit
+
+Para Python se utilizará **pip-audit**.
+
+Esta herramienta analiza las dependencias del proyecto en busca de vulnerabilidades conocidas.
+
+### Instalación
+
+```bash
+python -m pip install pip-audit
+```
+
+### Ejecución
+
+```bash
+pip-audit
+```
+
+También puede auditar directamente un archivo:
+
+```bash
+pip-audit -r requirements.txt
+```
+
+Se ejecutará automáticamente dentro del pipeline de CI.
+
+### Referencia
+
+- pip-audit: https://github.com/pypa/pip-audit
+
+---
+
+### 11.2 Seguridad específica de Django
+
+Además de analizar las dependencias:
+
+```bash
+python manage.py check --deploy
+```
+
+permitirá verificar configuraciones relacionadas con seguridad.
+
+En producción deberán protegerse especialmente elementos como:
+
+```text
+SECRET_KEY
+DATABASE credentials
+API keys
+OCR credentials
+AI service credentials
+```
+
+Estos valores **no deberán almacenarse directamente en Git**.
+
+Por ejemplo:
+
+```python
+import os
+
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+```
+
+---
+
+## 12. Archivo `.gitignore`
+
+El archivo `.gitignore` debe ajustarse al ecosistema Python/Django:
+
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+media/
+
+# Environment variables
+.env
+.env.*
+
+# Tests / quality
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+```
+
+Especialmente:
+
+```text
+.env
+```
+
+no debe subirse al repositorio si contiene secretos.
+
+---
+
+## 13. Dependencias del proyecto
+
+El proyecto conservará sus dependencias de ejecución en:
+
+```text
+requirements.txt
+```
+
+Ejemplo conceptual:
+
+```text
+Django
+Pillow
+```
+
+Las herramientas de desarrollo pueden almacenarse por separado:
+
+```text
+requirements-dev.txt
+```
+
+Por ejemplo:
+
+```text
+-r requirements.txt
+
+ruff
+black
+pip-audit
+```
+
+Esto evita mezclar herramientas utilizadas exclusivamente durante desarrollo con las dependencias necesarias para ejecutar PaneLingo.
+
+---
+
+## 14. Estructura propuesta del proyecto Django
+
+Una estructura inicial coherente con las historias del Sprint 1 podría ser:
+
+```text
+panelingo/
+│
+├── .github/
+│   └── workflows/
+│       └── quality.yml
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── accounts/
+│   ├── models.py
+│   ├── forms.py
+│   ├── views.py
+│   ├── urls.py
+│   └── tests/
+│
+├── albums/
+│   ├── models.py
+│   ├── forms.py
+│   ├── views.py
+│   ├── urls.py
+│   └── tests/
+│
+├── templates/
+├── static/
+├── media/
+│
+├── manage.py
+├── pyproject.toml
+├── requirements.txt
+├── requirements-dev.txt
+├── .gitignore
+└── README.md
+```
+
+Esto queda alineado con las historias actuales:
+
+- `accounts` → HU-01 a HU-04.
+- `albums` → HU-05 a HU-10.
+- `media` → almacenamiento local de imágenes durante desarrollo.
+
+En Sprints posteriores podrán incorporarse aplicaciones independientes para OCR y traducción.
+
+---
+
+## 15. Configuración conjunta en `pyproject.toml`
+
+Una parte importante de las reglas de calidad puede centralizarse en un único archivo:
+
+```toml
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "N",
+    "B",
+    "I",
+    "C90",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+```
+
+---
+
+## 16. Quality Gate de PaneLingo
+
+Un Pull Request solamente podrá integrarse a `main` cuando:
+
+| Verificación | Condición |
+|---|---|
+| **Ruff** | ✅ Sin errores |
+| **Black** | ✅ Formato correcto |
+| **Django check** | ✅ Sin errores |
+| **Django tests** | ✅ Aprobados |
+| **pip-audit** | ✅ Sin vulnerabilidades que bloqueen la integración |
+| **CI** | ✅ Green |
+| **Conflictos** | ✅ Resueltos |
+| **Code Review** | ✅ Realizado |
+| **Approval** | ✅ Mínimo 1 |
+
+---
+
+## 17. Flujo completo de calidad
+
+```text
+Historia de Usuario / Bug
+            ↓
+       Crear rama
+            ↓
+        Desarrollar
+            ↓
+       Ruff + Black
+            ↓
+       Django check
+            ↓
+      Pruebas locales
+            ↓
+        Commit/Push
+            ↓
+       Pull Request
+            ↓
+      GitHub Actions
+ ┌──────────┼──────────┐
+ ↓          ↓          ↓
+Ruff      Tests    pip-audit
+ ↓          ↓          ↓
+ └──────────┼──────────┘
+            ↓
+      Pipeline Green
+            ↓
+        Code Review
+            ↓
+         Approval
+            ↓
+           Merge
+            ↓
+           main
+```
+
+---
+
+## 18. Evidencias que deben guardarse
+
+Para demostrar que esta sección no es únicamente teórica, se deben adjuntar en la Wiki evidencias reales del repositorio:
+
+| Evidencia | Qué demuestra |
+|---|---|
+| `pyproject.toml` | Configuración de calidad |
+| Captura de `ruff check .` | Análisis estático funcionando |
+| Captura de `black --check .` | Formateador configurado |
+| Captura de `manage.py check` | Validación Django |
+| Resultado de `manage.py test` | Pruebas automáticas |
+| Pull Request real | Uso de GitHub Flow |
+| GitHub Action verde | Integración continua |
+| Pull Request aprobado | Revisión por pares |
+| Configuración de `main` | Protección de rama |
+| Resultado de `pip-audit` | Análisis de vulnerabilidades |
+
+No se debe afirmar que una práctica está **implementada** hasta que exista evidencia real en el repositorio.
+
+---
+
+## 19. Resumen final
+
+| Requisito | Decisión para PaneLingo |
+|---|---|
+| Lenguaje | **Python** |
+| Framework | **Django** |
+| Estándar | **PEP 8 + Django Coding Style** |
+| Análisis estático | **Ruff** |
+| Estándar de nombres automático | **Ruff `pep8-naming`** |
+| Formateador | **Black** |
+| Validación framework | **Django System Checks** |
+| Pruebas | **Django Test Framework** |
+| Branching | **GitHub Flow** |
+| CI | **GitHub Actions** |
+| Security audit | **pip-audit + Django `check --deploy`** |
+| Configuración central | **pyproject.toml** |
+
+Con esta configuración, PaneLingo mantiene una estrategia de calidad coherente con **Python + Django** y cubre los elementos obligatorios y adicionales planteados para el Sprint 1.
