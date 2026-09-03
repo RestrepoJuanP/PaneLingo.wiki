@@ -1499,3 +1499,61 @@ No se debe afirmar que una práctica está **implementada** hasta que exista evi
 | Configuración central | **pyproject.toml** |
 
 Con esta configuración, PaneLingo mantiene una estrategia de calidad coherente con **Python + Django** y cubre los elementos obligatorios y adicionales planteados para el Sprint 1.
+
+# Evidencias de Calidad del Software
+
+Repositorio: https://github.com/RestrepoJuanP/PaneLingo
+Evidencias en texto: `docs/evidence/sprint-1/`
+
+### Cobertura de las evidencias exigidas
+
+| # | Evidencia requerida | Qué demuestra | Dónde está |
+|---|---|---|---|
+| 1 | `pyproject.toml` | Configuración de calidad centralizada | [Ver archivo](enlace al blob) |
+| 2 | Salida de `ruff check .` | Análisis estático funcionando | Etapa 01 · [txt](enlace) |
+| 3 | Salida de `black --check .` | Formateador configurado | Etapa 01 · [txt](enlace) |
+| 4 | Salida de `manage.py check` | Validación del framework | Etapa 01 · [txt](enlace) |
+| 5 | Salida de `manage.py test` | Pruebas automáticas | Etapa 01 · [txt](enlace) |
+| 6 | Pull Request real | Uso de GitHub Flow | [PR #1](enlace) |
+| 7 | GitHub Action en verde | Integración continua | Captura, Etapa 01 |
+| 8 | Pull Request aprobado | Revisión por pares | Captura, Etapa 01 |
+| 9 | Configuración de `main` | Protección de rama | Captura única, ver abajo |
+| 10 | Salida de `pip-audit` | Análisis de vulnerabilidades | Etapa 01 · [txt](enlace) |
+
+### Protección de la rama `main`
+
+<!-- captura E00-ruleset-main.png -->
+
+Reglas activas: Pull Request obligatorio, mínimo 1 aprobación, status check
+`quality` requerido, conversaciones resueltas, push directo y force push
+bloqueados.
+
+---
+
+### Etapa 01 — Bootstrap del proyecto y calidad
+
+**Rama:** `chore/project-bootstrap` · **PR:** [#1](enlace) · **Commit:** `dd3c2fa`
+
+Qué se implementó: proyecto Django `config` con las apps `accounts` y `albums`,
+configuración por variables de entorno, modelo de usuario personalizado,
+herramientas de calidad y pipeline de CI.
+
+**Quality Gate**
+
+<!-- pegar aquí el contenido de E01-quality-gate-RESUMEN.md -->
+
+**Integración continua**
+
+<!-- captura E01-ci-action-verde.png -->
+
+**Revisión por pares**
+
+<!-- captura E01-pr-aprobado.png -->
+
+**Decisiones y hallazgos**
+- `AUTH_PASSWORD_VALIDATORS` resuelto con una constante de prefijo para respetar
+  el límite de 88 caracteres, sin `noqa`.
+- `per-file-ignores` limitado a `E501` en `**/migrations/*.py`, por cadenas
+  `help_text` heredadas de `AbstractUser` que Black no puede partir.
+- Pillow actualizado de 11.3.0 a 12.3.0 tras 25 vulnerabilidades reportadas por
+  `pip-audit`.
