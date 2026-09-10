@@ -586,28 +586,32 @@ Para cada caso de prueba, el integrante responsable deberá:
 
 ### 5.2 Registro de ejecución
 
-| CP | Estado | Fecha | Responsable | Evidencia | Bug |
-|---|---|---|---|---|---|
-| CP-01.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-01.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-02.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-02.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-03.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-03.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-04.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-04.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-05.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-05.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-06.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-06.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-07.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-07.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-08.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-08.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-09.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-09.2 | Pendiente | — | `[Nombre]` | — | — |
-| CP-10.1 | Pendiente | — | `[Nombre]` | — | — |
-| CP-10.2 | Pendiente | — | `[Nombre]` | — | — |
+| CP | Estado | Fecha | Bug |
+|---|---|---|---|
+| CP-01.1 | Aprobada | 04/09/2026 | N/A |
+| CP-01.2 | Aprobada | 04/09/2026 | N/A |
+| CP-02.1 | Aprobada | 04/09/2026 | N/A |
+| CP-02.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-03.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-03.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-04.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-04.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-05.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-05.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-06.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-06.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-07.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-07.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-08.1 | Aprobada | 04/09/2026 | N/A | 
+| CP-08.2 | Aprobada | 04/09/2026 | N/A | 
+| CP-09.1 | Aprobada | 04/09/2026 | BUG-001 / HU-09 | 
+| CP-09.2 | Aprobada | 04/09/2026 | BUG-001 / HU-09 | 
+| CP-10.1 | Aprobada | 04/09/2026 | BUG-002 / HU-10 | 
+| CP-10.2 | Aprobada | 07/09/2026 | BUG-002 / HU-10 | 
+
+Evidencias por cada CP:
+
+
 
 ## 6. Conexión HU–CA–CP–Errores
 
@@ -617,26 +621,26 @@ Para garantizar la trazabilidad, cada caso de prueba debe estar relacionado con 
 
 | Historia | Criterio | Caso de prueba | Tipo | Bug si falla |
 |---|---|---|---|---|
-| HU-01 | CA-01.1 | CP-01.1 | Happy Path | BUG-XXX |
-| HU-01 | CA-01.2 | CP-01.2 | Alternativo | BUG-XXX |
-| HU-02 | CA-02.1 | CP-02.1 | Happy Path | BUG-XXX |
-| HU-02 | CA-02.2 | CP-02.2 | Alternativo | BUG-XXX |
-| HU-03 | CA-03.1 | CP-03.1 | Happy Path | BUG-XXX |
-| HU-03 | CA-03.2 | CP-03.2 | Alternativo | BUG-XXX |
-| HU-04 | CA-04.1 | CP-04.1 | Happy Path | BUG-XXX |
-| HU-04 | CA-04.2 | CP-04.2 | Alternativo | BUG-XXX |
-| HU-05 | CA-05.1 | CP-05.1 | Happy Path | BUG-XXX |
-| HU-05 | CA-05.2 | CP-05.2 | Alternativo | BUG-XXX |
-| HU-06 | CA-06.1 | CP-06.1 | Happy Path | BUG-XXX |
-| HU-06 | CA-06.2 | CP-06.2 | Alternativo | BUG-XXX |
-| HU-07 | CA-07.1 | CP-07.1 | Happy Path | BUG-XXX |
-| HU-07 | CA-07.2 | CP-07.2 | Alternativo | BUG-XXX |
-| HU-08 | CA-08.1 | CP-08.1 | Happy Path | BUG-XXX |
-| HU-08 | CA-08.2 | CP-08.2 | Alternativo | BUG-XXX |
-| HU-09 | CA-09.1 | CP-09.1 | Happy Path | BUG-XXX |
-| HU-09 | CA-09.2 | CP-09.2 | Alternativo | BUG-XXX |
-| HU-10 | CA-10.1 | CP-10.1 | Happy Path | BUG-XXX |
-| HU-10 | CA-10.2 | CP-10.2 | Alternativo | BUG-XXX |
+| HU-01 | CA-01.1 | CP-01.1 | Happy Path | N/A |
+| HU-01 | CA-01.2 | CP-01.2 | Alternativo | N/A |
+| HU-02 | CA-02.1 | CP-02.1 | Happy Path | N/A |
+| HU-02 | CA-02.2 | CP-02.2 | Alternativo | N/A |
+| HU-03 | CA-03.1 | CP-03.1 | Happy Path | N/A |
+| HU-03 | CA-03.2 | CP-03.2 | Alternativo | N/A |
+| HU-04 | CA-04.1 | CP-04.1 | Happy Path | N/A |
+| HU-04 | CA-04.2 | CP-04.2 | Alternativo | N/A |
+| HU-05 | CA-05.1 | CP-05.1 | Happy Path | N/A |
+| HU-05 | CA-05.2 | CP-05.2 | Alternativo | N/A |
+| HU-06 | CA-06.1 | CP-06.1 | Happy Path | N/A |
+| HU-06 | CA-06.2 | CP-06.2 | Alternativo | N/A |
+| HU-07 | CA-07.1 | CP-07.1 | Happy Path | N/A |
+| HU-07 | CA-07.2 | CP-07.2 | Alternativo | N/A |
+| HU-08 | CA-08.1 | CP-08.1 | Happy Path | N/A |
+| HU-08 | CA-08.2 | CP-08.2 | Alternativo | N/A |
+| HU-09 | CA-09.1 | CP-09.1 | Happy Path | BUG-001 |
+| HU-09 | CA-09.2 | CP-09.2 | Alternativo | BUG-001 |
+| HU-10 | CA-10.1 | CP-10.1 | Happy Path | BUG-002 |
+| HU-10 | CA-10.2 | CP-10.2 | Alternativo | BUG-002 |
 
 El flujo de trazabilidad utilizado será:
 
