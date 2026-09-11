@@ -230,7 +230,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 | **Pasos** | 1. Abrir registro. 2. Completar campos. 3. Presionar “Crear cuenta”. |
 | **Resultado esperado** | Se crea la cuenta y se muestra confirmación. |
 | **CA relacionado** | CA-01.1 |
-| **Estado** | Pendiente de ejecución |
+| **Estado** | Completado |
 
 ### CP-01.2 — Registro con datos incompletos — Flujo alternativo
 
@@ -241,7 +241,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 | **Pasos** | Completar parcialmente el formulario e intentar registrarse. |
 | **Resultado esperado** | No se crea la cuenta y se indican los campos que requieren corrección. |
 | **CA relacionado** | CA-01.2 |
-| **Estado** | Pendiente de ejecución |
+| **Estado** | Completado |
 
 ### HU-02 — Iniciar sesión
 
@@ -262,7 +262,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 | **Pasos** | Introducir correo y contraseña correctos y seleccionar “Iniciar sesión”. |
 | **Resultado esperado** | El usuario accede al panel principal. |
 | **CA relacionado** | CA-02.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-02.2 — Contraseña incorrecta — Flujo alternativo
 
@@ -272,7 +272,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 | **Pasos** | Introducir correo correcto y contraseña incorrecta. |
 | **Resultado esperado** | El acceso es rechazado y aparece un mensaje de error. |
 | **CA relacionado** | CA-02.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -295,7 +295,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 | **Pasos** | Seleccionar “Cerrar sesión”. |
 | **Resultado esperado** | Sesión cerrada y redirección al inicio/login. |
 | **CA relacionado** | CA-03.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-03.2 — Acceso después de cerrar sesión — Flujo alternativo
 
@@ -305,7 +305,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 | **Pasos** | Intentar abrir directamente una URL privada. |
 | **Resultado esperado** | El sistema bloquea el acceso y solicita autenticación. |
 | **CA relacionado** | CA-03.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -328,7 +328,7 @@ Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contrase
 | **Pasos** | Solicitar recuperación, completar el procedimiento y definir una nueva contraseña. |
 | **Resultado esperado** | La nueva contraseña permite iniciar sesión. |
 | **CA relacionado** | CA-04.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-04.2 — Cuenta inexistente — Flujo alternativo
 
@@ -338,7 +338,7 @@ Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contrase
 | **Pasos** | Solicitar recuperación utilizando ese correo. |
 | **Resultado esperado** | No se modifica ninguna cuenta y el sistema maneja correctamente la solicitud. |
 | **CA relacionado** | CA-04.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -361,7 +361,7 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 | **Pasos** | Seleccionar “Nuevo álbum”, completar datos y guardar. |
 | **Resultado esperado** | Se crea el álbum y queda disponible para agregar páginas. |
 | **CA relacionado** | CA-05.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-05.2 — Crear álbum incompleto — Flujo alternativo
 
@@ -371,7 +371,7 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 | **Pasos** | Dejar un dato obligatorio sin completar e intentar guardar. |
 | **Resultado esperado** | El álbum no se crea y se muestra validación. |
 | **CA relacionado** | CA-05.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -394,7 +394,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 | **Pasos** | Escribir un título válido y guardar. |
 | **Resultado esperado** | El título aparece correctamente asociado al álbum. |
 | **CA relacionado** | CA-06.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-06.2 — Título vacío — Flujo alternativo
 
@@ -404,7 +404,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 | **Pasos** | Dejar título vacío e intentar guardar. |
 | **Resultado esperado** | El sistema solicita un título y no guarda información inválida. |
 | **CA relacionado** | CA-06.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -427,7 +427,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 | **Pasos** | Seleccionar idioma origen, idioma destino y guardar. |
 | **Resultado esperado** | Ambos idiomas quedan almacenados. |
 | **CA relacionado** | CA-07.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-07.2 — Idioma faltante — Flujo alternativo
 
@@ -437,7 +437,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 | **Pasos** | Seleccionar únicamente uno de los idiomas e intentar guardar. |
 | **Resultado esperado** | Se solicita completar la configuración. |
 | **CA relacionado** | CA-07.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -460,7 +460,7 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 | **Pasos** | Abrir álbum, editar título o idiomas y guardar. |
 | **Resultado esperado** | Se muestran los nuevos valores al volver a consultar el álbum. |
 | **CA relacionado** | CA-08.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-08.2 — Cancelar edición — Flujo alternativo
 
@@ -470,7 +470,7 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 | **Pasos** | Modificar información y seleccionar “Cancelar”. |
 | **Resultado esperado** | Los cambios se descartan y se mantienen los valores anteriores. |
 | **CA relacionado** | CA-08.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -494,7 +494,7 @@ Como traductor, quiero cargar imágenes completas de páginas de cómic para com
 | **Pasos** | Abrir álbum, seleccionar “Cargar página”, seleccionar imagen y confirmar. |
 | **Resultado esperado** | La página aparece dentro del álbum. |
 | **CA relacionado** | CA-09.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-09.2 — Archivo no permitido — Flujo alternativo
 
@@ -505,7 +505,7 @@ Como traductor, quiero cargar imágenes completas de páginas de cómic para com
 | **Pasos** | Intentar cargar el archivo. |
 | **Resultado esperado** | El archivo no se almacena y se informa el motivo. |
 | **CA relacionado** | CA-09.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -528,7 +528,7 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 | **Pasos** | Seleccionar página, elegir “Eliminar” y confirmar. |
 | **Resultado esperado** | La página deja de aparecer en el álbum. |
 | **CA relacionado** | CA-10.1 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ### CP-10.2 — Cancelar eliminación — Flujo alternativo
 
@@ -538,7 +538,7 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 | **Pasos** | Solicitar eliminación y seleccionar “Cancelar”. |
 | **Resultado esperado** | La imagen permanece dentro del álbum. |
 | **CA relacionado** | CA-10.2 |
-| **Estado** | Pendiente |
+| **Estado** | Completado |
 
 ---
 
@@ -609,9 +609,164 @@ Para cada caso de prueba, el integrante responsable deberá:
 | CP-10.1 | Aprobada | 04/09/2026 | BUG-002 / HU-10 | 
 | CP-10.2 | Aprobada | 07/09/2026 | BUG-002 / HU-10 | 
 
-Evidencias por cada CP:
+### Evidencias por cada CP:
 
+(Durante la captura de las evidencias se observan algunos de los bugs documentados, estos ya fueron solucionados como se puede ver en la demostración hecha al PO del avance final del sprint) 
 
+- **CP-01.1**:
+
+Muestra el caso de éxito con un mensaje de bienvenida para el usuario tras la creación de su cuenta
+
+<img width="872" height="114" alt="image" src="https://github.com/user-attachments/assets/1acd4857-f409-4455-95de-21862bd08f37" />
+
+- **CP-01.2**:
+
+En el caso alternativo, muestra como a la hora de crear la cuenta es obligatorio llenar ciertos campos para poder proceder exitosamente
+
+<img width="634" height="143" alt="image" src="https://github.com/user-attachments/assets/ce707dcf-a95c-4124-b1a0-2024646c05ba" />
+
+<img width="680" height="326" alt="image" src="https://github.com/user-attachments/assets/0507aa9f-14a9-42e0-91cd-769dc20839f7" />
+
+- **CP-02.1**:
+
+En el caso exitoso, el usuario inicia sesión normalmente y puede ver su perfil y la opción para cerrar la sesión
+
+<img width="384" height="139" alt="image" src="https://github.com/user-attachments/assets/07148398-6c13-47c6-9b4a-1eadb2c8a560" />
+
+- **CP-02.2**:
+
+En el caso alternativo, salta un mensaje que avisa al usuario que los datos para el inicio de sesión no son correctos
+
+<img width="827" height="1122" alt="image" src="https://github.com/user-attachments/assets/b8d36ca9-704c-4988-a6e3-b2b3e7daf369" />
+
+- **CP-03.1**:
+
+En el caso exitoso, se devuelve al usuario a la pantalla de inicio de sesión y se muestra una notificación que confirma el cierre de la sesión
+
+<img width="513" height="100" alt="image" src="https://github.com/user-attachments/assets/cbf664e2-cffa-4083-aee8-020d58dfa866" />
+
+- **CP-03.2**:
+
+Al intentar entrar nuevamente a la sesión con la URL privada, la web pide nuevamente la autenticación del usuario por lo que esta lo lleva nuevamente a la página de inicio
+
+<img width="2442" height="1206" alt="image" src="https://github.com/user-attachments/assets/fd08cecd-c9fd-4394-abfd-661655967b96" />
+
+- **CP-04.1**:
+
+En el caso exitoso se envía un correo con un link que permitiría al usuario elegir una contraseña nueva
+
+<img width="730" height="819" alt="image" src="https://github.com/user-attachments/assets/4a5f3f0e-55ed-410c-b67e-8da195721d8b" />
+
+<img width="673" height="745" alt="image" src="https://github.com/user-attachments/assets/597d62ea-a172-4e4a-95e7-c91134c044a5" />
+
+<img width="662" height="670" alt="image" src="https://github.com/user-attachments/assets/c9046427-e377-431b-a658-8d399cb41e66" />
+
+- **CP-04.2**:
+
+En el caso alternativo, si el correo de la cuenta no se encuentra registrado en la base de datos, no se enviará ningún correo
+
+<img width="528" height="667" alt="image" src="https://github.com/user-attachments/assets/d7db4115-e2c8-405a-9ba9-79fd97f8c46f" />
+
+<img width="707" height="472" alt="image" src="https://github.com/user-attachments/assets/0ea6b867-d576-456d-8d02-a2da10553c38" />
+
+- **CP-05.1**:
+
+El caso exitoso permite la creación del álbum con la asignación de un nombre y los idiomas que se trabajan en este
+
+<img width="2213" height="312" alt="image" src="https://github.com/user-attachments/assets/99f82e9e-df38-48cd-9691-2f02693b4d44" />
+
+<img width="420" height="767" alt="image" src="https://github.com/user-attachments/assets/4f681047-545e-4eb0-84b9-fa5c2d0eadcd" />
+
+<img width="666" height="459" alt="image" src="https://github.com/user-attachments/assets/49aa313c-e926-4456-80a8-da2ff7d5731f" />
+
+- **CP-05.2**:
+
+En el flujo alternativo se pide completar campos obligatorios para poder crear un álbum, el usuario vera un mensaje indicando llenar dichos campos
+
+<img width="525" height="1000" alt="image" src="https://github.com/user-attachments/assets/b0c4f73c-6fd9-4f8f-b502-b2f6eb42c94c" />
+
+- **CP-06.1**:
+
+En el caso exitoso, se permite renombrar un álbum ya existente
+
+<img width="549" height="281" alt="image" src="https://github.com/user-attachments/assets/771c63b0-78d0-4a09-91f5-4922eda9a514" />
+
+<img width="797" height="107" alt="image" src="https://github.com/user-attachments/assets/ac6eb443-ad7f-487b-a46a-2d95a64b41b8" />
+
+<img width="251" height="757" alt="image" src="https://github.com/user-attachments/assets/d6f2ace6-4379-4491-8191-ffc391526760" />
+
+- **CP-06.2**:
+
+En el flujo alternativo se pide al usuario completar el campo para poder cumplir el caso de éxito
+
+<img width="388" height="197" alt="image" src="https://github.com/user-attachments/assets/7a8469bd-eab2-40fc-b2e3-32bf6c399dbf" />
+
+- **CP-07.1**:
+
+En el caso exitoso se permite la configuración de los idiomas que se trabajan en un álbum
+
+<img width="472" height="943" alt="image" src="https://github.com/user-attachments/assets/05dd8540-4723-4c84-86b9-3e60b1c76425" />
+
+<img width="990" height="1185" alt="image" src="https://github.com/user-attachments/assets/68ddce6b-d13f-4ece-95e4-72bdc6c091db" />
+
+- **CP-07.2**:
+
+En el flujo alternativo, se le pide al usuario que elija los idiomas del álbum para poder completar el caso de éxito
+
+ 
+<img width="552" height="1161" alt="image" src="https://github.com/user-attachments/assets/e5f827fa-9fe0-48e5-ba3c-4801b0f89cde" />
+
+- **CP-08.1**:
+
+En el caso exitoso, se muestra una notificación abajo en la pantalla tras la actualización de los datos del álbum
+
+<img width="2270" height="673" alt="image" src="https://github.com/user-attachments/assets/0db248ee-3dbd-4bb0-8b9d-5537c90325b2" />
+
+<img width="2273" height="1344" alt="image" src="https://github.com/user-attachments/assets/c5895ea3-8256-4975-951d-e3fbc4ffa0c5" />
+
+- **CP-08.2**:
+
+En el flujo alternativo, el usuario simplemente da a "cancelar" en lugar de "guardar cambios" por lo que no ocurre nada y el álbum se mantiene igual
+
+<img width="531" height="1196" alt="image" src="https://github.com/user-attachments/assets/2dac810c-07db-41da-ae2f-c65517d59edd" />
+
+<img width="703" height="444" alt="image" src="https://github.com/user-attachments/assets/d3a48942-18fa-4d5c-b5ac-8926e2a0a0f4" />
+
+- **CP-09.1**:
+
+En caso exitoso, se suben páginas/archivos y estas quedan disponibles para futura edición en el álbum
+
+<img width="685" height="437" alt="image" src="https://github.com/user-attachments/assets/5702cd85-c022-4bb8-8e98-ddfd27d45b90" />
+
+<img width="2274" height="334" alt="image" src="https://github.com/user-attachments/assets/11073748-5ca7-4b0d-a597-6d3f2841438f" />
+
+<img width="2277" height="1330" alt="image" src="https://github.com/user-attachments/assets/9ae1b9f1-c0bd-4f06-bd17-ee67fbc4f8c6" />
+
+<img width="2267" height="835" alt="image" src="https://github.com/user-attachments/assets/616eaa19-1ace-43a3-8a95-7b46e08fdc97" />
+
+- **CP-09.2**:
+
+En el flujo alternativo, se realiza la carga de archivos incompatibles y solo se suben los archivos aceptados, se muestra una notificación de aceptación y de denegación para los archivos no aceptados
+
+<img width="2264" height="1346" alt="image" src="https://github.com/user-attachments/assets/3ae0149d-df72-4657-8454-6d230f7eb416" />
+
+<img width="2274" height="1339" alt="image" src="https://github.com/user-attachments/assets/0ddb6b96-ef10-42e5-b586-e448c5a7f862" />
+
+- **CP-010.1**:
+
+En el caso exitoso se completa la eliminación de una página ya cargada en un álbum
+
+<img width="1175" height="465" alt="image" src="https://github.com/user-attachments/assets/aa182fe0-2fd9-485b-8655-0692c6f97898" />
+
+<img width="472" height="350" alt="image" src="https://github.com/user-attachments/assets/3b7860f9-9414-40b3-b084-81a4826824b8" />
+
+<img width="1701" height="960" alt="image" src="https://github.com/user-attachments/assets/8bd2c1c7-02a2-4816-8119-e5baefbbb439" />
+
+- **CP-010.2**:
+
+En el flujo alternativo el usuario simplemente da al botón de cancelar y el álbum se mantendrá igual
+
+<img width="498" height="318" alt="image" src="https://github.com/user-attachments/assets/37cbb2e2-7263-41b6-997e-fc02f4ce4972" />
 
 ## 6. Conexión HU–CA–CP–Errores
 
