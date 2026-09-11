@@ -1668,24 +1668,29 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 
 | # | Evidencia requerida | Qué demuestra | Dónde está |
 |---|---|---|---|
-| 1 | `pyproject.toml` | Configuración de calidad centralizada | [Ver archivo](enlace al blob) |
-| 2 | Salida de `ruff check .` | Análisis estático funcionando | Etapa 01 · [txt](enlace) |
-| 3 | Salida de `black --check .` | Formateador configurado | Etapa 01 · [txt](enlace) |
-| 4 | Salida de `manage.py check` | Validación del framework | Etapa 01 · [txt](enlace) |
-| 5 | Salida de `manage.py test` | Pruebas automáticas | Etapa 01 · [txt](enlace) |
-| 6 | Pull Request real | Uso de GitHub Flow | [PR #1](enlace) |
-| 7 | GitHub Action en verde | Integración continua | Captura, Etapa 01 |
-| 8 | Pull Request aprobado | Revisión por pares | Captura, Etapa 01 |
-| 9 | Configuración de `main` | Protección de rama | Captura única, ver abajo |
-| 10 | Salida de `pip-audit` | Análisis de vulnerabilidades | Etapa 01 · [txt](enlace) |
+| 1 | `pyproject.toml` | Configuración de calidad centralizada | [Ver archivo](URL-con-hash) |
+| 2 | Salida de `ruff check .` | Análisis estático funcionando | [Etapa 12](URL) · también en cada etapa |
+| 3 | Salida de `black --check .` | Formateador configurado | [Etapa 12](URL) |
+| 4 | Salida de `manage.py check` | Validación del framework | [Etapa 12](URL) |
+| 5 | Salida de `manage.py test` | 227 pruebas automáticas | [Etapa 12](URL) |
+| 6 | Pull Request real | GitHub Flow, 15 PR en el sprint | [Lista de PR](https://github.com/RestrepoJuanP/PaneLingo/pulls?q=is%3Apr+is%3Aclosed) |
+| 7 | GitHub Action en verde | Integración continua | Capturas E01 a E12, ver cada etapa |
+| 8 | Pull Request aprobado | Revisión por pares en los 15 PR | Capturas E01 a E12 |
+| 9 | Configuración de `main` | Protección de rama | Capturas, ver abajo |
+| 10 | Salida de `pip-audit` | Análisis de vulnerabilidades | [Etapa 12](URL) |
 
 ### Protección de la rama `main`
 
-<!-- captura E00-ruleset-main.png -->
+<img width="2040" height="1544" alt="image" src="https://github.com/user-attachments/assets/27d56196-a2ca-47e8-b967-b654d72d8d31" />
+
+<img width="1950" height="1546" alt="image" src="https://github.com/user-attachments/assets/22f5c577-c075-4865-8c34-a4a854755b58" />
+
+<img width="1986" height="898" alt="image" src="https://github.com/user-attachments/assets/9d591a62-22da-4f06-8435-6cd5514c1ce6" />
+
 
 Reglas activas: Pull Request obligatorio, mínimo 1 aprobación, status check
-`quality` requerido, conversaciones resueltas, push directo y force push
-bloqueados.
+`Analisis estatico, pruebas y auditoria` requerido, conversaciones resueltas,
+push directo y force push bloqueados.
 
 ---
 
