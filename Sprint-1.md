@@ -1668,7 +1668,7 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 
 | # | Evidencia requerida | Qué demuestra | Dónde está |
 |---|---|---|---|
-| 1 | `pyproject.toml` | Configuración de calidad centralizada | [Ver archivo](URL-con-hash) |
+| 1 | `pyproject.toml` | Configuración de calidad centralizada | [Ver archivo](https://github.com/RestrepoJuanP/PaneLingo/blob/main/pyproject.toml) |
 | 2 | Salida de `ruff check .` | Análisis estático funcionando | [Etapa 12](URL) · también en cada etapa |
 | 3 | Salida de `black --check .` | Formateador configurado | [Etapa 12](URL) |
 | 4 | Salida de `manage.py check` | Validación del framework | [Etapa 12](URL) |
