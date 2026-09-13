@@ -1694,3 +1694,9 @@ push directo y force push bloqueados.
 
 ---
 
+## Acuerdos con el PO tras review del sprint
+
+- Durante nuestra review del sprint y la muestra de las funcionalidades actuales, llegamos a la conclusión con el PO de añadir 2 nuevas funciones que hagan la experiencia de uso de la app más cómoda para el usuario.
+
+1. La implementación de búsqueda por título de los álbumes del usuario
+2. Implementar la posibilidad de editar la imagen de portada de cada álbum 
