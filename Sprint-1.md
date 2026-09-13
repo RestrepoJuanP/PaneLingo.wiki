@@ -1674,8 +1674,8 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 | 4 | Salida de `manage.py check` | Validación del framework | [Etapa 12](URL) |
 | 5 | Salida de `manage.py test` | 227 pruebas automáticas | [Etapa 12](URL) |
 | 6 | Pull Request real | GitHub Flow, 15 PR en el sprint | [Lista de PR](https://github.com/RestrepoJuanP/PaneLingo/pulls?q=is%3Apr+is%3Aclosed) |
-| 7 | GitHub Action en verde | Integración continua | Capturas E01 a E12, ver cada etapa |
-| 8 | Pull Request aprobado | Revisión por pares en los 15 PR | Capturas E01 a E12 |
+| 7 | GitHub Action en verde | Integración continua | [Capturas de integración continua] |
+| 8 | Pull Request aprobado | Revisión por pares en los 15 PR | [Capturas de PR aprobados por pares] |
 | 9 | Configuración de `main` | Protección de rama | Capturas, ver abajo |
 | 10 | Salida de `pip-audit` | Análisis de vulnerabilidades | [Etapa 12](URL) |
 
