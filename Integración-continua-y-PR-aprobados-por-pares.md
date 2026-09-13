@@ -124,7 +124,7 @@
 
 - **PR aprobado**
 
-
+<img width="964" height="972" alt="image" src="https://github.com/user-attachments/assets/5d81b03d-3ea0-485a-87be-d19cc6f26b67" />
 
 ## Corrección de bugs
 
