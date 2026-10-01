@@ -20,6 +20,5 @@
   - [Sprint Review — Sprint 1](Acta-Sprint-Review-Sprint-1)
 
 **Proyecto**
-- [Backlog](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue)
-- [Tablero](https://github.com/users/RestrepoJuanP/projects/3)
+- [Backlog y tablero](Backlog-y-tablero)
 - [Repositorio](https://github.com/RestrepoJuanP/PaneLingo)

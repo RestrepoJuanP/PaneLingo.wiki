@@ -1859,7 +1859,7 @@ El Sprint 1 entrega el MVP de **autenticación y gestión de álbumes y páginas
 - **Revisión por pares:** los 17 pull requests del sprint tienen el pipeline en verde y la aprobación de un integrante distinto del autor. El ruleset de `main` lo exige (sección 20).
 - **Commits:** formato Conventional Commits con el identificador de la historia o del bug, por ejemplo `feat(albums): HU-09 add page upload with image validation`.
 - **Trabajo por etapas:** cada etapa terminó con el Quality Gate de 7 pasos en verde y su evidencia versionada en [`docs/evidence/sprint-1/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1). Las capturas están en el anexo [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares).
-- **Backlog:** cada historia es un issue con sus criterios en formato Dado / cuando / entonces, sus casos de prueba, su talla y su responsable, en el tablero [PaneLingo Backlog](https://github.com/users/RestrepoJuanP/projects/3).
+- **Backlog:** cada historia es un issue con sus criterios en formato Dado / cuando / entonces, sus casos de prueba, su talla y su responsable, en el tablero [PaneLingo Backlog](https://github.com/users/RestrepoJuanP/projects/3). La captura y la organización del tablero están en [Backlog y tablero](Backlog-y-tablero).
 
 ## Deudas técnicas y pendientes
 

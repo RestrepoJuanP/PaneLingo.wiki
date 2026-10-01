@@ -3,7 +3,7 @@
 Plataforma web para la **traducción asistida de cómics, manga y webtoons**. Centraliza en una sola herramienta la organización por álbumes, la carga de páginas, la extracción de texto con OCR, la traducción asistida por IA y la revisión del traductor.
 
 - **Repositorio:** [RestrepoJuanP/PaneLingo](https://github.com/RestrepoJuanP/PaneLingo)
-- **Backlog:** [historias de usuario y bugs](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue) · [hito Sprint 1, cerrado](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1)
+- **Backlog:** [Backlog y tablero](Backlog-y-tablero) · [tablero PaneLingo Backlog](https://github.com/users/RestrepoJuanP/projects/3)
 
 ## Sprint 0 — Definición del producto
 
