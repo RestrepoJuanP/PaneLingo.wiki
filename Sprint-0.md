@@ -262,6 +262,8 @@ Análisis realizado el 1 de agosto de 2026. Los precios pueden cambiar.
 | AI Manga Translator | Peter’s Lab | Versión gratuita; paquetes desde USD 0,01 por página y suscripciones desde USD 0,009 por página. Incluye detección de texto, OCR, traducción contextual y composición del texto traducido. | PaneLingo se plantea como un espacio permanente de trabajo donde el traductor pueda revisar, modificar, aprobar y administrar sus proyectos. |
 | ImageTrans | BasicCAT | Licencia personal por USD 10,99 y comercial por USD 299, ambas mediante pago único. Es una aplicación de escritorio para detectar, extraer, traducir, eliminar y reinsertar texto en imágenes. | PaneLingo será una plataforma web basada en cuentas personales, con acceso a los proyectos guardados y organización mediante álbumes desde diferentes dispositivos. |
 
+> Los precios de esta tabla corresponden al análisis del 1 de agosto de 2026. La versión vigente del análisis de mercado está en el Caso de Negocio, página [Sprint 1](Sprint-1#caso-de-negocio).
+
 **Conclusión del análisis**
 
 PaneLingo se diferencia por combinar la traducción asistida de páginas de cómic con la gestión persistente del trabajo del usuario. Su propuesta central es permitir que cada persona organice sus cómics en álbumes, conserve su progreso y mantenga control sobre la revisión de los textos y traducciones.
@@ -537,20 +539,22 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 
 # Diseño de la Arquitectura
 
+> Esta sección se actualizó al cierre del Sprint 1 para describir la arquitectura implementada. La versión inicial proponía un cliente React, un backend Node.js con autenticación JWT y una cola BullMQ. El equipo optó por Django con plantillas renderizadas en el servidor; los motivos están en la sección "Justificación del diseño".
+
 ## Alcance
 
-El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-14: gestión de cuenta (crear, iniciar/cerrar sesión, recuperar acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión/edición manual, guardado automático del progreso, consulta del estado de los proyectos y exportación de resultados.
+El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-14: gestión de cuenta (crear, iniciar y cerrar sesión, recuperar el acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión y edición manual, guardado del progreso, consulta del estado de los proyectos y exportación de resultados.
 
 Quedan fuera del alcance del MVP, y se consideran para versiones posteriores:
 
-- Colaboración simultánea entre varios integrantes de un equipo y asignación de páginas (mencionado explícitamente en la Sección 1 como funcionalidad post-MVP).
+- Colaboración simultánea entre varios integrantes de un equipo y asignación de páginas.
 - Comentarios y notas terminológicas compartidas.
 - Integración con una plataforma de pagos.
 - Servicio de notificaciones (correo o push).
-- Panel administrativo completo (gestión avanzada de usuarios, reportes de soporte, configuración de límites); en el MVP se contempla como máximo una vista básica de monitoreo interno.
-- Reinserción automática del texto traducido dentro de la imagen (edición de imagen); el MVP exporta el texto traducido asociado a cada región, no una imagen recompuesta.
+- Panel administrativo completo (gestión avanzada de usuarios, reportes de soporte, configuración de límites).
+- Reinserción automática del texto traducido dentro de la imagen. El MVP exporta el texto traducido asociado a cada región, no una imagen recompuesta.
 
-El objetivo del MVP es validar, con el Product Owner y traductores reales, que el flujo "cargar página → OCR → traducción asistida → revisión → exportación" reduce el tiempo del proceso actual, antes de invertir en las funcionalidades colaborativas y comerciales de la solución completa.
+El objetivo del MVP es validar, con el Product Owner y traductores reales, que el flujo "cargar página → OCR → traducción asistida → revisión → exportación" reduce el tiempo del proceso actual, antes de invertir en las funcionalidades colaborativas y comerciales.
 
 ## Dimensiones del sistema y Requisitos no funcionales
 
@@ -561,86 +565,49 @@ El objetivo del MVP es validar, con el Product Owner y traductores reales, que e
 | Usuarios registrados | 50 – 200 (traductores freelance, equipos pequeños y estudiantes) |
 | Usuarios concurrentes | 10 – 30 simultáneos |
 | Álbumes por usuario | 5 – 30 en promedio |
-| Páginas por álbum | 10 – 60 (típico de un capítulo de manga/webtoon) |
-| Peticiones API (CRUD, consultas) | Carga baja–moderada, del orden de pocas decenas de peticiones/segundo en hora pico |
-| Peticiones de OCR/IA | Procesos costosos y no instantáneos; se manejan como trabajos asíncronos, no como peticiones síncronas de alta frecuencia |
-| Tiempo de respuesta UI (CRUD, navegación) | < 300 ms percibido |
+| Páginas por álbum | 10 – 60 (típico de un capítulo de manga o webtoon) |
+| Peticiones de la aplicación web | Carga baja a moderada, del orden de pocas decenas de peticiones por segundo en hora pico |
+| Peticiones de OCR e IA | Procesos costosos y no instantáneos; se ejecutan como tareas asíncronas |
+| Tiempo de respuesta de la interfaz | < 300 ms percibido |
 | Tiempo de extracción OCR por página | Meta: < 10 s |
 | Tiempo de generación de traducción IA por página | Meta: < 8 s |
-| Tamaño promedio de imagen | 1–8 MB por página |
-
-Estas cifras corresponden a un MVP orientado a validar el producto con un grupo reducido de usuarios reales, no a un escenario de escala masiva; el diseño, sin embargo, evita decisiones que impidan escalar horizontalmente más adelante (ver justificación en el diagrama de componentes).
+| Tamaño de imagen | Hasta 10 MB por página (límite configurado en la aplicación) |
 
 **Otros requisitos no funcionales**
 
-- **Seguridad**: autenticación basada en tokens (JWT) con contraseñas cifradas (hash + salt); comunicación exclusivamente por HTTPS; control de acceso para que un usuario solo pueda ver/editar sus propios álbumes; las claves de los servicios externos de OCR e IA se manejan en el backend, nunca expuestas al cliente.
-- **Privacidad de datos**: las imágenes de páginas (que pueden ser obra inédita de autores) se almacenan de forma privada por usuario, sin acceso público por defecto.
-- **Disponibilidad**: meta de disponibilidad del 99% para el MVP (no es un sistema de misión crítica); se acepta una ventana de mantenimiento.
-- **Usabilidad**: flujo de revisión pensado para minimizar clics repetitivos (aprobar/editar por región de texto), guardado automático para no perder trabajo en curso.
-- **Accesibilidad**: cumplimiento base de pautas WCAG nivel AA en el frontend (contraste, navegación por teclado, textos alternativos en imágenes de interfaz).
-- **Usabilidad/Contexto de uso**: diseño responsivo, priorizando escritorio/portátil (uso principal) con soporte funcional en tablet/móvil.
-- **Escalabilidad**: separación de las tareas de OCR e IA en procesos asíncronos (colas de trabajo) para poder escalar esos workers de forma independiente del resto del backend si el volumen de páginas crece.
-- **Mantenibilidad**: arquitectura por capas y módulos con responsabilidades claras, para facilitar que el equipo (5 personas) pueda trabajar en paralelo sobre frontend, backend y el módulo de OCR/IA.
-- **Portabilidad**: aplicación 100% web, sin dependencias de sistema operativo, ejecutable en navegadores modernos.
-- **Interoperabilidad**: comunicación con servicios externos (OCR, IA) mediante adaptadores/API, de forma que el proveedor concreto pueda cambiarse sin afectar el resto del sistema.
+- **Seguridad**: autenticación con las sesiones de Django (cookie de sesión, protección CSRF en todo formulario y vistas privadas sin caché del navegador); contraseñas guardadas con el hasher de Django (PBKDF2 con sal) y validadas con sus reglas de seguridad; HTTPS obligatorio en el despliegue. **Aislamiento por propietario**: un usuario solo ve o modifica sus álbumes y páginas, y un recurso ajeno responde 404 para no revelar que existe. Las claves de los servicios de OCR e IA viven solo en el servidor, en variables de entorno.
+- **Privacidad de datos**: las imágenes de las páginas, que pueden ser obra inédita, se guardan organizadas por usuario y sin acceso público. Servirlas con control de acceso es la deuda técnica DT-02, que se resuelve antes del primer despliegue.
+- **Disponibilidad**: meta del 99 % para el MVP; se acepta una ventana de mantenimiento.
+- **Usabilidad**: flujo de revisión pensado para minimizar clics repetitivos y guardado automático para no perder trabajo.
+- **Accesibilidad**: WCAG 2.1 nivel AA: foco visible, etiqueta asociada a cada campo, textos alternativos, regiones dinámicas anunciadas, navegación completa con teclado y respeto de `prefers-reduced-motion`.
+- **Diseño responsivo**: prioridad a escritorio y portátil, con soporte funcional en tableta y móvil.
+- **Escalabilidad**: el OCR y la IA se ejecutarán como tareas asíncronas en procesos de trabajo separados, para escalarlos sin escalar la aplicación web.
+- **Mantenibilidad**: monolito modular dividido en apps de Django con responsabilidades claras; estándares PEP 8 y Django Coding Style verificados con Ruff y Black; complejidad ciclomática máxima de 10.
+- **Portabilidad**: aplicación 100 % web, ejecutable en navegadores modernos sin instalar nada.
+- **Interoperabilidad**: los servicios externos de OCR e IA se conectarán mediante adaptadores, de forma que el proveedor pueda cambiarse sin afectar al resto del sistema.
 
 ## Modelado del dominio
 
 **Entidades principales**
 
-- **Usuario**: persona registrada en PaneLingo (traductor, creador, integrante de equipo o administrador). Tiene credenciales de acceso y es propietario de sus álbumes.
-- **Álbum**: agrupa las páginas y el progreso de traducción de un mismo cómic/manga/webtoon. Define idioma de origen, idioma de destino y estado general (en progreso / finalizado).
-- **Página**: imagen completa cargada en un álbum. Tiene un estado propio (pendiente, en revisión, revisada/finalizada) y contiene una o varias regiones de texto.
-- **RegionDeTexto**: zona de la imagen detectada como contenedora de texto (puede ser un globo de diálogo o un cuadro narrativo). Incluye texto de origen, texto de destino, confianza del OCR y estado de revisión humana.
-- **Traducción**: resultado generado por IA para una región de texto; puede ser editada y aprobada por el usuario; conserva relación con el texto de origen y el texto de destino final.
-- **Idioma**: catálogo de idiomas soportados, usado como idioma de origen o destino en un álbum.
-- **Exportación**: resultado descargable generado a partir de un álbum (o página) una vez que sus traducciones fueron revisadas/aprobadas.
+| Entidad | Descripción | Estado |
+| --- | --- | --- |
+| **Usuario** | Persona registrada. Se identifica por su correo y es propietaria de sus álbumes. | Implementada en el Sprint 1 |
+| **Idioma** | Catálogo de idiomas soportados: japonés, coreano, chino simplificado, francés, inglés, español, alemán y portugués (BR). | Implementada en el Sprint 1 |
+| **Álbum** | Agrupa las páginas de un mismo cómic. Tiene idioma de origen, idioma de destino distinto del de origen y un estado general: Borrador, En progreso, En revisión o Completado. | Implementada en el Sprint 1 |
+| **Página** | Imagen completa cargada en un álbum, con su número, su miniatura y su estado: Pendiente de procesamiento, Procesando, Procesada, Necesita revisión o Aprobada. | Implementada en el Sprint 1 |
+| **Región de texto** | Zona de la imagen que contiene texto (globo de diálogo o cuadro narrativo), con su texto de origen, su confianza del OCR y su estado de revisión. | Sprint 2 |
+| **Traducción** | Propuesta generada por IA para una región; puede editarse y aprobarse. | Sprint 2 y 3 |
+| **Exportación** | Archivo descargable generado a partir de las traducciones aprobadas de un álbum. | Sprint 3 |
 
 **Diagrama de clases (modelo de dominio)**
 
 ```mermaid
 classDiagram
     class Usuario {
-        +id
-        +nombre
         +correo
-        +passwordHash
-        +rol
-    }
-
-    class Album {
-        +id
-        +titulo
-        +idiomaOrigen
-        +idiomaDestino
-        +estado
-        +fechaCreacion
-    }
-
-    class Pagina {
-        +id
-        +numero
-        +imagenUrl
-        +estado
-        +fechaActualizacion
-    }
-
-    class RegionDeTexto {
-        +id
-        +tipo
-        +coordenadas
-        +textoOrigen
-        +textoDestino
-        +confianzaOCR
-        +revisadaPorUsuario
-    }
-
-    class Traduccion {
-        +id
-        +textoGenerado
-        +textoAprobado
-        +estado
-        +fechaGeneracion
+        +nombreVisible
+        +contrasenaHash
     }
 
     class Idioma {
@@ -648,77 +615,114 @@ classDiagram
         +nombre
     }
 
+    class Album {
+        +titulo
+        +estado
+        +fechaCreacion
+        +fechaActualizacion
+    }
+
+    class Pagina {
+        +numero
+        +imagen
+        +miniatura
+        +estado
+        +nombreOriginal
+        +ancho
+        +alto
+    }
+
+    class RegionDeTexto {
+        +tipo
+        +coordenadas
+        +textoOrigen
+        +confianzaOCR
+        +revisadaPorUsuario
+    }
+
+    class Traduccion {
+        +textoGenerado
+        +textoEditado
+        +estado
+        +fechaAprobacion
+    }
+
     class Exportacion {
-        +id
         +formato
         +fechaGeneracion
-        +url
+        +archivo
     }
 
     Usuario "1" --> "0..*" Album : posee
-    Album "1" --> "1..*" Pagina : contiene
+    Album "0..*" --> "1" Idioma : idiomaOrigen
+    Album "0..*" --> "1" Idioma : idiomaDestino
+    Album "1" --> "0..*" Pagina : contiene
     Pagina "1" --> "0..*" RegionDeTexto : contiene
     RegionDeTexto "1" --> "0..1" Traduccion : genera
     Album "1" --> "0..*" Exportacion : produce
-    Album "1" --> "1" Idioma : idiomaOrigen
-    Album "1" --> "1" Idioma : idiomaDestino
 ```
+
+Usuario, Idioma, Álbum y Página están implementadas. Región de texto, Traducción y Exportación son el diseño previsto para los sprints siguientes.
 
 ## Descripción de los componentes
 
-| Componente | Función | Tecnología propuesta |
-| --- | --- | --- |
-| **Cliente Web (SPA)** | Interfaz de usuario: login, gestión de álbumes/páginas, visor de páginas con regiones de texto, editor de traducciones, panel de progreso. Diseño responsivo. | React (o Next.js) + TypeScript, Tailwind CSS |
-| **API Gateway / Backend de aplicación** | Expone la API REST consumida por el cliente; orquesta la lógica de negocio (álbumes, páginas, traducciones); valida autenticación y autorización en cada petición. | Node.js con Express o NestJS |
-| **Servicio de Autenticación** | Registro, inicio/cierre de sesión, recuperación de acceso; emisión y validación de tokens JWT; hash de contraseñas. | JWT + bcrypt (o proveedor externo tipo Firebase Auth/Auth0 si se prefiere no gestionarlo directamente) |
-| **Módulo de Álbumes y Páginas** | Lógica de negocio de creación/edición/eliminación de álbumes, carga de páginas, cálculo de progreso por álbum. | Módulo dentro del backend, capa de servicios/casos de uso |
-| **Adaptador de OCR** | Traduce las peticiones del sistema hacia un proveedor externo de OCR (o motor propio), normaliza el resultado (regiones + texto + confianza) al modelo de dominio de PaneLingo. | Adaptador/wrapper en backend sobre un servicio externo de OCR (p. ej. Google Cloud Vision) o motor propio |
-| **Adaptador de IA de traducción** | Envía el texto de origen (con contexto de la página) a un modelo/API de IA y recibe la propuesta de traducción. | Adaptador/wrapper en backend sobre un modelo/API de IA de lenguaje |
-| **Cola de trabajos (Job Queue)** | Ejecuta el OCR y la traducción IA como procesos asíncronos, evitando bloquear al usuario mientras se procesan páginas; permite reintentos y escalado independiente de estos workers. | Redis + BullMQ (o equivalente) |
-| **Base de datos relacional** | Persiste usuarios, álbumes, páginas, regiones de texto, traducciones y su estado. | PostgreSQL |
-| **Almacenamiento de imágenes** | Guarda las imágenes originales de las páginas cargadas, de forma privada por usuario. | Almacenamiento de objetos en la nube (p. ej. Amazon S3 / Google Cloud Storage) |
-| **Servicio de Exportación** | Genera el archivo/paquete descargable con los textos traducidos aprobados por álbum o página. | Módulo dentro del backend |
-| **Panel administrativo (básico)** | Consulta de estado general de la plataforma y consumo de OCR/IA/almacenamiento. | Vista restringida dentro del mismo backend/frontend (rol administrador) |
+| Componente | Función | Tecnología | Estado |
+| --- | --- | --- | --- |
+| **Interfaz web** | Pantallas de autenticación, biblioteca de álbumes, detalle, edición, carga y eliminación de páginas. HTML generado en el servidor, CSS propio con variables de diseño y JavaScript mínimo para modales, confirmaciones y la cola de carga. | Django Templates, CSS, JavaScript vanilla | Implementado |
+| **Aplicación Django** | Rutas, vistas, formularios, validación y autorización. Un único proyecto desplegable dividido en apps. | Python 3.12, Django 5.2 | Implementado |
+| **App `accounts`** | Registro, inicio y cierre de sesión, recuperación de contraseña y modelo de usuario con el correo como identificador. | `django.contrib.auth` | Implementado |
+| **App `albums`** | Álbumes, idiomas y páginas: carga múltiple, validación real de la imagen, miniaturas y eliminación con limpieza de archivos. | Django, Pillow | Implementado |
+| **Base de datos** | Persiste usuarios, álbumes, idiomas y páginas. | SQLite en desarrollo, PostgreSQL en despliegue | Implementado (SQLite) |
+| **Almacenamiento de imágenes** | Archivos de páginas y miniaturas, organizados por usuario, con nombre generado por el servidor. | Sistema de archivos (`media/`), preparado para almacenamiento de objetos | Implementado (local) |
+| **Correo** | Envío del enlace de recuperación de contraseña. | Backend de consola en desarrollo; proveedor real fuera del MVP | Implementado (consola) |
+| **Tareas asíncronas** | Ejecutar el OCR y la traducción sin bloquear al usuario, con reintentos. | Celery o RQ sobre Redis, por decidir | Sprint 2 |
+| **Adaptador de OCR** | Traduce la respuesta del proveedor de OCR a regiones, texto y confianza. | Proveedor por definir | Sprint 2 |
+| **Adaptador de IA** | Envía el texto de origen con el contexto de la página y recibe la propuesta de traducción. | Proveedor por definir | Sprint 2 y 3 |
+| **Exportación** | Genera el archivo descargable con las traducciones aprobadas. | Módulo de Django | Sprint 3 |
+| **Integración continua** | Ejecuta el Quality Gate en cada pull request y bloquea el merge si falla. | GitHub Actions y ruleset de `main` | Implementado |
 
 ## Diagrama de componentes del sistema
 
+Las flechas continuas son componentes implementados en el Sprint 1; las discontinuas, componentes previstos.
+
 ```mermaid
 graph TD
-    U[Usuario / Traductor] -->|HTTPS| FE[Cliente Web SPA<br/>React]
-    FE -->|REST API / JWT| GW[API Gateway / Backend<br/>Node.js]
+    U[Traductor] -->|HTTPS| NAV[Navegador<br/>HTML, CSS y JavaScript]
+    NAV -->|Peticiones HTTP<br/>formularios con CSRF| DJ[Aplicación Django<br/>monolito modular]
 
-    GW --> AUTH[Servicio de Autenticación]
-    GW --> ALB[Módulo de Álbumes y Páginas]
-    GW --> EXP[Servicio de Exportación]
+    DJ --> ACC[App accounts<br/>autenticación y sesiones]
+    DJ --> ALB[App albums<br/>álbumes y páginas]
+    DJ -.-> OCRAPP[App de OCR<br/>prevista]
+    DJ -.-> TRAD[App de traducción<br/>prevista]
+    DJ -.-> EXP[Exportación<br/>prevista]
 
-    ALB --> DB[(Base de datos<br/>PostgreSQL)]
-    AUTH --> DB
-    EXP --> DB
+    ACC --> DB[(Base de datos<br/>SQLite o PostgreSQL)]
+    ALB --> DB
+    ALB --> FS[(Imágenes de páginas<br/>media/)]
+    ACC --> MAIL[Correo<br/>consola en desarrollo]
 
-    ALB -->|encola trabajo| QUEUE[[Cola de trabajos<br/>Redis / BullMQ]]
-
-    QUEUE --> OCRW[Worker OCR]
-    QUEUE --> IAW[Worker Traducción IA]
-
-    OCRW --> OCR_EXT[(Servicio externo de OCR)]
-    IAW --> IA_EXT[(API / Modelo de IA)]
-
-    OCRW --> DB
-    IAW --> DB
-
-    ALB --> STORAGE[(Almacenamiento de imágenes<br/>S3 / Cloud Storage)]
-    FE -->|carga/lectura de imágenes| STORAGE
+    OCRAPP -.->|encola| Q[[Cola de tareas<br/>por decidir]]
+    TRAD -.->|encola| Q
+    Q -.-> OCR_EXT[(Servicio de OCR)]
+    Q -.-> IA_EXT[(API de IA)]
+    EXP -.-> DB
 ```
 
-**Justificación del diseño**
+## Justificación del diseño
 
-Se propone un **monolito modular** (un único backend desplegable, dividido internamente en módulos con responsabilidades claras: autenticación, álbumes/páginas, exportación) en lugar de microservicios independientes. Esta decisión responde a las dimensiones del sistema estimadas para el MVP (decenas de usuarios concurrentes, no miles) y al tamaño del equipo (cinco personas cubriendo frontend, backend y OCR/IA): un monolito modular reduce la complejidad operativa (un solo servicio para desplegar, monitorear y depurar) y acelera el desarrollo, sin cerrar la puerta a extraer módulos como servicios independientes más adelante si el volumen de usuarios lo justifica.
+**Django con plantillas renderizadas en el servidor.** El equipo trabaja en Python y Django aporta de serie lo que el MVP necesita para ser seguro: autenticación, sesiones, protección CSRF, ORM con migraciones, validación de formularios y panel de administración. La mayor parte de la interacción del MVP son formularios y listados, que el renderizado en el servidor resuelve bien. Evita además mantener una API y un cliente SPA separados con un equipo de cinco personas de desarrollo. El JavaScript se limita a lo que aporta valor: modales, confirmaciones y la cola de carga de archivos.
 
-La única excepción deliberada a ese monolito es el **procesamiento de OCR e IA mediante una cola de trabajos asíncrona**. Estas operaciones son las más costosas en tiempo (varios segundos por página) y dependen de servicios externos; ejecutarlas de forma síncrona dentro de la misma petición HTTP bloquearía al usuario y degradaría el tiempo de respuesta general definido como requisito no funcional. Separarlas en workers permite: (1) que el usuario siga navegando mientras su página se procesa, (2) reintentar automáticamente si el proveedor externo de OCR/IA falla, y (3) escalar horizontalmente solo esos workers si el volumen de páginas crece, sin necesidad de escalar todo el backend.
+**Sesiones en lugar de tokens JWT.** No hay clientes externos que consuman una API. Las sesiones de Django se invalidan al cerrar sesión o al cambiar la contraseña, algo que con JWT exige mantener listas de revocación.
 
-El uso de **adaptadores** para OCR e IA (en vez de acoplar el backend directamente a un proveedor específico) responde al requisito de interoperabilidad: el equipo aún debe evaluar y comparar proveedores de OCR/IA (responsabilidad explícita del rol "Responsable de OCR e IA"), por lo que el proveedor concreto debe poder cambiarse sin reescribir la lógica de negocio.
+**Monolito modular.** Las dimensiones del MVP (decenas de usuarios concurrentes) y el tamaño del equipo no justifican microservicios. Un único despliegue, dividido en apps con responsabilidades claras, reduce la complejidad operativa sin impedir extraer módulos más adelante.
 
-Finalmente, se separa el **almacenamiento de imágenes** (objetos grandes y binarios) de la **base de datos relacional** (datos estructurados: usuarios, álbumes, páginas, traducciones), siguiendo la práctica estándar de no almacenar archivos binarios pesados directamente en la base de datos, lo que mantiene las consultas del backend rápidas y el almacenamiento de imágenes económicamente escalable.
+**OCR e IA asíncronos.** Son las operaciones más costosas y dependen de servicios externos. Ejecutarlas dentro de la petición HTTP bloquearía al usuario. Con una cola de tareas, el usuario sigue trabajando mientras su página se procesa, los fallos del proveedor se reintentan y los procesos de trabajo escalan por separado.
+
+**Adaptadores para OCR e IA.** El responsable de OCR e IA todavía debe comparar proveedores. Los adaptadores permiten cambiar de proveedor sin reescribir la lógica de negocio.
+
+**Imágenes fuera de la base de datos.** Los archivos binarios pesados se guardan en el sistema de archivos y la base de datos solo guarda su referencia. Así las consultas siguen siendo rápidas y el almacenamiento puede migrarse a un servicio de objetos.
+
+**CSS propio, sin framework.** Permite reproducir fielmente el mockup aprobado con variables de diseño propias y controlar la accesibilidad de cada componente.
 
 # Diseño de Interfaces
 
@@ -776,9 +780,14 @@ A continuación se muestran diferentes flujos propuestos y probados en el desarr
 ### Pantalla de revisión general del album
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/7724436e-573d-4567-8664-4198e83099fd" />
 
-## Acuerdos con el Prodcut Owner
+## Acuerdos con el Product Owner
 
-El product owner ha aceptado el diseño y el desarrollo teniendo en cuenta los siguientes elementos a mejorar:
-1. Permitir que el usuario decida si dejar la hoja en blanco, eliminando el texto de las burbujas o casillas correspondientes.
-2. Permitir cambiar las fuentes del texto e incluir nuevas fuentes si se dispone de la licencia correspondiente.
+Reunión de validación del prototipo con el Product Owner, **4 de agosto de 2026**. El acta completa está en [Ceremonias](Ceremonias).
 
+El Product Owner aceptó el diseño y el enfoque del producto, con tres mejoras:
+
+1. **Página en blanco.** Permitir que el usuario obtenga la página limpia, con las burbujas o los cuadros de texto en blanco y en su color original, para guardarla o añadir el texto después.
+2. **Fuentes tipográficas.** Ofrecer fuentes de cómic gratuitas como alternativa a las de pago, y permitir subir las fuentes para las que el usuario tenga licencia.
+3. **Traducción sin selector de estilo.** No pedir un tipo o estilo de traducción: un único bloque en el que la IA lea el contexto de la página y traduzca de forma lineal.
+
+La tercera ya se aplicó: el formulario de creación de álbum omite el estilo de traducción del mockup, y la historia [HU-16](https://github.com/RestrepoJuanP/PaneLingo/issues/16) la recoge como criterio. Las dos primeras implican editar la imagen, que el alcance del MVP deja fuera; quedan para una épica posterior.

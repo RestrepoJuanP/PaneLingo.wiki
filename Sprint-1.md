@@ -1,3 +1,8 @@
+> **Sprint 1 — índice de la entrega**
+> [Caso de negocio](#caso-de-negocio) · [Casos de prueba](#casos-de-prueba) · [Calidad del software](#calidad-del-software) · [Evidencias de calidad](#evidencias-de-calidad-del-software) · [Acuerdos con el PO](#acuerdos-con-el-po-tras-la-review-del-sprint)
+>
+> Páginas relacionadas: [Desarrollo](Sprint-1-Desarrollo) · [Trazabilidad](Sprint-1-Trazabilidad) · [Ceremonias](Ceremonias) · [Integración continua y PR aprobados por pares](Integración-continua-y-PR-aprobados-por-pares) · [Backlog](https://github.com/RestrepoJuanP/PaneLingo/issues) · [Hito Sprint 1](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1)
+
 # Caso de negocio
 
 ## Sección 1. Descripción del Negocio
@@ -32,7 +37,7 @@ A largo plazo, esta estructura también permite que PaneLingo evolucione desde u
 
 PaneLingo se encuentra en la intersección de tres áreas: traducción asistida por inteligencia artificial, reconocimiento de texto mediante OCR y distribución/localización de cómics digitales.
 
-Existe un mercado internacional considerable para el contenido gráfico digital. La Korea Creative Content Agency reportó que la industria surcoreana de webtoons alcanzó aproximadamente 2,285.6 mil millones de wones en ingresos durante 2024, un crecimiento del 4,4 % frente al año anterior. Además, las exportaciones se distribuyeron principalmente entre Japón, Norteamérica, China, Sudeste Asiático y Europa, evidenciando la necesidad de distribuir contenido entre mercados que utilizan diferentes idiomas.
+Existe un mercado internacional considerable para el contenido gráfico digital. La Korea Creative Content Agency reportó que la industria surcoreana de webtoons alcanzó aproximadamente 2.285,6 mil millones de wones en ingresos durante 2024, un crecimiento del 4,4 % frente al año anterior. Además, las exportaciones se distribuyeron principalmente entre Japón, Norteamérica, China, Sudeste Asiático y Europa, evidenciando la necesidad de distribuir contenido entre mercados que utilizan diferentes idiomas.
 
 Esta internacionalización también puede observarse en plataformas de distribución. WEBTOON Entertainment reporta actualmente alrededor de 155 millones de usuarios activos mensuales, más de 27 millones de creadores y presencia en más de 150 países. Estos datos no representan directamente el mercado de PaneLingo, pero sí muestran la escala internacional del ecosistema de historias gráficas digitales en el cual pueden existir necesidades de traducción y localización.
 
@@ -53,16 +58,19 @@ La existencia de estas herramientas confirma que existe interés por automatizar
 ### Fuentes consultadas
 
 - Korea Creative Content Agency (KOCCA), 2025 Webtoon Industry Survey: estadísticas de tamaño y exportación de la industria.
-https://sitehomebos.kocca.kr/kocca/koccanews/reportview.do?menuNo=204767&nttNo=1079&utm_source
+https://sitehomebos.kocca.kr/kocca/koccanews/reportview.do?menuNo=204767&nttNo=1079
 
 - WEBTOON Entertainment — Investor Relations: alcance internacional, usuarios y creadores. 
-https://ir.webtoon.com/?utm_source
+https://ir.webtoon.com/
 
 - Ichigo Reader — Pricing: características y modelo comercial de un competidor especializado.
-https://ichigoreader.com/subscription?utm_source
+https://ichigoreader.com/subscription
 
-- AI Manga Translator e ImageTrans: características, alcance y precios de alternativas especializadas.
+- AI Manga Translator — Pricing: características y precios de una alternativa especializada.
 https://ai-manga-translator.com/es/pricing
+
+- ImageTrans — BasicCAT: funciones y licencias de una herramienta de escritorio especializada en cómics.
+https://www.basiccat.org/imagetrans/
 
 ### 2.2 Segmentación del Mercado
 
@@ -158,7 +166,7 @@ Los principales beneficios para el cliente son:
 
 **Relación entre la propuesta de valor y las épicas**
 
-El esquema del Caso de Negocio solicita explícitamente que la propuesta de valor se encuentre conectada con las épicas y alineada con las historias de usuario. En PaneLingo esta relación puede documentarse así:
+Cada atributo de la propuesta de valor se conecta con una épica del backlog, y cada épica se descompone en historias de usuario:
 
 | Atributo de valor | Épica relacionada | Cómo aporta valor | 
 | --- | --- | --- | 
@@ -200,7 +208,9 @@ Se utilizarán los siguientes identificadores:
 
 Ejemplo:
 
-HU-01 → CA-01.1 → CP-01.1 → BUG-001
+HU-09 → CA-09.1 → CP-09.1 → BUG-043
+
+Los bugs se numeran con el número de su issue en GitHub (BUG-043 es el issue #43), igual que las historias de usuario (HU-09 es el issue #9).
 
 Los criterios de aceptación se redactan utilizando la estructura especificada por el documento maestro:
 
@@ -208,12 +218,14 @@ Dado que... / Cuando... / Entonces...
 
 El backlog original ya define criterios verificables para las historias del Sprint 1. A continuación se reformulan para adaptarlos al formato solicitado.
 
+Cada historia tiene además sus criterios y casos de prueba en su issue del [backlog](https://github.com/RestrepoJuanP/PaneLingo/issues). Los casos de prueba adicionales, verificados con pruebas automáticas, están en [Sprint 1 — Trazabilidad](Sprint-1-Trazabilidad).
+
 ## 3. Criterios de aceptación y casos de prueba
 
 ### HU-01 — Crear cuenta de usuario
 
 **Historia de usuario:**  
-Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo y gestionar mis proyectos.
+Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo y gestionar mis proyectos de traducción.
 
 ### Criterios de aceptación
 
@@ -230,7 +242,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 | **Pasos** | 1. Abrir registro. 2. Completar campos. 3. Presionar “Crear cuenta”. |
 | **Resultado esperado** | Se crea la cuenta y se muestra confirmación. |
 | **CA relacionado** | CA-01.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-01.2 — Registro con datos incompletos — Flujo alternativo
 
@@ -241,7 +253,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 | **Pasos** | Completar parcialmente el formulario e intentar registrarse. |
 | **Resultado esperado** | No se crea la cuenta y se indican los campos que requieren corrección. |
 | **CA relacionado** | CA-01.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### HU-02 — Iniciar sesión
 
@@ -262,7 +274,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 | **Pasos** | Introducir correo y contraseña correctos y seleccionar “Iniciar sesión”. |
 | **Resultado esperado** | El usuario accede al panel principal. |
 | **CA relacionado** | CA-02.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-02.2 — Contraseña incorrecta — Flujo alternativo
 
@@ -272,7 +284,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 | **Pasos** | Introducir correo correcto y contraseña incorrecta. |
 | **Resultado esperado** | El acceso es rechazado y aparece un mensaje de error. |
 | **CA relacionado** | CA-02.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -295,7 +307,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 | **Pasos** | Seleccionar “Cerrar sesión”. |
 | **Resultado esperado** | Sesión cerrada y redirección al inicio/login. |
 | **CA relacionado** | CA-03.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-03.2 — Acceso después de cerrar sesión — Flujo alternativo
 
@@ -305,7 +317,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 | **Pasos** | Intentar abrir directamente una URL privada. |
 | **Resultado esperado** | El sistema bloquea el acceso y solicita autenticación. |
 | **CA relacionado** | CA-03.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -328,7 +340,7 @@ Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contrase
 | **Pasos** | Solicitar recuperación, completar el procedimiento y definir una nueva contraseña. |
 | **Resultado esperado** | La nueva contraseña permite iniciar sesión. |
 | **CA relacionado** | CA-04.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-04.2 — Cuenta inexistente — Flujo alternativo
 
@@ -336,9 +348,9 @@ Como traductor, quiero recuperar el acceso a mi cuenta cuando olvide mi contrase
 |---|---|
 | **Precondición** | El correo ingresado no corresponde a una cuenta. |
 | **Pasos** | Solicitar recuperación utilizando ese correo. |
-| **Resultado esperado** | No se modifica ninguna cuenta y el sistema maneja correctamente la solicitud. |
+| **Resultado esperado** | No se envía ningún correo, no cambia ninguna contraseña y se muestra la misma confirmación que con un correo registrado, sin revelar si la cuenta existe. |
 | **CA relacionado** | CA-04.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -358,10 +370,10 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 | Campo | Descripción |
 |---|---|
 | **Precondición** | Usuario autenticado. |
-| **Pasos** | Seleccionar “Nuevo álbum”, completar datos y guardar. |
+| **Pasos** | Pulsar “Nuevo álbum”, escribir el título, elegir el idioma de origen y el de destino, y pulsar “Crear álbum”. |
 | **Resultado esperado** | Se crea el álbum y queda disponible para agregar páginas. |
 | **CA relacionado** | CA-05.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-05.2 — Crear álbum incompleto — Flujo alternativo
 
@@ -371,7 +383,7 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 | **Pasos** | Dejar un dato obligatorio sin completar e intentar guardar. |
 | **Resultado esperado** | El álbum no se crea y se muestra validación. |
 | **CA relacionado** | CA-05.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -394,7 +406,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 | **Pasos** | Escribir un título válido y guardar. |
 | **Resultado esperado** | El título aparece correctamente asociado al álbum. |
 | **CA relacionado** | CA-06.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-06.2 — Título vacío — Flujo alternativo
 
@@ -404,7 +416,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 | **Pasos** | Dejar título vacío e intentar guardar. |
 | **Resultado esperado** | El sistema solicita un título y no guarda información inválida. |
 | **CA relacionado** | CA-06.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -427,7 +439,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 | **Pasos** | Seleccionar idioma origen, idioma destino y guardar. |
 | **Resultado esperado** | Ambos idiomas quedan almacenados. |
 | **CA relacionado** | CA-07.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-07.2 — Idioma faltante — Flujo alternativo
 
@@ -437,7 +449,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 | **Pasos** | Seleccionar únicamente uno de los idiomas e intentar guardar. |
 | **Resultado esperado** | Se solicita completar la configuración. |
 | **CA relacionado** | CA-07.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -457,10 +469,10 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 | Campo | Descripción |
 |---|---|
 | **Precondición** | Existe un álbum perteneciente al usuario. |
-| **Pasos** | Abrir álbum, editar título o idiomas y guardar. |
+| **Pasos** | Abrir el álbum, pulsar “Editar álbum”, cambiar el título o los idiomas y pulsar “Guardar cambios”. |
 | **Resultado esperado** | Se muestran los nuevos valores al volver a consultar el álbum. |
 | **CA relacionado** | CA-08.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-08.2 — Cancelar edición — Flujo alternativo
 
@@ -470,7 +482,7 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 | **Pasos** | Modificar información y seleccionar “Cancelar”. |
 | **Resultado esperado** | Los cambios se descartan y se mantienen los valores anteriores. |
 | **CA relacionado** | CA-08.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -490,29 +502,29 @@ Como traductor, quiero cargar imágenes completas de páginas de cómic para com
 | Campo | Descripción |
 |---|---|
 | **Precondición** | Usuario autenticado y álbum existente. |
-| **Datos** | Imagen válida, por ejemplo PNG/JPG según formatos implementados. |
-| **Pasos** | Abrir álbum, seleccionar “Cargar página”, seleccionar imagen y confirmar. |
+| **Datos** | Imagen JPG, JPEG, PNG o WEBP de hasta 10 MB. |
+| **Pasos** | Abrir el álbum, pulsar “Añadir páginas”, elegir la imagen con “Elegir archivos” y pulsar “Cargar páginas”. |
 | **Resultado esperado** | La página aparece dentro del álbum. |
 | **CA relacionado** | CA-09.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-09.2 — Archivo no permitido — Flujo alternativo
 
 | Campo | Descripción |
 |---|---|
 | **Precondición** | Usuario dentro de un álbum. |
-| **Datos** | Archivo con formato no soportado. |
+| **Datos** | Archivo con formato no admitido (por ejemplo, un PDF) o que supera los 10 MB. |
 | **Pasos** | Intentar cargar el archivo. |
 | **Resultado esperado** | El archivo no se almacena y se informa el motivo. |
 | **CA relacionado** | CA-09.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
-### HU-10 — Eliminar imágenes completas de páginas
+### HU-10 — Eliminar páginas
 
 **Historia de usuario:**  
-Como usuario, quiero eliminar imágenes completas de páginas de cómic para retirar páginas que ya no necesito dentro de un álbum.
+Como traductor, quiero eliminar páginas de un álbum para retirar las que ya no necesito o que cargué por error.
 
 ### Criterios de aceptación
 
@@ -525,10 +537,10 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 | Campo | Descripción |
 |---|---|
 | **Precondición** | El álbum contiene al menos una página. |
-| **Pasos** | Seleccionar página, elegir “Eliminar” y confirmar. |
+| **Pasos** | Pulsar el botón de eliminar de la página y confirmar con “Eliminar página”. |
 | **Resultado esperado** | La página deja de aparecer en el álbum. |
 | **CA relacionado** | CA-10.1 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ### CP-10.2 — Cancelar eliminación — Flujo alternativo
 
@@ -538,7 +550,7 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 | **Pasos** | Solicitar eliminación y seleccionar “Cancelar”. |
 | **Resultado esperado** | La imagen permanece dentro del álbum. |
 | **CA relacionado** | CA-10.2 |
-| **Estado** | Completado |
+| **Estado** | Aprobada |
 
 ---
 
@@ -586,28 +598,32 @@ Para cada caso de prueba, el integrante responsable deberá:
 
 ### 5.2 Registro de ejecución
 
-| CP | Estado | Fecha | Bug |
-|---|---|---|---|
-| CP-01.1 | Aprobada | 04/09/2026 | N/A |
-| CP-01.2 | Aprobada | 04/09/2026 | N/A |
-| CP-02.1 | Aprobada | 04/09/2026 | N/A |
-| CP-02.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-03.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-03.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-04.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-04.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-05.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-05.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-06.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-06.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-07.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-07.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-08.1 | Aprobada | 04/09/2026 | N/A | 
-| CP-08.2 | Aprobada | 04/09/2026 | N/A | 
-| CP-09.1 | Aprobada | 04/09/2026 | BUG-001 / HU-09 | 
-| CP-09.2 | Aprobada | 04/09/2026 | BUG-001 / HU-09 | 
-| CP-10.1 | Aprobada | 04/09/2026 | BUG-002 / HU-10 | 
-| CP-10.2 | Aprobada | 07/09/2026 | BUG-002 / HU-10 | 
+Las fechas y horas son de Colombia y coinciden con los registros de GitHub: la fusión de cada historia, la apertura de cada bug y la fusión de su corrección.
+
+| CP | Fecha de ejecución | Resultado | Comportamiento inesperado | Reejecución tras la corrección |
+|---|---|---|---|---|
+| CP-01.1 | 04/09/2026 | Aprobada | — | — |
+| CP-01.2 | 04/09/2026 | Aprobada | — | — |
+| CP-02.1 | 04/09/2026 | Aprobada | — | — |
+| CP-02.2 | 04/09/2026 | Aprobada | — | — |
+| CP-03.1 | 04/09/2026 | Aprobada | — | — |
+| CP-03.2 | 04/09/2026 | Aprobada | — | — |
+| CP-04.1 | 04/09/2026 | Aprobada | — | — |
+| CP-04.2 | 04/09/2026 | Aprobada | — | — |
+| CP-05.1 | 04/09/2026 | Aprobada | — | — |
+| CP-05.2 | 04/09/2026 | Aprobada | — | — |
+| CP-06.1 | 04/09/2026 | Aprobada | — | — |
+| CP-06.2 | 04/09/2026 | Aprobada | — | — |
+| CP-07.1 | 04/09/2026 | Aprobada | — | — |
+| CP-07.2 | 04/09/2026 | Aprobada | — | — |
+| CP-08.1 | 04/09/2026 | Aprobada | — | — |
+| CP-08.2 | 04/09/2026 | Aprobada | — | — |
+| CP-09.1 | 04/09/2026 21:37 | Aprobada | [BUG-043](https://github.com/RestrepoJuanP/PaneLingo/issues/43): la zona de carga no mostraba los archivos seleccionados | 04/09/2026 21:59, tras el PR #44 — Aprobada |
+| CP-09.2 | 04/09/2026 | Aprobada | — | — |
+| CP-10.1 | 07/09/2026 11:57 | Aprobada | [BUG-046](https://github.com/RestrepoJuanP/PaneLingo/issues/46): comentarios de plantilla visibles en la rejilla de páginas | 07/09/2026 12:28, tras el PR #47 — Aprobada |
+| CP-10.2 | 07/09/2026 11:57 | Aprobada | [BUG-046](https://github.com/RestrepoJuanP/PaneLingo/issues/46): el mismo defecto visual | 07/09/2026 12:28, tras el PR #47 — Aprobada |
+
+**Sobre los dos bugs:** ninguno impedía el resultado esperado de su caso de prueba. En CP-09.1 la página sí quedaba cargada en el álbum, y en CP-10.1 y CP-10.2 la página sí se eliminaba o se conservaba según correspondía. Por eso los casos se clasifican como aprobados, y los defectos se registraron como **comportamientos inesperados** detectados durante la ejecución, cada uno con su issue, su corrección y su reejecución.
 
 ### Evidencias por cada CP:
 
@@ -752,7 +768,7 @@ En el flujo alternativo, se realiza la carga de archivos incompatibles y solo se
 
 <img width="2274" height="1339" alt="image" src="https://github.com/user-attachments/assets/0ddb6b96-ef10-42e5-b586-e448c5a7f862" />
 
-- **CP-010.1**:
+- **CP-10.1**:
 
 En el caso exitoso se completa la eliminación de una página ya cargada en un álbum
 
@@ -762,7 +778,7 @@ En el caso exitoso se completa la eliminación de una página ya cargada en un �
 
 <img width="1701" height="960" alt="image" src="https://github.com/user-attachments/assets/8bd2c1c7-02a2-4816-8119-e5baefbbb439" />
 
-- **CP-010.2**:
+- **CP-10.2**:
 
 En el flujo alternativo el usuario simplemente da al botón de cancelar y el álbum se mantendrá igual
 
@@ -774,7 +790,7 @@ Para garantizar la trazabilidad, cada caso de prueba debe estar relacionado con 
 
 ### 6.1 Matriz de trazabilidad
 
-| Historia | Criterio | Caso de prueba | Tipo | Bug si falla |
+| Historia | Criterio | Caso de prueba | Tipo | Bug registrado |
 |---|---|---|---|---|
 | HU-01 | CA-01.1 | CP-01.1 | Happy Path | N/A |
 | HU-01 | CA-01.2 | CP-01.2 | Alternativo | N/A |
@@ -792,10 +808,10 @@ Para garantizar la trazabilidad, cada caso de prueba debe estar relacionado con 
 | HU-07 | CA-07.2 | CP-07.2 | Alternativo | N/A |
 | HU-08 | CA-08.1 | CP-08.1 | Happy Path | N/A |
 | HU-08 | CA-08.2 | CP-08.2 | Alternativo | N/A |
-| HU-09 | CA-09.1 | CP-09.1 | Happy Path | BUG-001 |
-| HU-09 | CA-09.2 | CP-09.2 | Alternativo | BUG-001 |
-| HU-10 | CA-10.1 | CP-10.1 | Happy Path | BUG-002 |
-| HU-10 | CA-10.2 | CP-10.2 | Alternativo | BUG-002 |
+| HU-09 | CA-09.1 | CP-09.1 | Happy Path | BUG-043 |
+| HU-09 | CA-09.2 | CP-09.2 | Alternativo | N/A |
+| HU-10 | CA-10.1 | CP-10.1 | Happy Path | BUG-046 |
+| HU-10 | CA-10.2 | CP-10.2 | Alternativo | BUG-046 |
 
 El flujo de trazabilidad utilizado será:
 
@@ -832,6 +848,10 @@ Para el desarrollo de PaneLingo se utilizarán:
 | **Git + GitHub** | Control de versiones |
 | **Ruff** | Análisis estático |
 | **Black** | Formateo automático |
+| **Pillow** | Validación de imágenes y generación de miniaturas |
+| **SQLite / PostgreSQL** | Base de datos: SQLite en desarrollo, PostgreSQL previsto para despliegue |
+| **pip-audit** | Análisis de vulnerabilidades de las dependencias |
+| **GitHub Actions** | Integración continua |
 
 ---
 
@@ -995,20 +1015,22 @@ line-length = 88
 target-version = "py312"
 
 [tool.ruff.lint]
-select = [
-    "E",
-    "F",
-    "N",
-    "B",
-    "I",
-    "C90",
-]
+select = ["E", "F", "N", "B", "I", "C90"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las migraciones las genera Django automáticamente; solo se ignora E501,
+# por cadenas help_text heredadas de AbstractUser que Black no puede partir.
+"**/migrations/*.py" = ["E501"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
 ```
 
-> `target-version` deberá modificarse para coincidir con la versión de Python que finalmente adopte el equipo.
+El único ajuste fuera de `select` es la excepción de `E501` en las migraciones: Django las genera automáticamente y no deben reescribirse a mano.
 
 ### Significado de las reglas
 
@@ -1105,38 +1127,30 @@ Ejecutar todas las pruebas:
 python manage.py test
 ```
 
-Una estructura propuesta sería:
+La estructura real de las pruebas es:
 
 ```text
-albums/
-├── models.py
-├── views.py
-├── forms.py
-├── urls.py
-└── tests/
-    ├── __init__.py
-    ├── test_models.py
-    ├── test_views.py
-    └── test_forms.py
+accounts/tests/   test_forms.py · test_models.py · test_password_reset.py · test_views.py
+albums/tests/     test_detail.py · test_edit.py · test_forms.py · test_languages.py · test_models.py
+                  test_page_delete.py · test_pages.py · test_rename.py · test_views.py
+config/tests/     test_design_system.py · test_route_access.py · test_template_hygiene.py
 ```
 
-Por ejemplo:
+Al cierre del sprint hay 227 pruebas, todas en verde. Las que verifican un caso de prueba lo citan en su docstring. Por ejemplo, de `albums/tests/test_rename.py`:
 
 ```python
-from django.test import TestCase
+def test_a_single_character_title_is_accepted(self):
+    """Un título de un solo carácter es válido.
 
-from albums.models import Album
+    PaneLingo traduce manga y el traductor puede introducir el título
+    original; hay obras japonesas tituladas con un único kanji.
+    """
+    self.sign_in()
 
+    self.client.post(self.rename_url(self.album), data={"title": "凪"})
 
-class AlbumModelTest(TestCase):
-    def test_album_can_be_created(self):
-        album = Album.objects.create(
-            title="Example Comic",
-            source_language="Japanese",
-            target_language="Spanish",
-        )
-
-        self.assertEqual(album.title, "Example Comic")
+    self.album.refresh_from_db()
+    self.assertEqual(self.album.title, "凪")
 ```
 
 Estas pruebas automáticas complementan, pero **no sustituyen**, los casos de prueba funcionales HU–CA–CP diseñados para el Sprint 1.
@@ -1171,19 +1185,19 @@ feature/HU-10-delete-page
 Para bugs:
 
 ```text
-fix/BUG-001-invalid-login
+fix/BUG-043-upload-queue-feedback
 ```
 
 Para documentación:
 
 ```text
-docs/software-quality
+docs/sprint-1-evidence
 ```
 
 Para configuración:
 
 ```text
-chore/configure-ruff
+chore/project-bootstrap
 ```
 
 ### Flujo
@@ -1253,7 +1267,7 @@ Approval
 Merge
 ```
 
-### Workflow propuesto
+### Workflow implementado
 
 Archivo:
 
@@ -1262,54 +1276,64 @@ Archivo:
 ```
 
 ```yaml
-name: Quality
+name: Quality Gate
 
 on:
-  pull_request:
-    branches:
-      - main
-
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   quality:
+    name: Analisis estatico, pruebas y auditoria
     runs-on: ubuntu-latest
 
+    env:
+      # Valores de prueba: en CI no se toca ningun dato real y la base es una
+      # SQLite efimera creada por el propio ejecutor. El secreto real vive en
+      # las variables de entorno del despliegue, nunca en el repositorio.
+      DJANGO_SECRET_KEY: clave-solo-para-integracion-continua-no-usar-en-produccion
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+
     steps:
-      - name: Checkout repository
+      - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Preparar Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
 
-      - name: Install dependencies
+      - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install ruff black pip-audit
+          pip install -r requirements-dev.txt
 
-      - name: Run Ruff
+      - name: Ruff (analisis estatico)
         run: ruff check .
 
-      - name: Check formatting
+      - name: Black (verificacion de formato)
         run: black --check .
 
-      - name: Run Django checks
+      - name: Django system checks
         run: python manage.py check
 
-      - name: Run tests
+      - name: Pruebas automaticas
         run: python manage.py test
 
-      - name: Audit dependencies
-        run: pip-audit
+      # pip-audit es un paso obligatorio del Quality Gate y no debe eliminarse.
+      # Si una dependencia reporta una vulnerabilidad sin version corregida,
+      # se anade aqui --ignore-vuln <ID> con un comentario que justifique la
+      # excepcion y enlace el aviso; nunca se suprime el paso completo.
+      - name: Auditoria de dependencias
+        run: pip-audit -r requirements.txt
 ```
 
-La versión de Python deberá coincidir con la definida oficialmente para el proyecto.
+El nombre del job, `Analisis estatico, pruebas y auditoria`, es el que el ruleset de `main` exige como check obligatorio. GitHub identifica los checks por el nombre del job, no por el del workflow.
 
 ---
 
@@ -1410,26 +1434,30 @@ El archivo `.gitignore` debe ajustarse al ecosistema Python/Django:
 __pycache__/
 *.py[cod]
 
-# Virtual environments
+# Entornos virtuales
 .venv/
 venv/
 env/
 
 # Django
 db.sqlite3
-media/
+# Se ignora el CONTENIDO de media/, no el directorio: Git no desciende en un
+# directorio excluido, asi que la negacion del marcador no funcionaria.
+media/*
+!media/.gitkeep
 
-# Environment variables
+# Variables de entorno y secretos
 .env
 .env.*
+!.env.example
 
-# Tests / quality
+# Cobertura y cachés de herramientas
 .coverage
 htmlcov/
 .pytest_cache/
 .ruff_cache/
 
-# IDE
+# Editores
 .vscode/
 .idea/
 ```
@@ -1440,7 +1468,7 @@ Especialmente:
 .env
 ```
 
-no debe subirse al repositorio si contiene secretos.
+no debe subirse al repositorio si contiene secretos. En cambio, `.env.example`, sin secretos, sí se versiona como plantilla.
 
 ---
 
@@ -1452,11 +1480,12 @@ El proyecto conservará sus dependencias de ejecución en:
 requirements.txt
 ```
 
-Ejemplo conceptual:
+Contenido actual:
 
 ```text
-Django
-Pillow
+Django>=5.2,<6.0
+Pillow>=12.3,<13.0
+python-dotenv>=1.0,<2.0
 ```
 
 Las herramientas de desarrollo pueden almacenarse por separado:
@@ -1465,14 +1494,14 @@ Las herramientas de desarrollo pueden almacenarse por separado:
 requirements-dev.txt
 ```
 
-Por ejemplo:
+Contenido actual:
 
 ```text
 -r requirements.txt
 
-ruff
-black
-pip-audit
+ruff>=0.9,<1.0
+black>=25.0,<26.0
+pip-audit>=2.7,<3.0
 ```
 
 Esto evita mezclar herramientas utilizadas exclusivamente durante desarrollo con las dependencias necesarias para ejecutar PaneLingo.
@@ -1481,44 +1510,24 @@ Esto evita mezclar herramientas utilizadas exclusivamente durante desarrollo con
 
 ## 14. Estructura propuesta del proyecto Django
 
-Una estructura inicial coherente con las historias del Sprint 1 podría ser:
+La estructura actual del repositorio es:
 
 ```text
-panelingo/
-│
-├── .github/
-│   └── workflows/
-│       └── quality.yml
-│
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── accounts/
-│   ├── models.py
-│   ├── forms.py
-│   ├── views.py
-│   ├── urls.py
-│   └── tests/
-│
-├── albums/
-│   ├── models.py
-│   ├── forms.py
-│   ├── views.py
-│   ├── urls.py
-│   └── tests/
-│
-├── templates/
-├── static/
-├── media/
-│
+PaneLingo/
+├── .github/workflows/quality.yml   Integración continua (Quality Gate)
+├── accounts/                       Autenticación y modelo de usuario
+├── albums/                         Álbumes, idiomas y páginas
+├── config/                         Configuración del proyecto Django
+├── design/                         Mockup aprobado, tokens de diseño y capturas
+├── docs/                           Evidencias, trazabilidad y actas de ceremonias
+├── media/                          Imágenes cargadas (no versionadas)
+├── scripts/quality_gate.sh         Ejecución del Quality Gate con evidencia
+├── static/                         CSS y JavaScript
+├── templates/                      Plantillas de Django
 ├── manage.py
 ├── pyproject.toml
 ├── requirements.txt
 ├── requirements-dev.txt
-├── .gitignore
 └── README.md
 ```
 
@@ -1542,18 +1551,15 @@ line-length = 88
 target-version = "py312"
 
 [tool.ruff.lint]
-select = [
-    "E",
-    "F",
-    "N",
-    "B",
-    "I",
-    "C90",
-]
+select = ["E", "F", "N", "B", "I", "C90"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las migraciones las genera Django automáticamente; solo se ignora E501,
+# por cadenas help_text heredadas de AbstractUser que Black no puede partir.
+"**/migrations/*.py" = ["E501"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
-
 
 [tool.black]
 line-length = 88
@@ -1564,19 +1570,28 @@ target-version = ["py312"]
 
 ## 16. Quality Gate de PaneLingo
 
-Un Pull Request solamente podrá integrarse a `main` cuando:
+El Quality Gate se ejecuta en local al cierre de cada etapa, en este orden fijo:
+
+| Paso | Comando | Propósito |
+|---|---|---|
+| 1 | `ruff check . --fix` | Aplicar las correcciones seguras, incluido el orden de imports |
+| 2 | `black .` | Dar el formato definitivo |
+| 3 | `ruff check .` | Verificar que no quedan errores de análisis estático |
+| 4 | `black --check .` | Verificar que el formato es estable |
+| 5 | `python manage.py check` | Comprobaciones del sistema de Django |
+| 6 | `python manage.py test` | Pruebas automáticas |
+| 7 | `pip-audit -r requirements.txt` | Vulnerabilidades conocidas en las dependencias |
+
+El orden importa: Ruff corrige primero, Black da el formato final, y los pasos 3 y 4 verifican que ninguna herramienta deshace el trabajo de la otra.
+
+Un Pull Request solamente puede integrarse a `main` cuando:
 
 | Verificación | Condición |
 |---|---|
-| **Ruff** | ✅ Sin errores |
-| **Black** | ✅ Formato correcto |
-| **Django check** | ✅ Sin errores |
-| **Django tests** | ✅ Aprobados |
-| **pip-audit** | ✅ Sin vulnerabilidades que bloqueen la integración |
-| **CI** | ✅ Green |
-| **Conflictos** | ✅ Resueltos |
-| **Code Review** | ✅ Realizado |
-| **Approval** | ✅ Mínimo 1 |
+| **CI** | ✅ Job `Analisis estatico, pruebas y auditoria` en verde |
+| **Code Review** | ✅ Mínimo 1 aprobación de un par |
+| **Conversaciones** | ✅ Resueltas |
+| **Push directo y force push** | ❌ Bloqueados por el ruleset |
 
 ---
 
@@ -1673,9 +1688,9 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 | 3 | Salida de `black --check .` | Formateador configurado | [Etapa 12](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/evidence/sprint-1/etapa-12/E12-quality-gate-04-black-check.txt) · también está en cada etapa |
 | 4 | Salida de `manage.py check` | Validación del framework | [Etapa 12](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/evidence/sprint-1/etapa-12/E12-quality-gate-05-django-check.txt) · también está en cada etapa |
 | 5 | Salida de `manage.py test` | 227 pruebas automáticas | [Etapa 12](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/evidence/sprint-1/etapa-12/E12-quality-gate-06-django-test.txt) · también está en cada etapa |
-| 6 | Pull Request real | GitHub Flow, 15 PR en el sprint | [Lista de PR](https://github.com/RestrepoJuanP/PaneLingo/pulls?q=is%3Apr+is%3Aclosed) |
+| 6 | Pull Request real | GitHub Flow, 17 PR en el sprint | [Lista de PR](https://github.com/RestrepoJuanP/PaneLingo/pulls?q=is%3Apr+is%3Aclosed) |
 | 7 | GitHub Action en verde | Integración continua | [Capturas de integración continua](https://github.com/RestrepoJuanP/PaneLingo/wiki/Integración-continua-y-PR-aprobados-por-pares) |
-| 8 | Pull Request aprobado | Revisión por pares en los 15 PR | [Capturas de PR aprobados por pares](https://github.com/RestrepoJuanP/PaneLingo/wiki/Integración-continua-y-PR-aprobados-por-pares) |
+| 8 | Pull Request aprobado | Revisión por pares en los 17 PR | [Capturas de PR aprobados por pares](https://github.com/RestrepoJuanP/PaneLingo/wiki/Integración-continua-y-PR-aprobados-por-pares) |
 | 9 | Configuración de `main` | Protección de rama | Capturas, ver abajo |
 | 10 | Salida de `pip-audit` | Análisis de vulnerabilidades | [Etapa 12](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/evidence/sprint-1/etapa-12/E12-quality-gate-07-pip-audit.txt) · también está en cada etapa |
 
@@ -1694,9 +1709,13 @@ push directo y force push bloqueados.
 
 ---
 
-## Acuerdos con el PO tras review del sprint
+## Acuerdos con el PO tras la review del sprint
 
-- Durante nuestra review del sprint y la muestra de las funcionalidades actuales, llegamos a la conclusión con el PO de añadir 2 nuevas funciones que hagan la experiencia de uso de la app más cómoda para el usuario.
+La Sprint Review se hizo el **9 de septiembre de 2026** por videollamada, con todo el equipo y el Product Owner. La grabación se entregó en el formulario habilitado por el docente, y el acta está en [Ceremonias](Ceremonias).
 
-1. La implementación de búsqueda por título de los álbumes del usuario
-2. Implementar la posibilidad de editar la imagen de portada de cada álbum 
+El Product Owner dio por bueno el avance, sin observaciones sobre lo implementado. Probó un título de álbum largo con caracteres de idiomas asiáticos y se mostró correctamente. Pidió dos funciones nuevas, que ya están en el backlog:
+
+1. [HU-49 — Cambiar la imagen de portada del álbum](https://github.com/RestrepoJuanP/PaneLingo/issues/49)
+2. [HU-50 — Buscar álbumes por título](https://github.com/RestrepoJuanP/PaneLingo/issues/50)
+
+Su motivo: tiene más de 200 trabajos, muchos con títulos parecidos o con caracteres complejos, y hoy los localiza con la vista previa de Windows de la primera página.
