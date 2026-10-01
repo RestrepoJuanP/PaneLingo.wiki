@@ -12,13 +12,8 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 | Bugs registrados | [Issues con la etiqueta `bug`](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3Abug) |
 
 ## Captura del tablero
+<img alt="Screenshot 2026-10-01 173352" src="https://github.com/user-attachments/assets/4e465b8a-079b-4499-a939-f621be45dde2" />
 
-<!--
-  Para añadir la captura: edita esta página en la wiki, arrastra la imagen justo debajo de este comentario
-  y GitHub insertará el enlace a la imagen. Actualiza también la fecha de la captura.
--->
-
-**Fecha de la captura:** _por completar_
 
 ## Cómo está organizado
 
