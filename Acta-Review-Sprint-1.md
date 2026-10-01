@@ -1,4 +1,4 @@
-# Acta de Sprint Review — Sprint 1
+# Acta de Review — Sprint 1
 
 > Anexo de [Ceremonias](Ceremonias), de la sección [Sustentación](Sprint-1#sustentación) de la página Sprint 1. Copia versionada en el repositorio: [`docs/ceremonias/acta-review-sprint-1.md`](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/ceremonias/acta-review-sprint-1.md).
 
