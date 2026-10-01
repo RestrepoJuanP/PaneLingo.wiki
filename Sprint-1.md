@@ -1775,11 +1775,11 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 
 ### Protección de la rama `main`
 
-<img width="2040" height="1544" alt="image" src="https://github.com/user-attachments/assets/27d56196-a2ca-47e8-b967-b654d72d8d31" />
+<img alt="image" src="https://github.com/user-attachments/assets/27d56196-a2ca-47e8-b967-b654d72d8d31" />
 
-<img width="1950" height="1546" alt="image" src="https://github.com/user-attachments/assets/22f5c577-c075-4865-8c34-a4a854755b58" />
+<img alt="image" src="https://github.com/user-attachments/assets/22f5c577-c075-4865-8c34-a4a854755b58" />
 
-<img width="1986" height="898" alt="image" src="https://github.com/user-attachments/assets/9d591a62-22da-4f06-8435-6cd5514c1ce6" />
+<img alt="image" src="https://github.com/user-attachments/assets/9d591a62-22da-4f06-8435-6cd5514c1ce6" />
 
 
 Reglas activas: Pull Request obligatorio, mínimo 1 aprobación, status check
