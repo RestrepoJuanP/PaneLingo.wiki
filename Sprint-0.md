@@ -332,7 +332,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Simon Mazo**
+**Responsable: Andres Velez**
 
 ### US-03 - Cerrar sesión
 
@@ -357,7 +357,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Simon Mazo/Sebastian Salazar**
+**Responsable: Sebastian Salazar**
 
 ### US-04 - Recuperar contraseña
 
@@ -408,7 +408,7 @@ Como traductor, quiero crear un álbum para organizar las páginas perteneciente
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Simon Mazo/Sebastian Salazar**
+**Responsable: Juan Pablo Restrepo**
 
 ### US-06 - Asignar título al álbum
 
@@ -458,7 +458,7 @@ Como traductor, quiero seleccionar el idioma de origen y el idioma de destino de
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Sebastian Salazar/Simon Mazo**
+**Responsable: Juan Pablo Restrepo**
 
 ### US-08 - Editar álbum
 
@@ -483,7 +483,7 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Sebastian Salazar/Simon Mazo**
+**Responsable: Sebastian Salazar**
 
 ### US-09 - Cargar páginas
 
@@ -509,7 +509,7 @@ Como traductor, quiero cargar imágenes completas de páginas de cómic para com
 
 **Estimación de esfuerzo: L (modelo de tallas)**
 
-**Responsable: Simon Mazo**
+**Responsable: Tomás Sepúlveda**
 
 ### US-10 - Eliminar imágenes de páginas
 
@@ -535,7 +535,7 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Simon Mazo/Sebastian Salazar**
+**Responsable: Andres Velez**
 
 # Diseño de la Arquitectura
 
