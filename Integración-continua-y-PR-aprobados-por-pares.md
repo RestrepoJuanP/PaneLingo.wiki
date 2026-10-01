@@ -1,6 +1,28 @@
-# Evidencias de integración y pull requests
+# Anexo — Evidencias de integración continua y PR aprobados por pares
 
-- En este apartado de la wiki se encuentran evidencias de desarrollo con control e integración continua.
+> Anexo de la sección [Calidad del software](Sprint-1#calidad-del-software) de la página [Sprint 1](Sprint-1). Para cada etapa del sprint muestra la ejecución del pipeline en verde y el pull request aprobado por un par.
+
+## Índice de etapas
+
+| Etapa | Contenido | Carpeta |
+|---|---|---|
+| 01 | Bootstrap del proyecto e infraestructura de calidad | [`etapa-01/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-01) |
+| 02 | Sistema de diseño y layout base | [`etapa-02/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-02) |
+| 03 | HU-01 Crear cuenta | [`etapa-03/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-03) |
+| 04 | HU-02 Iniciar sesión | [`etapa-04/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-04) |
+| 05 | HU-03 Cerrar sesión y auditoría de vistas privadas | [`etapa-05/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-05) |
+| 06 | HU-04 Recuperar contraseña | [`etapa-06/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-06) |
+| 07 | HU-05 Crear álbum y modelo de dominio | [`etapa-07/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-07) |
+| 08 | HU-06 Título del álbum | [`etapa-08/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-08) |
+| 08b | HU-07 Idiomas del álbum | [`etapa-08b/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-08b) |
+| 09 | HU-08 Editar álbum | [`etapa-09/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-09) |
+| 10 | HU-09 Cargar páginas | [`etapa-10/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-10) |
+| 10b | BUG-043 | [`etapa-10b/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-10b) |
+| 11 | HU-10 Eliminar páginas | [`etapa-11/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-11) |
+| 11b | BUG-046 | [`etapa-11b/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-11b) |
+| 12 | Cierre del sprint, `check --deploy` y `makemigrations --check` | [`etapa-12/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1/etapa-12) |
+
+Cada carpeta contiene la salida de los siete pasos del Quality Gate y un resumen en Markdown con la rama, el commit y el estado del árbol de trabajo en el momento de generarla.
 
 ## Etapa 1
 

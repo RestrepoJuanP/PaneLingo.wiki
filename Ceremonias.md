@@ -1,5 +1,7 @@
 # Ceremonias
 
+> Anexo de la sección [Sustentación](Sprint-1#sustentación) de la página [Sprint 1](Sprint-1).
+
 Actas y evidencias de las ceremonias del equipo. Las actas completas están en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias). Las grabaciones, las transcripciones y las capturas de chat no se publican: contienen datos personales. Cada acta resume sus ideas principales.
 
 | Ceremonia | Fecha | Formato | Acta | Evidencia |

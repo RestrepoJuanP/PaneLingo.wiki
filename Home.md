@@ -15,10 +15,12 @@ Plataforma web para la **traducción asistida de cómics, manga y webtoons**. Ce
 
 ## Sprint 1 — MVP versión 1
 
-| Entregable | Dónde está |
-|---|---|
-| Caso de negocio | [Sprint 1 › Caso de negocio](Sprint-1#caso-de-negocio) |
-| Casos de prueba | [Sprint 1 › Casos de prueba](Sprint-1#casos-de-prueba) · [Trazabilidad HU–CA–CP–bug](Sprint-1-Trazabilidad) |
-| Calidad del software | [Sprint 1 › Calidad del software](Sprint-1#calidad-del-software) · [Integración continua y PR aprobados por pares](Integración-continua-y-PR-aprobados-por-pares) |
-| Desarrollo del MVP | [Sprint 1 — Desarrollo](Sprint-1-Desarrollo) · [código en el repositorio](https://github.com/RestrepoJuanP/PaneLingo) |
-| Ceremonias y review con el Product Owner | [Ceremonias](Ceremonias) |
+Toda la entrega está en la página **[Sprint 1](Sprint-1)**, con una sección por entregable:
+
+| Entregable | Sección | Anexo |
+|---|---|---|
+| Caso de negocio | [Sprint 1 › Caso de negocio](Sprint-1#caso-de-negocio) | — |
+| Casos de prueba | [Sprint 1 › Casos de prueba](Sprint-1#casos-de-prueba) | [Detalle de pruebas automáticas](Sprint-1-Trazabilidad) |
+| Calidad del software | [Sprint 1 › Calidad del software](Sprint-1#calidad-del-software) | [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares) |
+| Desarrollo MVP V1 | [Sprint 1 › Desarrollo MVP V1](Sprint-1#desarrollo-mvp-v1) | [Decisiones técnicas](Sprint-1-Desarrollo) |
+| Sustentación | [Sprint 1 › Sustentación](Sprint-1#sustentación) | [Ceremonias](Ceremonias) |

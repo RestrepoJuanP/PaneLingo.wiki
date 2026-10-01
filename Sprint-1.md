@@ -1,7 +1,12 @@
-> **Sprint 1 — índice de la entrega**
-> [Caso de negocio](#caso-de-negocio) · [Casos de prueba](#casos-de-prueba) · [Calidad del software](#calidad-del-software) · [Evidencias de calidad](#evidencias-de-calidad-del-software) · [Acuerdos con el PO](#acuerdos-con-el-po-tras-la-review-del-sprint)
+> **Sprint 1 — MVP versión 1: entrega completa**
 >
-> Páginas relacionadas: [Desarrollo](Sprint-1-Desarrollo) · [Trazabilidad](Sprint-1-Trazabilidad) · [Ceremonias](Ceremonias) · [Integración continua y PR aprobados por pares](Integración-continua-y-PR-aprobados-por-pares) · [Backlog](https://github.com/RestrepoJuanP/PaneLingo/issues) · [Hito Sprint 1](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1)
+> 1. [Caso de negocio](#caso-de-negocio)
+> 2. [Casos de prueba](#casos-de-prueba)
+> 3. [Calidad del software](#calidad-del-software)
+> 4. [Desarrollo MVP V1](#desarrollo-mvp-v1)
+> 5. [Sustentación](#sustentación)
+>
+> **Anexos:** [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares) · [Detalle de pruebas automáticas](Sprint-1-Trazabilidad) · [Decisiones técnicas](Sprint-1-Desarrollo) · [Ceremonias](Ceremonias)
 
 # Caso de negocio
 
@@ -218,7 +223,7 @@ Dado que... / Cuando... / Entonces...
 
 El backlog original ya define criterios verificables para las historias del Sprint 1. A continuación se reformulan para adaptarlos al formato solicitado.
 
-Cada historia tiene además sus criterios y casos de prueba en su issue del [backlog](https://github.com/RestrepoJuanP/PaneLingo/issues). Los casos de prueba adicionales, verificados con pruebas automáticas, están en [Sprint 1 — Trazabilidad](Sprint-1-Trazabilidad).
+Cada historia tiene además sus criterios y casos de prueba en su issue del [backlog](https://github.com/RestrepoJuanP/PaneLingo/issues). Los casos de prueba adicionales están en la [sección 7](#7-casos-de-prueba-adicionales).
 
 ## 3. Criterios de aceptación y casos de prueba
 
@@ -784,6 +789,44 @@ En el flujo alternativo el usuario simplemente da al botón de cancelar y el ál
 
 <img width="498" height="318" alt="image" src="https://github.com/user-attachments/assets/37cbb2e2-7263-41b6-997e-fc02f4ce4972" />
 
+### 5.3 Detalle de los bugs reportados
+
+> Los identificadores no son consecutivos porque el contador de *issues* de GitHub es **compartido con los pull requests**.
+
+#### BUG-043 — La zona de carga no muestra los archivos seleccionados
+
+| | |
+|---|---|
+| Issue | [#43](https://github.com/RestrepoJuanP/PaneLingo/issues/43) |
+| Detectado en | HU-09, durante la ejecución manual de CP-09.1 |
+| Rama | `fix/BUG-043-upload-queue-feedback` |
+| PR | [#44](https://github.com/RestrepoJuanP/PaneLingo/issues/44) |
+
+**Síntoma:** tras pulsar "Elegir archivos" y seleccionar, la pantalla seguía mostrando el texto inicial.
+
+**Corrección:** cola de selección en cliente con miniatura, nombre, tamaño y estado; posibilidad de quitar archivos; aviso temprano de extensión o tamaño no admitidos.
+
+**Lo importante de la corrección:** los límites **no se escriben en el JavaScript**. El servidor los emite como atributos de datos y el navegador los lee de ahí, con una prueba que verifica que cambiar el ajuste cambia el atributo. Y el aviso del navegador **nunca bloquea el envío**: es una comodidad, y la autoridad es el servidor.
+
+#### BUG-046 — Comentarios de plantilla renderizados como texto visible
+
+| | |
+|---|---|
+| Issue | [#46](https://github.com/RestrepoJuanP/PaneLingo/issues/46) |
+| Detectado en | HU-10, revisión de la rejilla de páginas |
+| Rama | `fix/BUG-046-template-comments` |
+| PR | [#47](https://github.com/RestrepoJuanP/PaneLingo/issues/47) |
+
+**Síntoma:** los comentarios `{# ... #}` de varias líneas aparecían como texto en la interfaz. La sintaxis breve de Django solo funciona en una línea.
+
+**Alcance real, mayor que el reportado:** 46 comentarios en 35 plantillas, prácticamente todas las escritas desde la Etapa 2.
+
+**Por qué no se detectó antes:** ninguna prueba podía delatarlo. Todas comprobaban que **apareciera** lo que debía aparecer, ninguna que **no apareciera** lo que no debía.
+
+**Corrección:** conversión a `{% comment %} … {% endcomment %}` y tres pruebas nuevas que verifican delimitadores, texto de comentarios en las 14 pantallas principales, y sintaxis en el código de todas las plantillas.
+
+Se corrigió además un problema **independiente**: la etiqueta `Pendiente de procesamiento` desbordaba la celda de 146 px y pisaba el botón de eliminar.
+
 ## 6. Conexión HU–CA–CP–Errores
 
 Para garantizar la trazabilidad, cada caso de prueba debe estar relacionado con un criterio de aceptación y una historia de usuario. En caso de fallo, el bug correspondiente deberá conservar esta misma relación.
@@ -830,6 +873,42 @@ Corrección
         ↓
 Reejecución
 ```
+
+---
+
+## 7. Casos de prueba adicionales
+
+Además de los 20 casos anteriores, cada historia del Sprint 1 tiene criterios adicionales: reglas que ya estaban implementadas y probadas, pero que no figuraban como criterio. Se registran aquí con su caso de prueba. También están en el issue de cada historia, en el [backlog](https://github.com/RestrepoJuanP/PaneLingo/issues).
+
+Los casos automáticos se ejecutaron en el pipeline de integración continua sobre `main` (commit `13934c4`, 12/09/2026): 227 pruebas, todas en verde. Qué prueba automática verifica cada caso está en el anexo [Detalle de pruebas automáticas](Sprint-1-Trazabilidad).
+
+| HU | CA | Criterio de aceptación | CP | Tipo | Ejecución | Resultado |
+|---|---|---|---|---|---|---|
+| [HU-01](https://github.com/RestrepoJuanP/PaneLingo/issues/1) | CA-01.3 | Dado que ya existe una cuenta con un correo, cuando un visitante intenta registrarse con ese correo, aunque cambie mayúsculas, entonces no se crea otra cuenta y se informa que el correo ya está registrado. | CP-01.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-01](https://github.com/RestrepoJuanP/PaneLingo/issues/1) | CA-01.4 | Dado que el usuario tiene la sesión iniciada, cuando abre la pantalla de registro, entonces el sistema lo lleva a "Mis álbumes". | CP-01.4 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-02](https://github.com/RestrepoJuanP/PaneLingo/issues/2) | CA-02.3 | Dado que el usuario inicia sesión, cuando marca la casilla "Mantener la sesión iniciada", entonces la sesión dura dos semanas; si no la marca, termina al cerrar el navegador. | CP-02.3 | Happy path | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-02](https://github.com/RestrepoJuanP/PaneLingo/issues/2) | CA-02.4 | Dado que un visitante intentó abrir una página privada, cuando inicia sesión, entonces llega a esa página; si la dirección de retorno apunta a otro sitio, llega a "Mis álbumes". | CP-02.4 | Happy path | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-02](https://github.com/RestrepoJuanP/PaneLingo/issues/2) | CA-02.5 | Dado que el usuario tiene la sesión iniciada, cuando abre la pantalla de inicio de sesión, entonces el sistema lo lleva a "Mis álbumes". | CP-02.5 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-03](https://github.com/RestrepoJuanP/PaneLingo/issues/3) | CA-03.3 | Dado que el usuario cerró sesión, cuando pulsa "Atrás" en el navegador, entonces no se muestra contenido privado. | CP-03.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-04](https://github.com/RestrepoJuanP/PaneLingo/issues/4) | CA-04.3 | Dado un enlace de recuperación ya usado, alterado, caducado o con identificador inválido, cuando el usuario lo abre, entonces se indica que no es válido, se ofrece solicitar otro y la contraseña no cambia. | CP-04.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-04](https://github.com/RestrepoJuanP/PaneLingo/issues/4) | CA-04.4 | Dado un enlace de recuperación vigente, cuando el usuario escribe una contraseña débil o dos contraseñas que no coinciden, entonces la contraseña no cambia y se informa el error. | CP-04.4 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-04](https://github.com/RestrepoJuanP/PaneLingo/issues/4) | CA-04.5 | Dado que el usuario tiene sesiones abiertas en otros navegadores, cuando restablece su contraseña, entonces esas sesiones dejan de ser válidas. | CP-04.5 | Happy path | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-05](https://github.com/RestrepoJuanP/PaneLingo/issues/5) | CA-05.3 | Dado que el formulario de creación se manipula para asignar el álbum a otra cuenta, cuando se envía, entonces el álbum se crea a nombre de la cuenta con la sesión iniciada. | CP-05.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-06](https://github.com/RestrepoJuanP/PaneLingo/issues/6) | CA-06.3 | Dado un álbum propio, cuando el usuario le pone un título de un solo carácter, como "凪", entonces el título se guarda. | CP-06.3 | Happy path | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-06](https://github.com/RestrepoJuanP/PaneLingo/issues/6) | CA-06.4 | Dado un álbum propio, cuando el usuario lo renombra, entonces sus idiomas y su estado no cambian. | CP-06.4 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-06](https://github.com/RestrepoJuanP/PaneLingo/issues/6) | CA-06.5 | Dado un álbum de otra cuenta, cuando el usuario intenta renombrarlo, entonces recibe "Página no encontrada" y el título no cambia. | CP-06.5 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-07](https://github.com/RestrepoJuanP/PaneLingo/issues/7) | CA-07.3 | Dado que el usuario crea o edita un álbum, cuando elige el mismo idioma como origen y como destino, entonces el álbum no se guarda y se informa el error. | CP-07.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-08](https://github.com/RestrepoJuanP/PaneLingo/issues/8) | CA-08.3 | Dado que el usuario edita un álbum, cuando envía datos inválidos, entonces no se guarda ningún cambio, ni siquiera parcial. | CP-08.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-08](https://github.com/RestrepoJuanP/PaneLingo/issues/8) | CA-08.4 | Dado un álbum de otra cuenta, cuando el usuario intenta editarlo, entonces recibe "Página no encontrada". Además, el estado del álbum no es editable. | CP-08.4 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | CA-09.3 | Dado un lote con imágenes válidas e inválidas, cuando el usuario lo carga, entonces las válidas se cargan y las inválidas se rechazan con su motivo. | CP-09.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | CA-09.4 | Dado el formulario de carga, cuando el usuario lo envía sin archivos, entonces ve "No seleccionaste ningún archivo." | CP-09.4 | Alternativo | Sin prueba automática | Pendiente |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | CA-09.5 | Dada una imagen válida de menos de 2 megapíxeles, cuando el usuario la carga, entonces se carga con un aviso de baja resolución. | CP-09.5 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | CA-09.6 | Dada la pantalla de carga, cuando el usuario elige o arrastra archivos, entonces ve su miniatura, nombre, tamaño y estado antes de cargarlos. | CP-09.6 | Happy path | Manual, en el navegador (04/09/2026) | Aprobada |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | CA-09.7 | Dado un álbum de otra cuenta, cuando el usuario intenta cargar páginas en él, entonces recibe "Página no encontrada" y no se guarda nada. | CP-09.7 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-10](https://github.com/RestrepoJuanP/PaneLingo/issues/10) | CA-10.3 | Dada una página de un álbum de otra cuenta, cuando el usuario intenta eliminarla, entonces recibe "Página no encontrada" y la página sigue intacta. | CP-10.3 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+| [HU-10](https://github.com/RestrepoJuanP/PaneLingo/issues/10) | CA-10.4 | Dada una página propia, cuando se abre con GET la dirección de eliminación, entonces se muestra la confirmación y no se borra nada. | CP-10.4 | Alternativo | Automática, en el pipeline de CI (12/09/2026) | Aprobada |
+
+**Resumen:** 23 casos adicionales; 21 aprobados con prueba automática, 1 aprobado con verificación manual y 1 pendiente (CP-09.4, sin prueba automática).
 
 ---
 
@@ -1508,7 +1587,7 @@ Esto evita mezclar herramientas utilizadas exclusivamente durante desarrollo con
 
 ---
 
-## 14. Estructura propuesta del proyecto Django
+## 14. Estructura del proyecto Django
 
 La estructura actual del repositorio es:
 
@@ -1674,7 +1753,7 @@ No se debe afirmar que una práctica está **implementada** hasta que exista evi
 
 Con esta configuración, PaneLingo mantiene una estrategia de calidad coherente con **Python + Django** y cubre los elementos obligatorios y adicionales planteados para el Sprint 1.
 
-# Evidencias de Calidad del Software
+## 20. Evidencias de calidad del software
 
 Repositorio: https://github.com/RestrepoJuanP/PaneLingo
 Evidencias en texto: `docs/evidence/sprint-1/`
@@ -1707,15 +1786,150 @@ Reglas activas: Pull Request obligatorio, mínimo 1 aprobación, status check
 `Analisis estatico, pruebas y auditoria` requerido, conversaciones resueltas,
 push directo y force push bloqueados.
 
+### Resultado del Quality Gate al cierre del sprint
+
+Los siete pasos, en el orden fijado, se ejecutaron al cierre de cada una de las 14 etapas. **Todas terminaron en 7/7 verde.**
+
+| Paso | Comando | Resultado en la etapa 12 |
+|---|---|---|
+| 1 | `ruff check . --fix` | All checks passed |
+| 2 | `black .` | Sin cambios |
+| 3 | `ruff check .` | All checks passed |
+| 4 | `black --check .` | Sin cambios |
+| 5 | `python manage.py check` | Sin incidencias |
+| 6 | `python manage.py test` | 227 pruebas, OK |
+| 7 | `pip-audit -r requirements.txt` | Sin vulnerabilidades conocidas |
+
+La captura de evidencias está automatizada en `scripts/quality_gate.sh`, que ejecuta los siete pasos aunque alguno falle y registra el código de salida de cada uno, con cabecera de fecha, rama, commit y versión de herramienta.
+
+### Comprobaciones adicionales de cierre
+
+| Comando | Resultado |
+|---|---|
+| `python manage.py makemigrations --check --dry-run` | *No changes detected* — no hay migraciones pendientes |
+| `python manage.py check --deploy` | 4 advertencias, todas de configuración de HTTPS. Ver [Deudas técnicas y pendientes](#deudas-técnicas-y-pendientes) |
+
+### Incidencias resueltas durante el sprint
+
+- **Pillow 11.3.0** acumulaba 25 vulnerabilidades conocidas. Se actualizó a 12.3.0 en lugar de ignorarlas.
+- **`E501` en migraciones autogeneradas:** las cadenas `help_text` que hereda `AbstractUser` no se pueden partir. Se añadió un `per-file-ignores` limitado a una regla y una ruta, con el motivo comentado.
+
 ---
 
-## Acuerdos con el PO tras la review del sprint
+# Desarrollo MVP V1
 
-La Sprint Review se hizo el **9 de septiembre de 2026** por videollamada, con todo el equipo y el Product Owner. La grabación se entregó en el formulario habilitado por el docente, y el acta está en [Ceremonias](Ceremonias).
+**Objetivo del sprint:** habilitar el acceso del usuario, la creación y configuración de proyectos, y la gestión inicial de páginas, incluyendo su carga y eliminación.
 
-El Product Owner dio por bueno el avance, sin observaciones sobre lo implementado. Probó un título de álbum largo con caracteres de idiomas asiáticos y se mostró correctamente. Pidió dos funciones nuevas, que ya están en el backlog:
+**Resultado:** objetivo cumplido. Las diez historias comprometidas están cerradas en el [hito Sprint 1](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1) y el código está en el [repositorio](https://github.com/RestrepoJuanP/PaneLingo).
 
-1. [HU-49 — Cambiar la imagen de portada del álbum](https://github.com/RestrepoJuanP/PaneLingo/issues/49)
-2. [HU-50 — Buscar álbumes por título](https://github.com/RestrepoJuanP/PaneLingo/issues/50)
+## Cumplimiento funcional
 
-Su motivo: tiene más de 200 trabajos, muchos con títulos parecidos o con caracteres complejos, y hoy los localiza con la vista previa de Windows de la primera página.
+| HU | Título | Entregado | PR |
+|---|---|---|---|
+| [HU-01](https://github.com/RestrepoJuanP/PaneLingo/issues/1) | Crear cuenta | Registro con nombre, correo, contraseña con confirmación y aceptación de términos. Validación completa y autenticación automática tras el alta. | [#34](https://github.com/RestrepoJuanP/PaneLingo/pull/34) |
+| [HU-02](https://github.com/RestrepoJuanP/PaneLingo/issues/2) | Iniciar sesión | Autenticación por correo. Mensaje de error genérico e idéntico para credenciales inválidas, correo inexistente y cuenta inactiva. Casilla de sesión persistente funcional. | [#35](https://github.com/RestrepoJuanP/PaneLingo/pull/35) |
+| [HU-03](https://github.com/RestrepoJuanP/PaneLingo/issues/3) | Cerrar sesión | Cierre por POST desde el bloque de perfil, en escritorio y en móvil. Auditoría completa de acceso a vistas privadas. | [#36](https://github.com/RestrepoJuanP/PaneLingo/pull/36) |
+| [HU-04](https://github.com/RestrepoJuanP/PaneLingo/issues/4) | Recuperar contraseña | Flujo de cuatro pantallas sobre las vistas nativas de Django, con correo en texto plano y HTML. Enlace de un solo uso con caducidad de una hora. | [#37](https://github.com/RestrepoJuanP/PaneLingo/pull/37) |
+| [HU-05](https://github.com/RestrepoJuanP/PaneLingo/issues/5) | Crear álbum | Modelo de dominio (`Language`, `Album`), biblioteca con rejilla de tarjetas, portada determinista y creación como modal con degradación a página. | [#38](https://github.com/RestrepoJuanP/PaneLingo/pull/38) |
+| [HU-06](https://github.com/RestrepoJuanP/PaneLingo/issues/6) | Título del álbum | Validación reforzada y renombrado rápido desde la biblioteca. | [#39](https://github.com/RestrepoJuanP/PaneLingo/pull/39) |
+| [HU-07](https://github.com/RestrepoJuanP/PaneLingo/issues/7) | Idiomas del álbum | Selectores con apariencia de pill sobre grupos de radios nativos. Regla de origen distinto de destino. | [#40](https://github.com/RestrepoJuanP/PaneLingo/pull/40) |
+| [HU-08](https://github.com/RestrepoJuanP/PaneLingo/issues/8) | Editar álbum | Pantalla de detalle completa y edición de la información. Cancelar sin escritura. | [#41](https://github.com/RestrepoJuanP/PaneLingo/pull/41) |
+| [HU-09](https://github.com/RestrepoJuanP/PaneLingo/issues/9) | Cargar páginas | Modelo `ComicPage`, carga múltiple, validación real con Pillow, generación de miniaturas y cola de resultados por archivo. | [#42](https://github.com/RestrepoJuanP/PaneLingo/pull/42) y [#44](https://github.com/RestrepoJuanP/PaneLingo/pull/44) |
+| [HU-10](https://github.com/RestrepoJuanP/PaneLingo/issues/10) | Eliminar páginas | Borrado con confirmación, limpieza de archivos en disco y cobertura del borrado en cascada. | [#45](https://github.com/RestrepoJuanP/PaneLingo/pull/45) y [#47](https://github.com/RestrepoJuanP/PaneLingo/pull/47) |
+
+### Pantallas construidas
+
+Autenticación (iniciar sesión, crear cuenta), recuperación de contraseña (solicitar, confirmación de envío, nueva contraseña, resultado), biblioteca de álbumes, crear álbum, detalle de álbum, editar álbum, renombrar álbum, cargar páginas, elegir álbum para cargar, eliminar página. Más `/design-system/`, que es una referencia de estilos solo para desarrollo.
+
+## Gestión técnica del desarrollo
+
+El Sprint 1 entrega el MVP de **autenticación y gestión de álbumes y páginas** de PaneLingo. Las diez historias de usuario están implementadas y sus veinte casos de prueba cubiertos por pruebas automáticas.
+
+| Indicador | Valor |
+|---|---|
+| Historias de usuario entregadas | 10 de 10 |
+| Casos de prueba cubiertos | 20 de 20, más 23 adicionales |
+| Pruebas automáticas | 227, todas en verde |
+| Quality Gate | 7 de 7 pasos en verde en las 14 etapas |
+| Bugs registrados y cerrados | 2 |
+| Módulos Python | 51 |
+| Plantillas | 38 |
+
+- **GitHub Flow:** una rama por historia de usuario (`feature/HU-XX-…`) y una por bug (`fix/BUG-XXX-…`). Ningún cambio entró a `main` sin pull request.
+- **Revisión por pares:** los 17 pull requests del sprint tienen el pipeline en verde y la aprobación de un integrante distinto del autor. El ruleset de `main` lo exige (sección 20).
+- **Commits:** formato Conventional Commits con el identificador de la historia o del bug, por ejemplo `feat(albums): HU-09 add page upload with image validation`.
+- **Trabajo por etapas:** cada etapa terminó con el Quality Gate de 7 pasos en verde y su evidencia versionada en [`docs/evidence/sprint-1/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-1). Las capturas están en el anexo [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares).
+- **Backlog:** cada historia es un issue con sus criterios en formato Dado / cuando / entonces, sus casos de prueba, su talla y su responsable, en el tablero [PaneLingo Backlog](https://github.com/users/RestrepoJuanP/projects/3).
+
+## Deudas técnicas y pendientes
+
+Deudas registradas al cierre del sprint:
+
+| ID | Deuda | Gravedad | Momento de resolverla |
+|---|---|---|---|
+| DT-01 | Sin pruebas de navegador para el JavaScript | Media | Cuando el equipo decida sobre el stack de pruebas de cliente |
+| DT-02 | Los archivos de `media/` no tienen control de acceso | **Alta** | **Antes del primer despliegue** |
+| DT-03 | Umbral de baja resolución sin calibrar | Baja | Cuando exista el OCR |
+| DT-04 | `check --deploy`: cuatro advertencias de HTTPS | **Alta** | **Antes del primer despliegue** |
+| DT-05 | Sin paginación en la biblioteca ni en la rejilla de páginas | Media | Cuando un álbum supere las ~100 páginas |
+| DT-06 | Sin límite de archivos por lote de carga | Baja | Junto con DT-05 |
+
+#### DT-02 y DT-04 merecen atención antes de cualquier despliegue
+
+**DT-02 — Control de acceso a los archivos.** Verificado empíricamente: con `DEBUG=True`, una cuenta ajena y un visitante anónimo obtienen **200** al pedir la URL directa de una imagen privada. Las vistas HTML sí están protegidas —el detalle del álbum devuelve 404 a una cuenta ajena— pero el archivo se sirve sin comprobación.
+
+El nombre en disco es un identificador aleatorio, así que la URL no es adivinable, pero **eso es ofuscación, no control de acceso**: quien obtenga la URL una vez la conserva.
+
+Con `DEBUG=False` Django deja de servir esa ruta y responde 404, pero en un despliegue real el servidor web sirve `/media/` y el agujero reaparece salvo que se configure lo contrario.
+
+**DT-04 — Configuración de HTTPS.** `check --deploy` reporta cuatro advertencias con `DEBUG=False`: `SECURE_HSTS_SECONDS`, `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE` y `CSRF_COOKIE_SECURE`. Las cuatro son **aceptables en desarrollo** —activarlas rompería el servidor local, que no usa HTTPS— y **obligatorias antes de un despliegue real**. No se han silenciado.
+
+Pendientes funcionales que pasan al Sprint 2:
+
+- [HU-11](https://github.com/RestrepoJuanP/PaneLingo/issues/11) y [HU-21](https://github.com/RestrepoJuanP/PaneLingo/issues/21) quedaron adelantadas: la rejilla de páginas y la biblioteca de álbumes ya existen como apoyo de otras historias.
+- CP-09.4 no tiene prueba automática (sección 7).
+- Las solicitudes del Product Owner en la review: [HU-49](https://github.com/RestrepoJuanP/PaneLingo/issues/49) y [HU-50](https://github.com/RestrepoJuanP/PaneLingo/issues/50).
+
+## Decisiones técnicas
+
+Las decisiones de diseño del sprint, con su justificación, y las propuestas que quedaron abiertas para el Product Owner están en el anexo [Decisiones técnicas](Sprint-1-Desarrollo). En resumen:
+
+- Modelo de usuario propio, identificado por el correo, desde la primera migración.
+- Toda vista privada combina sesión obligatoria y prohibición de caché.
+- Aislamiento por propietario en tres capas: formularios, vistas y consultas. Un recurso ajeno responde 404.
+- El enlace de recuperación de contraseña caduca en una hora.
+- La imagen se valida abriéndola con Pillow; el nombre en disco lo genera el servidor.
+- Los archivos se borran con una señal, también al eliminar un álbum o una cuenta.
+- Las páginas no se renumeran al borrar.
+
+---
+
+# Sustentación
+
+## Sprint Review con el Product Owner
+
+| Campo | Valor |
+|---|---|
+| Fecha | 9 de septiembre de 2026 |
+| Modalidad | Videollamada con todo el equipo y el Product Owner |
+| Duración | Aproximadamente 12 minutos |
+| Grabación | Entregada en el formulario habilitado por el docente |
+| Acta | [Ceremonias › Sprint Review del Sprint 1](Ceremonias#sprint-review-del-sprint-1--9-de-septiembre-de-2026) |
+
+**Qué se presentó.** El problema que resuelve PaneLingo, las diez historias del sprint agrupadas por épica y una demostración en vivo: registro de una cuenta, creación y configuración de un álbum, renombrado, edición de idiomas y carga de varias páginas con el aviso de baja resolución.
+
+**Observaciones del Product Owner.** Probó un título de álbum largo con caracteres de idiomas asiáticos y se mostró correctamente. No tuvo observaciones sobre lo implementado. Pidió dos funciones nuevas, porque tiene más de 200 trabajos, muchos con títulos parecidos, y hoy los localiza con la vista previa de Windows de la primera página.
+
+**Compromisos.**
+
+| # | Compromiso | Seguimiento |
+|---|---|---|
+| 1 | Permitir cambiar la imagen de portada de cada álbum | [HU-49](https://github.com/RestrepoJuanP/PaneLingo/issues/49) |
+| 2 | Buscar los álbumes del usuario por título | [HU-50](https://github.com/RestrepoJuanP/PaneLingo/issues/50) |
+| 3 | Presentar el alcance del siguiente sprint en la próxima review | Equipo |
+
+Las deudas y los elementos que quedaron pendientes están en [Desarrollo MVP V1 › Deudas técnicas y pendientes](#deudas-técnicas-y-pendientes).
+
+## Ceremonias del sprint
+
+Durante el Sprint 1 no hubo dailies sincrónicas: el equipo se coordinó por su chat de WhatsApp. Tampoco hubo una retrospectiva como reunión; los acuerdos de mejora para el Sprint 2 surgieron en ese chat. Las actas de todas las ceremonias, desde la validación del prototipo con el Product Owner el 4 de agosto, están en el anexo [Ceremonias](Ceremonias) y en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias).
