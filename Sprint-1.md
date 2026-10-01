@@ -1914,7 +1914,7 @@ Las decisiones de diseño del sprint, con su justificación, y las propuestas qu
 | Modalidad | Videollamada con todo el equipo y el Product Owner |
 | Duración | Aproximadamente 12 minutos |
 | Grabación | Entregada en el formulario habilitado por el docente |
-| Acta | [Ceremonias › Sprint Review del Sprint 1](Ceremonias#sprint-review-del-sprint-1--9-de-septiembre-de-2026) |
+| Acta | [Acta de la Sprint Review](Acta-Sprint-Review-Sprint-1) |
 
 **Qué se presentó.** El problema que resuelve PaneLingo, las diez historias del sprint agrupadas por épica y una demostración en vivo: registro de una cuenta, creación y configuración de un álbum, renombrado, edición de idiomas y carga de varias páginas con el aviso de baja resolución.
 
@@ -1932,4 +1932,4 @@ Las deudas y los elementos que quedaron pendientes están en [Desarrollo MVP V1 
 
 ## Ceremonias del sprint
 
-Durante el Sprint 1 no hubo dailies sincrónicas: el equipo se coordinó por su chat de WhatsApp. Tampoco hubo una retrospectiva como reunión; los acuerdos de mejora para el Sprint 2 surgieron en ese chat. Las actas de todas las ceremonias, desde la validación del prototipo con el Product Owner el 4 de agosto, están en el anexo [Ceremonias](Ceremonias) y en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias).
+Durante el Sprint 1 no hubo dailies sincrónicas: el equipo se coordinó por su chat de WhatsApp. Tampoco hubo una retrospectiva como reunión; los acuerdos de mejora para el Sprint 2 surgieron en ese chat. Las actas de todas las ceremonias, desde la [validación del prototipo con el Product Owner](Acta-reunión-con-el-PO-Sprint-0) el 4 de agosto, están indexadas en el anexo [Ceremonias](Ceremonias) y en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias).

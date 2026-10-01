@@ -782,7 +782,7 @@ A continuación se muestran diferentes flujos propuestos y probados en el desarr
 
 ## Acuerdos con el Product Owner
 
-Reunión de validación del prototipo con el Product Owner, **4 de agosto de 2026**. El acta completa está en [Ceremonias](Ceremonias).
+Reunión de validación del prototipo con el Product Owner, **4 de agosto de 2026**. El acta completa está en [Acta de la reunión con el PO — Sprint 0](Acta-reunión-con-el-PO-Sprint-0).
 
 El Product Owner aceptó el diseño y el enfoque del producto, con tres mejoras:
 

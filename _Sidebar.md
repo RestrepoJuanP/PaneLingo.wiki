@@ -15,6 +15,9 @@
 - [Detalle de pruebas automáticas](Sprint-1-Trazabilidad)
 - [Decisiones técnicas](Sprint-1-Desarrollo)
 - [Ceremonias](Ceremonias)
+  - [Reunión con el PO — Sprint 0](Acta-reunión-con-el-PO-Sprint-0)
+  - [Coordinación — Sprint 1](Registro-de-coordinación-Sprint-1)
+  - [Sprint Review — Sprint 1](Acta-Sprint-Review-Sprint-1)
 
 **Proyecto**
 - [Backlog](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue)
