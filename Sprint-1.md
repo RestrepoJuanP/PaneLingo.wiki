@@ -665,7 +665,7 @@ En el caso exitoso, se devuelve al usuario a la pantalla de inicio de sesión y 
 
 Al intentar entrar nuevamente a la sesión con la URL privada, la web pide nuevamente la autenticación del usuario por lo que esta lo lleva nuevamente a la página de inicio
 
-<img  alt="image" src="https://github.com/user-attachments/assets/fd08cecd-c9fd-4394-abfd-661655967b96" />
+<img width="2442" height="1206" alt="image" src="https://github.com/user-attachments/assets/fd08cecd-c9fd-4394-abfd-661655967b96" />
 
 - **CP-04.1**:
 
@@ -689,7 +689,7 @@ En el caso alternativo, si el correo de la cuenta no se encuentra registrado en 
 
 El caso exitoso permite la creación del álbum con la asignación de un nombre y los idiomas que se trabajan en este
 
-<img alt="image" src="https://github.com/user-attachments/assets/99f82e9e-df38-48cd-9691-2f02693b4d44" />
+<img width="2213" height="312" alt="image" src="https://github.com/user-attachments/assets/99f82e9e-df38-48cd-9691-2f02693b4d44" />
 
 <img width="420" height="767" alt="image" src="https://github.com/user-attachments/assets/4f681047-545e-4eb0-84b9-fa5c2d0eadcd" />
 
@@ -736,9 +736,9 @@ En el flujo alternativo, se le pide al usuario que elija los idiomas del álbum 
 
 En el caso exitoso, se muestra una notificación abajo en la pantalla tras la actualización de los datos del álbum
 
-<img alt="image" src="https://github.com/user-attachments/assets/0db248ee-3dbd-4bb0-8b9d-5537c90325b2" />
+<img width="2270" height="673" alt="image" src="https://github.com/user-attachments/assets/0db248ee-3dbd-4bb0-8b9d-5537c90325b2" />
 
-<img alt="image" src="https://github.com/user-attachments/assets/c5895ea3-8256-4975-951d-e3fbc4ffa0c5" />
+<img width="2273" height="1344" alt="image" src="https://github.com/user-attachments/assets/c5895ea3-8256-4975-951d-e3fbc4ffa0c5" />
 
 - **CP-08.2**:
 
@@ -754,29 +754,29 @@ En caso exitoso, se suben páginas/archivos y estas quedan disponibles para futu
 
 <img width="685" height="437" alt="image" src="https://github.com/user-attachments/assets/5702cd85-c022-4bb8-8e98-ddfd27d45b90" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/11073748-5ca7-4b0d-a597-6d3f2841438f" />
+<img width="2274" height="334" alt="image" src="https://github.com/user-attachments/assets/11073748-5ca7-4b0d-a597-6d3f2841438f" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/9ae1b9f1-c0bd-4f06-bd17-ee67fbc4f8c6" />
+<img width="2277" height="1330" alt="image" src="https://github.com/user-attachments/assets/9ae1b9f1-c0bd-4f06-bd17-ee67fbc4f8c6" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/616eaa19-1ace-43a3-8a95-7b46e08fdc97" />
+<img width="2267" height="835" alt="image" src="https://github.com/user-attachments/assets/616eaa19-1ace-43a3-8a95-7b46e08fdc97" />
 
 - **CP-09.2**:
 
 En el flujo alternativo, se realiza la carga de archivos incompatibles y solo se suben los archivos aceptados, se muestra una notificación de aceptación y de denegación para los archivos no aceptados
 
-<img  alt="image" src="https://github.com/user-attachments/assets/3ae0149d-df72-4657-8454-6d230f7eb416" />
+<img width="2264" height="1346" alt="image" src="https://github.com/user-attachments/assets/3ae0149d-df72-4657-8454-6d230f7eb416" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/0ddb6b96-ef10-42e5-b586-e448c5a7f862" />
+<img width="2274" height="1339" alt="image" src="https://github.com/user-attachments/assets/0ddb6b96-ef10-42e5-b586-e448c5a7f862" />
 
 - **CP-10.1**:
 
 En el caso exitoso se completa la eliminación de una página ya cargada en un álbum
 
-<img  alt="image" src="https://github.com/user-attachments/assets/aa182fe0-2fd9-485b-8655-0692c6f97898" />
+<img width="1175" height="465" alt="image" src="https://github.com/user-attachments/assets/aa182fe0-2fd9-485b-8655-0692c6f97898" />
 
 <img width="472" height="350" alt="image" src="https://github.com/user-attachments/assets/3b7860f9-9414-40b3-b084-81a4826824b8" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/8bd2c1c7-02a2-4816-8119-e5baefbbb439" />
+<img width="1701" height="960" alt="image" src="https://github.com/user-attachments/assets/8bd2c1c7-02a2-4816-8119-e5baefbbb439" />
 
 - **CP-10.2**:
 
@@ -1696,11 +1696,11 @@ Evidencias en texto: `docs/evidence/sprint-1/`
 
 ### Protección de la rama `main`
 
-<img alt="image" src="https://github.com/user-attachments/assets/27d56196-a2ca-47e8-b967-b654d72d8d31" />
+<img width="2040" height="1544" alt="image" src="https://github.com/user-attachments/assets/27d56196-a2ca-47e8-b967-b654d72d8d31" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/22f5c577-c075-4865-8c34-a4a854755b58" />
+<img width="1950" height="1546" alt="image" src="https://github.com/user-attachments/assets/22f5c577-c075-4865-8c34-a4a854755b58" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/9d591a62-22da-4f06-8435-6cd5514c1ce6" />
+<img width="1986" height="898" alt="image" src="https://github.com/user-attachments/assets/9d591a62-22da-4f06-8435-6cd5514c1ce6" />
 
 
 Reglas activas: Pull Request obligatorio, mínimo 1 aprobación, status check
