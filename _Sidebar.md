@@ -17,7 +17,7 @@
 - [Ceremonias](Ceremonias)
   - [Reunión con el PO — Sprint 0](Acta-reunión-con-el-PO-Sprint-0)
   - [Coordinación — Sprint 1](Registro-de-coordinación-Sprint-1)
-  - [Review — Sprint 1](Acta-Sprint-Review-Sprint-1)
+  - [Review — Sprint 1](Acta-Review-Sprint-1)
 
 **Proyecto**
 - [Backlog y tablero](Backlog-y-tablero)
