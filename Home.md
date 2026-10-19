@@ -27,7 +27,7 @@ Toda la entrega está en la página **[Sprint 1](Sprint-1)**, con una sección p
 
 ## Sprint 2 — MVP versión 2
 
-Toda la entrega está en la página **[Sprint 2](https://github.com/RestrepoJuanP/PaneLingo/wiki/Sprint-2)**, con una sección por entregable:
+Toda la entrega está en la página **[Sprint 2](Sprint-2)**, con una sección por entregable:
 
 | Entregable | Sección | Anexo |
 |---|---|---|
