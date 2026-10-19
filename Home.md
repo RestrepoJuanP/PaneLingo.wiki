@@ -24,3 +24,15 @@ Toda la entrega está en la página **[Sprint 1](Sprint-1)**, con una sección p
 | Calidad del software | [Sprint 1 › Calidad del software](Sprint-1#calidad-del-software) | [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares) |
 | Desarrollo MVP V1 | [Sprint 1 › Desarrollo MVP V1](Sprint-1#desarrollo-mvp-v1) | [Decisiones técnicas](Sprint-1-Desarrollo) |
 | Sustentación | [Sprint 1 › Sustentación](Sprint-1#sustentación) | [Ceremonias](Ceremonias) |
+
+## Sprint 2 — MVP versión 2
+
+Toda la entrega está en la página **[Sprint 1](Sprint-1)**, con una sección por entregable:
+
+| Entregable | Sección | Anexo |
+|---|---|---|
+|  | [Sprint 1 › Caso de negocio](Sprint-1#caso-de-negocio) | — |
+|  | [Sprint 1 › Casos de prueba](Sprint-1#casos-de-prueba) | [Detalle de pruebas automáticas](Sprint-1-Trazabilidad) |
+|  | [Sprint 1 › Calidad del software](Sprint-1#calidad-del-software) | [Evidencias de integración continua](Integración-continua-y-PR-aprobados-por-pares) |
+| Desarrollo MVP V2 | [Sprint 1 › Desarrollo MVP V1](Sprint-1#desarrollo-mvp-v1) | [Decisiones técnicas](Sprint-1-Desarrollo) |
+| Sustentación | [Sprint 1 › Sustentación](Sprint-1#sustentación) | [Ceremonias](Ceremonias) |
