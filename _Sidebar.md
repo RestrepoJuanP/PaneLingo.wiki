@@ -19,6 +19,13 @@
   - [Coordinación — Sprint 1](Registro-de-coordinación-Sprint-1)
   - [Review — Sprint 1](Acta-Review-Sprint-1)
 
+**Sprint 2 — entrega**
+- [1. Caso de negocio](Sprint-1#caso-de-negocio)
+- [2. Casos de prueba](Sprint-1#casos-de-prueba)
+- [3. Calidad del software](Sprint-1#calidad-del-software)
+- [4. Desarrollo MVP V1](Sprint-1#desarrollo-mvp-v1)
+- [5. Sustentación](Sprint-1#sustentación)
+
 **Proyecto**
 - [Backlog y tablero](Backlog-y-tablero)
 - [Repositorio](https://github.com/RestrepoJuanP/PaneLingo)
