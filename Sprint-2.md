@@ -557,6 +557,107 @@ Como traductor, quiero eliminar páginas de un álbum para retirar las que ya no
 | **CA relacionado** | CA-10.2 |
 | **Estado** | Aprobada |
 
+### HU-12 — Detectar regiones de texto
+
+**Historia de usuario:**  
+Como traductor, quiero que el sistema detecte automáticamente las regiones con texto de una página para no tener que marcarlas a mano.
+
+Decisiones técnicas: [ADR-001 — Proveedor de detección y OCR, y ejecución asíncrona](https://github.com/RestrepoJuanP/PaneLingo/blob/feature/HU-12-detect-text-regions/docs/adr/ADR-001-proveedor-ocr-y-tareas-asincronas.md). Implementación: [PR #54](https://github.com/RestrepoJuanP/PaneLingo/pull/54).
+
+### Criterios de aceptación
+
+**CA-12.1:** Dado que el usuario tiene una página propia en "Pendiente de procesamiento", cuando pulsa "Procesar página", entonces la página pasa a "Procesando", el usuario puede seguir usando PaneLingo y, al terminar la detección, la página pasa a "Procesada" con sus regiones de texto guardadas, cada una con su posición y su tipo (globo de diálogo o cuadro narrativo).
+
+**CA-12.2:** Dado que la página ya está "Procesada", cuando el usuario la abre, entonces ve cada región resaltada sobre la imagen y numerada según el orden de lectura del idioma de origen: de derecha a izquierda en japonés.
+
+**CA-12.3:** Dado que la página no contiene texto, cuando el usuario la procesa, entonces la página pasa a "Procesada" con 0 regiones y se muestra "No se detectó texto en esta página."
+
+**CA-12.4:** Dado que el servicio externo no responde o devuelve un error, cuando el usuario procesa la página, entonces la página pasa a "Error", se muestra el motivo con la opción "Reintentar" y no se pierden los datos que la página ya tenía.
+
+**CA-12.5:** Dado que la página ya tiene regiones detectadas, cuando el usuario pulsa "Volver a procesar", entonces el sistema pide confirmación antes de reemplazarlas.
+
+**CA-12.6:** Dado que una página pertenece a otra cuenta, cuando el usuario intenta verla o procesarla desde su dirección directa, entonces recibe "Página no encontrada" (404).
+
+> **Cambio respecto al backlog:** CA-12.4 decía que la página "vuelve a Pendiente de procesamiento". El 2026-10-20 se decidió añadir el estado **"Error"**, para distinguir una página que falló de una que nunca se procesó (supuesto S1 del ADR-001).
+
+### CP-12.1 — Procesar una página — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Sesión iniciada; página propia en "Pendiente de procesamiento". |
+| **Pasos** | Abrir la página desde la rejilla del álbum, pulsar "Procesar página", navegar a otra pantalla y volver. |
+| **Resultado esperado** | La página pasa a "Procesando" y la aplicación sigue respondiendo. Al terminar, la vista se actualiza sola: la página queda "Procesada" y cada región se guarda con su posición y su tipo. |
+| **CA relacionado** | CA-12.1 |
+| **Prueba automática** | `albums/tests/test_processing.py` › `ProcessPageTests`, `LiveRefreshTests` |
+| **Estado** | Aprobada |
+
+### CP-12.2 — Ver las regiones en orden de lectura — Happy Path
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Página propia "Procesada", en un álbum con japonés como idioma de origen, con dos globos en la misma fila. |
+| **Pasos** | Abrir la página y recorrer las regiones con el tabulador. |
+| **Resultado esperado** | Cada región aparece resaltada y numerada; la de la derecha es la n.º 1. Cada región enlaza con su elemento de la lista y el lector de pantalla anuncia su número y su tipo. En un álbum coreano, la n.º 1 es la de la izquierda. |
+| **CA relacionado** | CA-12.2 |
+| **Prueba automática** | `test_processing.py` › `RegionDisplayTests`; `test_ocr_layout.py` › `ReadingOrderTests` |
+| **Estado** | Aprobada |
+
+### CP-12.3 — Página sin texto — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Página propia sin texto, en "Pendiente de procesamiento". |
+| **Pasos** | Pulsar "Procesar página" y esperar a que termine. |
+| **Resultado esperado** | La página pasa a "Procesada" con 0 regiones y se muestra "No se detectó texto en esta página." |
+| **CA relacionado** | CA-12.3 |
+| **Prueba automática** | `test_processing.py` › `PageWithoutTextTests` |
+| **Estado** | Aprobada |
+
+### CP-12.4 — Falla el servicio de detección — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | El servicio de detección no responde o devuelve un error. |
+| **Pasos** | Pulsar "Procesar página"; después, con el servicio repuesto, pulsar "Reintentar". |
+| **Resultado esperado** | La página pasa a "Error", con el chip rojo también en la rejilla del álbum, el motivo y la opción "Reintentar"; las regiones anteriores se conservan. Lo mismo ocurre si se queda "Procesando" más de cinco minutos. Al reintentar, termina en "Procesada". |
+| **CA relacionado** | CA-12.4 |
+| **Prueba automática** | `test_processing.py` › `DetectionFailureTests`; `test_ocr_providers.py` › `AzureReadFailureTests` |
+| **Estado** | Aprobada |
+
+### CP-12.5 — Volver a procesar una página ya procesada — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Página propia "Procesada" con regiones. |
+| **Pasos** | Pulsar "Volver a procesar" y seleccionar "Cancelar"; repetir y confirmar con "Volver a procesar". |
+| **Resultado esperado** | Se pide confirmación porque se reemplazarán las regiones. Al cancelar no cambia nada; al confirmar, las regiones se reemplazan por las nuevas. |
+| **CA relacionado** | CA-12.5 |
+| **Prueba automática** | `test_processing.py` › `ReprocessTests` |
+| **Estado** | Aprobada |
+
+### CP-12.6 — Solo se procesan páginas propias — Flujo alternativo
+
+| Campo | Descripción |
+|---|---|
+| **Precondición** | Existe una página de otra cuenta. |
+| **Pasos** | Abrir su dirección directa y enviar una petición a su dirección de procesar. |
+| **Resultado esperado** | Ambas responden "Página no encontrada" (404) y la página ajena no cambia. |
+| **CA relacionado** | CA-12.6 |
+| **Prueba automática** | `test_processing.py` › `OwnershipTests`; `config/tests/test_route_access.py` |
+| **Estado** | Aprobada |
+
+#### Estrategia de pruebas automáticas de HU-12
+
+| Funcionalidad | Tipo de prueba | Justificación |
+|---|---|---|
+| Agrupación de líneas y orden de lectura | Unitarias, con ejemplos | Algoritmo puro, con entradas y salidas exactas; es el "texto en desorden" que señaló el PO |
+| Clasificación globo / cuadro narrativo | Unitarias con imágenes sintéticas de Pillow | Lógica aislada y sin archivos binarios en el repositorio |
+| Adaptador de Azure AI Vision Read | Integración con la red simulada (`unittest.mock`) | Comprueba el contrato de la API y cada error HTTP sin gastar cuota |
+| Procesamiento de páginas | Escenarios (una clase por CP) con el proveedor simulado | Cada criterio de aceptación tiene su prueba |
+| Vistas y control de acceso | Integración Django (`TestCase` + `Client`) con Huey en modo inmediato | Recorre petición → tarea → estado final y verifica el 404 entre cuentas |
+
+Evidencia del Quality Gate (7/7, 303 pruebas): [`docs/evidence/sprint-2/etapa-01/`](https://github.com/RestrepoJuanP/PaneLingo/tree/feature/HU-12-detect-text-regions/docs/evidence/sprint-2/etapa-01).
+
 ---
 
 ## 4. Resumen del diseño
