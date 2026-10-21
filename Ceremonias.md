@@ -1,6 +1,6 @@
 # Ceremonias
 
-> Anexo de la sección [Sustentación](Sprint-1#sustentación) de la página [Sprint 1](Sprint-1).
+> Anexo de la sección Sustentación de las páginas [Sprint 1](Sprint-1#sustentación) y [Sprint 2](Sprint-2#sustentación).
 
 Índice de las ceremonias del proyecto. Cada acta tiene su propia página en esta wiki y una copia versionada en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias). Las grabaciones, las transcripciones y las capturas de chat no se publican porque contienen datos personales; cada acta resume sus ideas principales.
 
@@ -12,7 +12,8 @@
 | Coordinación durante el Sprint 1 | 4 al 8 de septiembre de 2026 | Chat de WhatsApp del equipo | [Registro de coordinación](Registro-de-coordinación-Sprint-1) | Capturas del chat conservadas por el equipo |
 | Sprint Review del Sprint 1 | 9 de septiembre de 2026 | Videollamada con el PO | [Acta de la Sprint Review](Acta-Review-Sprint-1) | Grabación entregada en el formulario del docente |
 | Retrospectiva del Sprint 1 | — | No se hizo reunión | Acuerdos de mejora en el [registro de coordinación](Registro-de-coordinación-Sprint-1) | Capturas del chat conservadas por el equipo |
-
-Durante el Sprint 1 no hubo dailies sincrónicas: la coordinación diaria se hizo por el chat del equipo. Tampoco hubo una retrospectiva como reunión; sus acuerdos de mejora surgieron en ese chat y están en el registro de coordinación.
-
-Para redactar un acta nueva hay una plantilla en el repositorio: [`docs/ceremonias/plantilla-acta.md`](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/ceremonias/plantilla-acta.md).
+| Planificación del Sprint 2 | — | Alcance fijado en el backlog (etiqueta "Sprint 2") y compromisos de la Review del Sprint 1 | [Registro de coordinación › Planificación](Registro-de-coordinación-Sprint-2#planificación) | [Issues del Sprint 2](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3A%22Sprint+2%22) |
+| Coordinación durante el Sprint 2 | 10 de septiembre al 21 de octubre de 2026 | Chat de WhatsApp del equipo y pull requests | [Registro de coordinación](Registro-de-coordinación-Sprint-2) | Exportación del chat conservada por el equipo |
+| Piloto de prueba de aceptación | 14 de octubre de 2026 | En clase, con el formulario del curso | [Registro de coordinación](Registro-de-coordinación-Sprint-2#cronología) | Capturas del formulario conservadas por el equipo |
+| Sprint Review del Sprint 2 | 21 de octubre de 2026 | Video para el docente | [Acta de la Sprint Review](Acta-Review-Sprint-2) | Grabación entregada en el formulario del docente |
+| Retrospectiva del Sprint 2 | — | No se hizo reunión | Lecciones y acuerdos en el [registro de coordinación](Registro-de-coordinación-Sprint-2#lecciones-del-sprint) | — |
