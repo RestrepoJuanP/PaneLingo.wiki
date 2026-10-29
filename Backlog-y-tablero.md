@@ -9,10 +9,18 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 | Tablero del proyecto | [PaneLingo Backlog](https://github.com/users/RestrepoJuanP/projects/3) |
 | Todas las historias y bugs | [Issues del repositorio](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue) |
 | Sprint 1 cerrado | [Hito Sprint 1](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1) |
-| Sprint 2 cerrado | ⏳ Hito Sprint 2 (por crear) |
+| Sprint 2 cerrado | [Hito Sprint 2](https://github.com/RestrepoJuanP/PaneLingo/milestone/2?closed=1) |
 | Bugs registrados | [Issues con la etiqueta `bug`](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3Abug) |
 
-## Captura del tablero
+## Capturas del tablero
+
+**Al cierre del Sprint 2 (28/10/2026):** las 14 historias del sprint en *Done*, el hito cerrado al 100 % y, en *Todo*, las historias del Sprint 3 y los bugs pendientes.
+
+![Tablero al cierre del Sprint 2](images/sprint-2/tablero-cierre-sprint-2.jpg)
+
+![Hito Sprint 2 cerrado](images/sprint-2/hito-sprint-2-cerrado.jpg)
+
+**Al cierre del Sprint 1 (01/10/2026):**
 
 <img alt="Screenshot 2026-10-01 173451" src="https://github.com/user-attachments/assets/bb71c691-cc02-41cc-964a-ab755e38b99e" />
 
@@ -24,7 +32,7 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 - **Contenido de cada historia:** la historia de usuario, sus criterios de aceptación en formato Dado / cuando / entonces, sus casos de prueba, la definición de listo y la definición de terminado.
 - **Campos del tablero:** estado (*Todo*, *In progress*, *Done*), talla (*Size*: S, M, L, XL) y responsable.
 - **Etiquetas:** la épica (EP-01 a EP-07) y el sprint planificado (Sprint 1, 2 o 3).
-- **Hitos:** cada sprint se cierra con su hito. El del Sprint 1 está cerrado con sus 10 historias y sus 2 bugs.
+- **Hitos:** cada sprint se cierra con su hito. El del Sprint 1 está cerrado con sus 10 historias y sus 2 bugs, y el del Sprint 2 con sus 14 historias.
 
 ## Estado al cierre del Sprint 1
 
@@ -40,7 +48,7 @@ El issue [#29](https://github.com/RestrepoJuanP/PaneLingo/issues/29) se cerró c
 | Estado | Ítems | Detalle |
 |---|---|---|
 | *Done* en el Sprint 2 | 14 | [HU-11](https://github.com/RestrepoJuanP/PaneLingo/issues/11) a [HU-19](https://github.com/RestrepoJuanP/PaneLingo/issues/19), [HU-21](https://github.com/RestrepoJuanP/PaneLingo/issues/21), [HU-26](https://github.com/RestrepoJuanP/PaneLingo/issues/26), [HU-49](https://github.com/RestrepoJuanP/PaneLingo/issues/49), [HU-50](https://github.com/RestrepoJuanP/PaneLingo/issues/50) y [HU-69](https://github.com/RestrepoJuanP/PaneLingo/issues/69) |
-| *Todo* | 9 | [HU-20](https://github.com/RestrepoJuanP/PaneLingo/issues/20), [HU-22](https://github.com/RestrepoJuanP/PaneLingo/issues/22) a [HU-25](https://github.com/RestrepoJuanP/PaneLingo/issues/25), [HU-27](https://github.com/RestrepoJuanP/PaneLingo/issues/27), [HU-28](https://github.com/RestrepoJuanP/PaneLingo/issues/28), planificadas para el Sprint 3, y [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) |
+| *Todo* | 12 | [HU-20](https://github.com/RestrepoJuanP/PaneLingo/issues/20), [HU-22](https://github.com/RestrepoJuanP/PaneLingo/issues/22) a [HU-25](https://github.com/RestrepoJuanP/PaneLingo/issues/25), [HU-27](https://github.com/RestrepoJuanP/PaneLingo/issues/27) y [HU-28](https://github.com/RestrepoJuanP/PaneLingo/issues/28), planificadas para el Sprint 3, y los bugs [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) y [BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) a [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74), encontrados al ejecutar los CP del Sprint 2 |
 
 HU-21 y HU-26 estaban planificadas para el Sprint 3 y se adelantaron; HU-49 y HU-50 salieron de la Review del Sprint 1, y HU-69 de una decisión del PO del 21 de octubre.
 

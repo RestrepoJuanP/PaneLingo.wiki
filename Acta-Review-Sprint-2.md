@@ -8,19 +8,19 @@
 | Ceremonia | Sprint Review |
 | Sprint | 2 |
 | Fecha | 21 de octubre de 2026 |
-| Modalidad | Video grabado en videollamada, dirigido al docente (la presencia del PO era opcional) |
-| Duración | Hasta 10 minutos |
-| Grabación | ⏳ Enlace por añadir. Entregada en el formulario del docente |
+| Modalidad | Video grabado en videollamada, dirigido al docente. La review fue en horario de clase, cuando el PO trabaja, así que no participó |
+| Duración | 11 min 44 s |
+| Grabación | [Review del Sprint 2 en YouTube](https://youtu.be/i-YLCrO6Fbc), entregada en el formulario del docente |
 
 ## Asistentes
 
-| Integrante | Rol |
-|---|---|
-| Tomás Sepúlveda Franco | Líder del proyecto / Scrum Master |
-| Andres Felipe Velez | Tech Lead, responsable de OCR e IA |
-| Sebastian Salazar Henao | Desarrollador frontend |
-| Simon Mazo Gomez | Desarrollador backend |
-| Juan Pablo Restrepo | Diseñador UX/UI |
+| Integrante | Rol | Parte que presentó |
+|---|---|---|
+| Tomás Sepúlveda Franco | Líder del proyecto / Scrum Master | Apertura y cierre |
+| Andres Felipe Velez | Tech Lead, responsable de OCR e IA | Demo de la aplicación |
+| Simon Mazo Gomez | Desarrollador backend | Historias del sprint en el backlog |
+| Juan Pablo Restrepo | Diseñador UX/UI | Pendientes y plan del Sprint 3 |
+| Sebastian Salazar Henao | Desarrollador frontend | Casos de prueba |
 
 ## 1. Objetivo del sprint
 
@@ -28,23 +28,28 @@ Que el traductor pueda extraer el texto de sus páginas con OCR, corregirlo, obt
 
 ## 2. Qué se presentó
 
-1. **Funcionalidades** (14 HU): visualización de páginas, detección de regiones y OCR con Azure, corrección del texto, traducción con Gemini, revisión, edición y aprobación, biblioteca con estado derivado, portada, búsqueda y archivo. Detalle en [Desarrollo MVP V2](Sprint-2#desarrollo-mvp-v2).
-2. **Demo** del flujo de una página: cargar → procesar → corregir → traducir → aprobar.
-3. **Reporte de pruebas**: 64 CP ejecutados, 491 pruebas automáticas y 97 % de cobertura. Detalle en [Casos de prueba](Sprint-2#casos-de-prueba) y [Pruebas automáticas](Sprint-2#pruebas-automáticas-de-software).
+1. **Demo (00:22).** Andres Velez mostró:
+   - la nueva página principal: continuar donde se dejó, estadísticas, progreso por álbum y por página, y edición de álbumes con portada;
+   - el flujo completo sobre una página de *Naruto*: procesar con OCR, revisar y corregir las regiones detectadas, "Traducir página", editar, reintentar una traducción con IA y aprobar las diez;
+   - la carga de páginas.
+2. **Historias del sprint (03:20).** Simon Mazo las recorrió en el backlog: visualizar páginas (HU-11), detectar regiones y extraer texto (HU-12 y HU-13), visualizar y corregir el texto (HU-14 y HU-15), traducción con IA, edición y aprobación (HU-16 a HU-19) y archivar álbumes (HU-69).
+3. **Casos de prueba (05:25).** Sebastian Salazar explicó los CP de HU-11 a HU-15, con sus pasos y resultados esperados; los del resto de historias están en la wiki.
 
 ## 3. Deudas y pendientes presentados
 
-- La imagen traducida y editable que pidió el PO, fuera del alcance del MVP: se propone la épica "Edición de imagen" para el Sprint 3.
-- Portada desde una página del álbum (CA-49.1 y CA-49.5), precisión mínima del OCR por idioma (CP-13.4) y BUG-063.
+Juan Pablo Restrepo (04:39):
+- Lo planificado para el Sprint 3: exportar y descargar resultados (HU-27 y HU-28) y guardar y continuar el trabajo (HU-23 y HU-24).
+- La deuda acordada con el PO: generar con IA la imagen traducida y poder editarla, que el alcance del MVP había dejado fuera.
 
 ## 4. Observaciones recibidas
 
-⏳ Por completar con lo que diga el docente sobre el video.
+El docente no ha enviado observaciones sobre el video ni sobre la entrega a la fecha de esta acta (28 de octubre de 2026).
 
 ## 5. Compromisos
 
 | # | Compromiso | Seguimiento |
 |---|---|---|
-| 1 | Decidir con el PO el alcance de la imagen traducida y editable | Planning del Sprint 3 |
-| 2 | Ejecutar el protocolo de pruebas de usabilidad | Sprint 3 |
-| 3 | ⏳ Por completar con los compromisos de la review | — |
+| 1 | Implementar exportar y descargar resultados, y guardar y continuar el trabajo | [HU-27](https://github.com/RestrepoJuanP/PaneLingo/issues/27), [HU-28](https://github.com/RestrepoJuanP/PaneLingo/issues/28), [HU-23](https://github.com/RestrepoJuanP/PaneLingo/issues/23) y [HU-24](https://github.com/RestrepoJuanP/PaneLingo/issues/24), Sprint 3 |
+| 2 | Decidir con el PO el alcance de la imagen traducida y editable, y registrarla como épica | Planning del Sprint 3 |
+| 3 | Ejecutar el protocolo de pruebas de usabilidad | Sprint 3 |
+| 4 | Corregir los bugs encontrados en la revisión de la entrega | [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) y [BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) a [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74), Sprint 3 |

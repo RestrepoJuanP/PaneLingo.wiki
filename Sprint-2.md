@@ -17,96 +17,108 @@
 
 ## Sección 4. Finanzas
 
-Valores en pesos colombianos (COP) de octubre de 2026. Las cifras son **estimaciones** para un proyecto académico; cada tabla indica sus supuestos. La hoja de cálculo de origen es `Presupuesto_PaneLingo.xlsx`, ajustada al stack actual (Django, Huey, Azure AI Vision y Google Gemini) y completada con los rubros que pide el esquema.
+Valores en pesos colombianos (COP) de octubre de 2026, con una tasa de **COP 4.000 por dólar**. Son estimaciones construidas de abajo arriba: cada rubro dice de dónde sale su valor, y los precios de los proveedores son los de lista para el plan indicado. Antes de usar estas cifras para fijar precios o pedir financiación hay que volver a consultar las tarifas, porque cambian.
+
+**Supuestos comunes:**
+- **Salario de referencia:** un desarrollador junior en Colombia gana unos COP 3.500.000 al mes. Con prestaciones sociales, seguridad social y parafiscales, su costo para la empresa es 1,52 veces el salario (COP 5.320.000), es decir, unos **COP 30.000 por hora** sobre una jornada de 42 horas semanales (unas 180 horas al mes).
+- **Infraestructura:** precios de lista de DigitalOcean, elegido por su tarifa plana y predecible; Azure o AWS tienen equivalentes de costo similar.
+- **IVA:** el precio al cliente (COP 30.000 al mes) incluye el IVA del 19 %, así que el ingreso neto por cliente es de COP 25.210.
 
 ### 4.1 Presupuesto pre-operación
 
-Lo que costaría desarrollar el producto y llevarlo al mercado: cuatro meses de proyecto (agosto a noviembre de 2026), los dos últimos con un piloto en la nube.
+Lo que cuesta llevar el producto al mercado: cuatro meses de proyecto (agosto a noviembre de 2026), un mes de piloto con usuarios y el lanzamiento.
 
 | Rubro | Unidad | Costo unitario | Cantidad | Subtotal |
 |---|---|---:|---:|---:|
 | **PERSONAL** | | | | |
-| Equipo de desarrollo (Scrum Master, Tech Lead, frontend, backend y UX/UI) | Hora | 25.000 | 800 | 20.000.000 |
-| Asesoría del Product Owner (traductor profesional) | Hora | 60.000 | 4 | 240.000 |
+| Equipo de desarrollo: Scrum Master, Tech Lead, frontend, backend y UX/UI (5 personas × 10 h semanales × 16 semanas) | Hora | 30.000 | 800 | 24.000.000 |
+| Asesoría del Product Owner, traductor profesional: entrevista, validación del prototipo, review y decisiones de alcance | Hora | 80.000 | 4 | 320.000 |
 | **EQUIPOS** | | | | |
-| Portátil de desarrollo, prorrateado 4 de 36 meses de vida útil | Equipo | 389.000 | 5 | 1.945.000 |
+| Portátil de desarrollo de COP 3.500.000, depreciado en 5 años; se imputan los 4 meses del proyecto | Equipo | 233.000 | 5 | 1.165.000 |
 | **LICENCIAS Y ACTIVOS DIGITALES** | | | | |
-| Infraestructura del piloto: servidor, base de datos PostgreSQL, almacenamiento, cola de tareas, dominio con SSL, copias y monitoreo | Mes | 1.000.000 | 2 | 2.000.000 |
-| APIs del piloto: OCR (Azure AI Vision) y traducción (Google Gemini) | Mes | 550.000 | 2 | 1.100.000 |
-| Herramientas de desarrollo: GitHub, Django, Ruff, Black, pip-audit y fuentes con licencia libre | Licencia | 0 | 1 | 0 |
+| Asistente de IA para diseño y desarrollo (Claude Pro, USD 20 al mes; con él se hizo el mockup) | Mes | 80.000 | 4 | 320.000 |
+| Infraestructura del piloto: servidor, base de datos, almacenamiento, cola de tareas y copias (detalle en 4.2) | Mes | 319.000 | 1 | 319.000 |
+| OCR y traducción del piloto: 2.000 páginas a COP 8 por página | Página | 8 | 2.000 | 16.000 |
+| Dominio `.com`, primer año | Año | 48.000 | 1 | 48.000 |
+| OCR (Azure plan F0) y traducción (Gemini, nivel gratuito) durante el desarrollo; GitHub, Django y herramientas de calidad | — | 0 | — | 0 |
 | **TRANSPORTE** | | | | |
-| Desplazamientos a reuniones presenciales del equipo | Viaje | 7.000 | 20 | 140.000 |
+| Desplazamientos a reuniones presenciales del equipo (Metro de Medellín, ida y vuelta) | Viaje | 7.000 | 20 | 140.000 |
 | **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | |
 | Registro del software ante la Dirección Nacional de Derecho de Autor | Trámite | 0 | 1 | 0 |
-| Registro de la marca "PaneLingo" ante la Superintendencia de Industria y Comercio, una clase | Trámite | 1.200.000 | 1 | 1.200.000 |
+| Registro de la marca "PaneLingo" ante la Superintendencia de Industria y Comercio, una clase (tarifa aproximada) | Trámite | 1.200.000 | 1 | 1.200.000 |
 | **PUBLICIDAD** | | | | |
 | Pauta en redes sociales para el lanzamiento | Mes | 500.000 | 3 | 1.500.000 |
-| Página de presentación y material gráfico | Paquete | 300.000 | 1 | 300.000 |
-| **RESERVA TÉCNICA** (variaciones de consumo de los servicios) | Global | 600.000 | 1 | 600.000 |
-| **TOTAL** | | | | **29.025.000** |
+| Video promocional y piezas gráficas | Paquete | 300.000 | 1 | 300.000 |
+| **IMPREVISTOS** (5 % de lo anterior) | Global | | | 1.466.000 |
+| **TOTAL** | | | | **30.794.000** |
 
-**Supuestos:**
-- **Personal:** 5 integrantes × 10 horas semanales × 16 semanas = 800 horas, a la tarifa de un desarrollador junior en Colombia (unos COP 4.000.000 al mes por 160 horas). El Product Owner es externo y se valora su participación en las cuatro reuniones del proyecto.
-- **Equipos:** cada integrante usa su propio portátil (unos COP 3.500.000); se imputa solo la parte de su vida útil que consume el proyecto.
-- **Licencias:** en desarrollo, Azure (plan F0) y Gemini (nivel gratuito) no cobran; el piloto en la nube sí, con los valores de la hoja de cálculo.
-- **Propiedad intelectual:** el registro de software en la DNDA es gratuito; la tarifa de la SIC es aproximada y debe confirmarse antes de radicar.
-- La reserva técnica es la de la hoja de cálculo original.
+El 79 % del presupuesto es personal: es un producto de software hecho por su equipo. En la práctica académica nadie cobra, pero se valora el trabajo para conocer el costo real del producto.
 
 ### 4.2 Presupuesto de la operación
 
-Costos de mantener el servicio funcionando una vez lanzado. No incluyen salarios: en el primer año el equipo fundador no cobra, y el mantenimiento lo hace el mismo equipo.
+Costos de mantener el servicio funcionando una vez lanzado, con una sociedad (SAS) constituida.
 
 #### Costos fijos
 
-| Rubro | Valor mensual (COP) |
-|---|---:|
-| Servidor de la aplicación (Django y trabajador de tareas) | 300.000 |
-| Base de datos PostgreSQL administrada | 200.000 |
-| Almacenamiento de imágenes en la nube | 150.000 |
-| Cola de tareas en segundo plano (Huey sobre Redis) | 100.000 |
-| Dominio y DNS (prorrateado) | 25.000 |
-| Copias de seguridad | 75.000 |
-| Monitoreo y registros de errores | 75.000 |
-| Correo transaccional (recuperación de contraseña) | 50.000 |
-| Otros servicios y margen técnico | 125.000 |
-| **Total mensual** | **1.100.000** |
-| **Total anual** | **13.200.000** |
+| Rubro | Base del cálculo | Valor mensual (COP) |
+|---|---|---:|
+| Servidor de la aplicación (Django y trabajador de tareas) | Droplet de 2 vCPU y 4 GB, USD 24 | 96.000 |
+| Base de datos PostgreSQL administrada | Plan básico de 1 GB, USD 15 | 60.000 |
+| Almacenamiento de imágenes | Spaces, 250 GB y 1 TB de transferencia, USD 5 | 20.000 |
+| Cola de tareas en segundo plano | Redis/Valkey administrado, USD 15 | 60.000 |
+| Copias de seguridad del servidor | 20 % del droplet, USD 4,80 | 19.200 |
+| Correo transaccional (recuperación de contraseña) | Plan de 10.000 correos, USD 15 | 60.000 |
+| Dominio | USD 12 al año, prorrateado | 4.000 |
+| Monitoreo de errores | Plan gratuito de Sentry | 0 |
+| **Subtotal tecnológico** | | **319.200** |
+| Soporte y mantenimiento: un desarrollador a medio tiempo | COP 1.750.000 de salario × 1,52 de carga prestacional | 2.660.000 |
+| Contabilidad externa | Honorarios de un contador para una SAS pequeña | 400.000 |
+| Facturación electrónica (obligatoria ante la DIAN) | Plan básico de un software de facturación | 70.000 |
+| Pauta digital continua | Adquisición de clientes | 500.000 |
+| **Total mensual** | | **3.949.200** |
+| **Total anual** | | **47.390.400** |
+
+El personal pesa ocho veces más que la infraestructura: el plan elegido soporta los 425 clientes del primer año sin cambiar de tamaño, así que la infraestructura fija se queda en COP 319.200 al mes.
 
 #### Costos variables
 
-Dependen de cuántas páginas procesa cada cliente. Supuesto de uso: un cliente de pago procesa 200 páginas al mes.
+Por cliente de pago, con el supuesto de que cada uno procesa **200 páginas al mes**:
 
-| Rubro | Valor por página (COP) | Valor por cliente al mes (COP) |
-|---|---:|---:|
-| OCR: Azure AI Vision Read, unos USD 1,50 por cada 1.000 páginas | 6 | 1.200 |
-| Traducción: Google Gemini Flash-Lite, unos 2.000 tokens por página | 2 | 400 |
-| Almacenamiento y transferencia de las imágenes | 1 | 200 |
-| Comisión de la pasarela de pagos, unos 3 % + COP 900 por cobro sobre COP 30.000 | — | 1.800 |
-| **Total** | **9** | **3.600** |
+| Rubro | Base del cálculo | Por cliente al mes (COP) |
+|---|---|---:|
+| OCR | Azure AI Vision Read, nivel S1: USD 1,50 por cada 1.000 páginas | 1.200 |
+| Traducción | Google Gemini Flash-Lite de pago: unos 1.500 tokens de entrada y 600 de salida por página, a USD 0,10 y USD 0,40 por millón | 300 |
+| Almacenamiento y transferencia | Unos 200 MB de imágenes al mes, dentro del plan de Spaces | 100 |
+| Pasarela de pagos | Wompi: 2,65 % + COP 700 por cobro, más IVA sobre la comisión, para un cobro de COP 30.000 | 1.780 |
+| **Total** | | **3.380** |
 
-El precio de lista de cada proveedor cambia; los valores deben revisarse antes de fijar precios. La tasa usada es de COP 4.000 por dólar.
+Cada cliente deja un **margen de contribución de COP 21.830** al mes (25.210 de ingreso neto menos 3.380 variables). El **punto de equilibrio** es de unos **181 clientes de pago**: 3.949.200 / 21.830.
 
 ### 4.3 Proyección del primer año
 
-Con un precio de **COP 30.000 por cliente al mes** (por debajo de las alternativas analizadas en la [Sección 2](Sprint-1#21-investigación-de-mercado)) y un crecimiento de 30 a 425 clientes de pago:
+Supuestos: precio de **COP 30.000 al mes**, por debajo de las alternativas especializadas del [análisis de mercado](Sprint-1#21-investigación-de-mercado), y un crecimiento de 30 a 425 clientes de pago en doce meses, impulsado por la pauta continua. Cifras antes de impuestos.
 
-| Mes | Clientes | Ingresos | Egresos | Utilidad |
-|---|---:|---:|---:|---:|
-| Enero | 30 | 900.000 | 1.500.000 | −600.000 |
-| Febrero | 45 | 1.350.000 | 1.550.000 | −200.000 |
-| Marzo | 65 | 1.950.000 | 1.650.000 | 300.000 |
-| Abril | 85 | 2.550.000 | 1.750.000 | 800.000 |
-| Mayo | 110 | 3.300.000 | 1.900.000 | 1.400.000 |
-| Junio | 140 | 4.200.000 | 2.050.000 | 2.150.000 |
-| Julio | 175 | 5.250.000 | 2.200.000 | 3.050.000 |
-| Agosto | 215 | 6.450.000 | 2.400.000 | 4.050.000 |
-| Septiembre | 260 | 7.800.000 | 2.650.000 | 5.150.000 |
-| Octubre | 310 | 9.300.000 | 2.900.000 | 6.400.000 |
-| Noviembre | 365 | 10.950.000 | 3.200.000 | 7.750.000 |
-| Diciembre | 425 | 12.750.000 | 3.500.000 | 9.250.000 |
-| **Total** | | **66.750.000** | **27.250.000** | **39.500.000** |
+| Mes | Clientes | Ingresos netos | Egresos | Utilidad | Acumulado |
+|---|---:|---:|---:|---:|---:|
+| Enero | 30 | 756.300 | 4.050.600 | −3.294.300 | −3.294.300 |
+| Febrero | 45 | 1.134.450 | 4.101.300 | −2.966.850 | −6.261.150 |
+| Marzo | 65 | 1.638.650 | 4.168.900 | −2.530.250 | −8.791.400 |
+| Abril | 85 | 2.142.850 | 4.236.500 | −2.093.650 | −10.885.050 |
+| Mayo | 110 | 2.773.100 | 4.321.000 | −1.547.900 | −12.432.950 |
+| Junio | 140 | 3.529.400 | 4.422.400 | −893.000 | −13.325.950 |
+| Julio | 175 | 4.411.750 | 4.540.700 | −128.950 | −13.454.900 |
+| Agosto | 215 | 5.420.150 | 4.675.900 | 744.250 | −12.710.650 |
+| Septiembre | 260 | 6.554.600 | 4.828.000 | 1.726.600 | −10.984.050 |
+| Octubre | 310 | 7.815.100 | 4.997.000 | 2.818.100 | −8.165.950 |
+| Noviembre | 365 | 9.201.650 | 5.182.900 | 4.018.750 | −4.147.200 |
+| Diciembre | 425 | 10.714.250 | 5.385.700 | 5.328.550 | 1.181.350 |
+| **Total** | | **56.092.250** | **54.910.900** | **1.181.350** | |
 
-La operación es rentable desde el tercer mes, y la utilidad acumulada (COP 30,25 millones a noviembre) recupera la inversión pre-operativa de COP 29 millones en el **undécimo mes**. Los egresos de la proyección son conservadores: superan en todos los meses la suma de los costos fijos (COP 1,1 millones) y los variables (COP 3.600 por cliente).
+**Lectura:**
+- La operación da pérdida los siete primeros meses y es rentable desde **agosto**, cuando pasa los 181 clientes.
+- El primer año cierra con una utilidad pequeña (COP 1,2 millones); en diciembre ya deja COP 5,3 millones al mes.
+- La pérdida acumulada máxima es de **COP 13,5 millones** (julio). Sumada a la inversión pre-operativa, el proyecto necesita unos **COP 44,2 millones** de financiación antes de sostenerse solo. Si el segundo año mantiene la utilidad de diciembre, la inversión pre-operativa se recupera en su primer semestre.
+- El resultado es sensible al crecimiento: con la mitad de clientes, el punto de equilibrio se alcanzaría en el segundo año. Por eso la financiación es el riesgo R13.
 
 ## Sección 5. Riesgos
 
@@ -126,6 +138,7 @@ La operación es rentable desde el tercer mes, y la utilidad acumulada (COP 30,2
 | R10 | Pérdida de datos | Se pierden la base de datos o las imágenes por un fallo del servidor sin copias. |
 | R11 | Conflictos al integrar ramas | Las ramas apiladas se fusionan en un orden o con un método que genera conflictos, como pasó con los PR #57 a #60. |
 | R12 | Vulnerabilidades en dependencias | Una librería tiene una falla conocida, como la de Pillow corregida en el PR #56. |
+| R13 | Falta de financiación | El proyecto necesita unos COP 44 millones (inversión pre-operativa y pérdidas de los siete primeros meses) antes de sostenerse solo; si la adopción es más lenta, la necesidad crece. |
 
 ### 5.2 Matriz de probabilidad e impacto
 
@@ -133,11 +146,11 @@ La operación es rentable desde el tercer mes, y la utilidad acumulada (COP 30,2
 |---|---|---|---|---|---|
 | **Seguro** | Bajo | Moderado | Alto | Extremo | Extremo |
 | **Muy probable** | Mínimo | Bajo: **R4**, **R11** | Moderado: **R2**, **R7** | Moderado | Extremo |
-| **Posible** | Mínimo | Bajo | Moderado: **R1**, **R3**, **R8**, **R12** | Moderado | Alto: **R9** |
+| **Posible** | Mínimo | Bajo | Moderado: **R1**, **R3**, **R8**, **R12** | Moderado: **R13** | Alto: **R9** |
 | **Poco probable** | Mínimo | Bajo | Bajo | Moderado: **R5**, **R10** | Alto |
 | **Raro** | Mínimo | Mínimo | Bajo | Moderado: **R6** | Alto |
 
-**Prioridad:** R9 (alto) primero; luego los moderados, empezando por los que ya ocurrieron en el Sprint 2 (R1, R2, R3, R7); R4 y R11 (bajos) se vigilan.
+**Prioridad:** R9 (alto) primero; luego los moderados, empezando por los que ya ocurrieron en el Sprint 2 (R1, R2, R3, R7) y por R13, que condiciona el lanzamiento; R4 y R11 (bajos) se vigilan.
 
 ### 5.3 Matriz RACI
 
@@ -149,7 +162,7 @@ R: responsable de ejecutar · A: rinde cuentas y aprueba · C: consultado · I: 
 | 2. Valorar probabilidad e impacto | C | A | R | C | I |
 | 3. Definir estrategias de mitigación | C | A | R | C | I |
 | 4. Mitigar riesgos técnicos (R1 a R6, R10 a R12) | I | I | A | R | — |
-| 5. Mitigar riesgos de alcance y de negocio (R7, R9) | A | R | C | I | I |
+| 5. Mitigar riesgos de alcance y de negocio (R7, R9, R13) | A | R | C | I | I |
 | 6. Mitigar riesgos del equipo (R8) | I | A | C | R | I |
 | 7. Monitorear los riesgos en cada sprint | I | A | R | R | — |
 | 8. Comunicar el estado de los riesgos en la review | I | R | C | I | I |
@@ -170,6 +183,7 @@ R: responsable de ejecutar · A: rinde cuentas y aprueba · C: consultado · I: 
 | R10 | Migrar a PostgreSQL administrado con copias automáticas diarias y almacenamiento de imágenes con redundancia antes del lanzamiento (rubros del presupuesto de operación). | Tech Lead |
 | R11 | GitHub Flow con una rama por HU; regla de `main` con CI y aprobación obligatorias; fusionar las ramas apiladas con *merge commit*, no con *squash*. | Scrum Master |
 | R12 | `pip-audit` corre en cada PR y bloquea la fusión si hay vulnerabilidades conocidas. | Equipo de desarrollo |
+| R13 | Lanzar primero un piloto gratuito con el PO y sus colegas para validar la disposición a pagar; buscar capital semilla (convocatorias de emprendimiento universitario y de fondos públicos como iNNpulsa) antes de constituir la SAS; mantener la infraestructura en el plan más pequeño y aplazar la contratación del soporte hasta tener 100 clientes. | Product Owner y Scrum Master |
 
 ---
 
@@ -990,7 +1004,7 @@ Como traductor, quiero ver el estado de cada álbum para saber en cuáles debo s
 | **Resultado esperado** | "Borrador", "En progreso", "En revisión" y "Completado" respectivamente. La tarjeta muestra además la barra de progreso por regiones. |
 | **CA relacionado** | CA-26.1 |
 | **Prueba automática** | `albums/tests/test_library_progress.py` › `DerivedStatusTests` |
-| **Estado** | Aprobada |
+| **Estado** | Fallida: BUG-072 y BUG-073 |
 
 ### CP-26.2 — Filtrar la biblioteca por estado — Happy Path
 
@@ -1058,10 +1072,10 @@ Como traductor, quiero cambiar la portada de un álbum para reconocerlo de un vi
 |---|---|
 | **Precondición** | Álbum "Superman". |
 | **Pasos** | Subir como portada un archivo de texto renombrado a `.png`. |
-| **Resultado esperado** | El formulario se vuelve a mostrar con "Envíe una imagen válida. El fichero que ha enviado no era una imagen o se trataba de una imagen corrupta." y la portada no cambia. |
+| **Resultado esperado** | El formulario se vuelve a mostrar con el mismo motivo que en la carga de páginas (HU-09): "El archivo no es una imagen, aunque su nombre lo parezca.", y la portada no cambia. |
 | **CA relacionado** | CA-49.3 |
 | **Prueba automática** | `albums/tests/test_cover.py` › `test_fake_image_is_rejected` |
-| **Estado** | Aprobada |
+| **Estado** | Fallida: BUG-074 |
 
 ### CP-49.3 — Quitar la portada — Flujo alternativo
 
@@ -1126,7 +1140,7 @@ Como traductor con muchos trabajos, quiero buscar mis álbumes por título para 
 | **Resultado esperado** | Aparece "凪のあすから". |
 | **CA relacionado** | CA-50.3 |
 | **Prueba automática** | Sin prueba propia: la normalización se verificó a mano (ver ejecución). Pendiente añadirla |
-| **Estado** | Aprobada (manual) |
+| **Estado** | Aprobada (manual; falta prueba automática) |
 
 ### CP-50.3 — Sin resultados y limpiar — Flujo alternativo
 
@@ -1253,129 +1267,291 @@ Como traductor, quiero archivar los álbumes en los que ya no trabajo para que n
 
 ## 4. Ejecución de los casos de prueba
 
-**Entorno de HU-11 a HU-15:**
-- Copia limpia de `main` (commit `00bd938`), Django en `localhost:8002` y trabajador de Huey.
-- **Azure AI Vision Read real** (plan F0, región westus).
-- Navegador Chromium a 1440 × 900.
+Los CP se ejecutaron dos veces: durante el sprint, sobre la rama de cada HU (21/10/2026), y de nuevo **todos juntos el 28/10/2026 sobre `main`**, con las 14 historias ya integradas. Los resultados y las capturas de esta sección son de la segunda ejecución.
 
-**Datos:** dos cuentas de prueba (la propia y una ajena) con:
-- un álbum japonés de 3 páginas, una de ellas en blanco;
-- un álbum japonés con dos páginas reales de manga que había subido el equipo: una página de *Naruto* (355 × 563 px) y una comparación con el original japonés y la traducción inglesa lado a lado;
-- un álbum en inglés;
-- un álbum marcado como japonés con una página en inglés, para el caso de alfabeto equivocado;
-- un álbum de la cuenta ajena.
+**Entorno:**
+- `main` en el commit `875fa56` (PR #70), con la configuración de producción: `DEBUG=False`, de modo que las páginas de error son las que vería un usuario real.
+- Django y un trabajador de Huey, con **Azure AI Vision Read** y **Google Gemini** (`gemini-3.5-flash-lite`) reales.
+- Para CP-12.4 y CP-16.4, el trabajador se arrancó con una dirección de Azure inexistente y con una clave de Gemini inválida, respectivamente, para provocar el fallo real del servicio.
+- Chrome sin ventana a 1440 × 900, con movimiento reducido.
 
-**Fecha:** 21/10/2026.
+**Datos:**
+- La cuenta del equipo, con nueve álbumes del sprint.
+- Un álbum nuevo, "Naruto vol. 2" (japonés → español), con tres páginas sin procesar: una página real de *Naruto* (355 × 563 px), una comparación del original japonés con la traducción inglesa y una página en blanco.
+- Un álbum con título japonés sin páginas ("凪のあすから").
+- Una cuenta ajena con su propio álbum y una cuenta nueva sin álbumes.
 
 | CP | Resultado | Lo observado |
 |---|---|---|
-| CP-11.2 | ✅ Aprobada | Página 2 de 3: número, archivo original, 800 × 1130 px, 7,4 KB, "Pendiente de procesamiento" y fecha de carga. "Anterior" y "Siguiente" enlazan a las páginas 1 y 3; la flecha → del teclado pasa a la página 3 |
-| CP-11.4 | ✅ Aprobada | Con sesión, la vista, la imagen y la miniatura de la página ajena responden 404, igual que su ruta directa en `/media/`. Sin sesión, las tres redirigen a iniciar sesión y no entregan la imagen |
-| CP-12.1 | ✅ Aprobada | "Procesar página" → la página pasa a "Procesando" y, sin recargar a mano, a "Procesada" |
-| CP-12.2 | ✅ Aprobada | Página de prueba: 2 regiones en orden japonés (de derecha a izquierda). Página real de *Naruto*: 10 regiones numeradas de derecha a izquierda y de arriba abajo, viñeta por viñeta |
-| CP-12.3 | ✅ Aprobada | La página en blanco queda "Procesada", con 0 regiones y "No se detectó texto en esta página." |
-| CP-12.4 | ✅ Aprobada | Ocurrió de verdad: el trabajador no tenía red. La página pasó a "Error" con "El servicio de detección de texto no está disponible." y el botón "Reintentar"; al reintentar con red, se procesó bien. Se reprodujo después con una dirección de Azure inexistente, con el mismo resultado |
-| CP-12.5 | ✅ Aprobada | "Volver a procesar" pide confirmación y avisa de las 2 regiones y de la corrección que se perderán; al confirmar, las regiones se reemplazan. Ver BUG en la sección 6 |
-| CP-12.6 | ✅ Aprobada | Pedir procesar o consultar el estado de la página ajena responde 404 y la página sigue "Pendiente" |
-| CP-13.1 | ✅ Aprobada | Cada región guarda su texto y su confianza: 99 % en la página de prueba; entre 62 y 97 % en la página real de *Naruto*, más pequeña y con texto a mano. Ver la observación de la sección 6 |
-| CP-13.2 | ✅ Aprobada | Página en inglés en un álbum japonés: las 12 regiones quedan marcadas. En la comparación de *Naruto*, las 4 regiones japonesas pasan y las 3 inglesas se marcan "Revisar" aunque tengan 92 a 99 % de confianza |
-| CP-13.3 | ✅ Aprobada | Página en inglés: la región 9 (65 %) se marca y las otras 11 (91 a 98 %) no. Página de *Naruto*: se marcan las regiones 5, 7 y 10 (64 %, 62 % y 65 %) y la región 6, que solo leyó una "M" sin letras japonesas; la página pasa a "Necesita revisión" |
-| CP-13.4 | ⛔ Bloqueada | Falta el juego de páginas de prueba y la precisión mínima que debe fijar el PO. El comando `ocr_accuracy_report` está listo y probado |
-| CP-13.5 | 🤖 Solo automática | Azure no permite provocar a mano el fallo de una sola región; se cubre con 2 pruebas automáticas |
-| CP-14.1 | ✅ Aprobada | La imagen con sus regiones numeradas y, al lado, el texto de cada una con su tipo ("Globo de diálogo") y su confianza |
-| CP-14.2 | ✅ Aprobada | Pulsar una región resalta su texto en la lista y pulsar un texto resalta su región en la imagen, en las páginas de prueba y de *Naruto* |
-| CP-14.3 | ✅ Aprobada | Las regiones por revisar tienen borde discontinuo y "!" junto al número, no solo color. El filtro "Por revisar" deja solo las marcadas: 1 en la página en inglés y 4 en la de *Naruto* |
-| CP-14.4 | ✅ Aprobada | La página sin procesar muestra "Esta página aún no se ha procesado" y "Procesar página" |
-| CP-14.5 | ✅ Aprobada | Con Tab el foco llega a cada región con contorno visible del color de marca; cada región se anuncia con número, tipo, si necesita revisión y su texto |
-| CP-15.1 | ✅ Aprobada | Página de prueba: región 1 corregida. Página de *Naruto*: la región 10, que el OCR leyó "パカもの— -E", se corrige a 「バカもの――――!!!」; se ve "Corregida", el texto nuevo y el aviso de guardado |
-| CP-15.2 | ✅ Aprobada (parcial) | El texto final de la región, el que usará la traducción, es el corregido; el original del OCR se conserva aparte. La traducción misma llega con HU-16 |
-| CP-15.3 | ✅ Aprobada | "Restaurar texto del OCR" vuelve al texto detectado (región 1 de la página de prueba y región 10 de *Naruto*), y la región vuelve a "Revisar" |
-| CP-15.4 | ✅ Aprobada | Con una edición sin guardar, el navegador pide confirmación antes de salir de la página |
-| CP-15.5 | ✅ Aprobada | Vaciar una región y guardar: queda "Corregida" con "Sin texto que traducir". En *Naruto* se usó la región 6, una "M" suelta sin nada que traducir |
-| CP-16.1 a CP-16.6 | ✅ Aprobados | Con Gemini real, "Traducir página" tradujo las 9 regiones de la página de *Naruto* en unos 15 s (por ejemplo, 「イルカ先生だ」 → "Es el Iruka-sensei") y "Reintentar con IA" cambió solo la región elegida. Se encontró y corrigió que la IA copiaba los saltos de línea del OCR. En la página 1 de *Batman*, ya en `main`, tradujo las 12 regiones |
-| CP-17.1 a CP-18.4 | ✅ Aprobados | Alt+↓ y Alt+↑ recorren las regiones sin guardar nada; la edición de la región 10 se guardó con su salto de línea y el chip "Editada", con la propuesta de la IA consultable |
-| CP-19.1 a CP-19.5 | ✅ Aprobados | Ctrl+Enter aprobó la región 1 y saltó a la 2 ("1/7 aprobadas"); al aprobar la última, la página pasó a "Aprobada". En *Batman*: "Región 1 aprobada." y "11 traducciones sin aprobar de 12" |
-| CP-21.1 a CP-21.5 | ✅ Aprobados | La biblioteca muestra los nueve álbumes de la cuenta, del más reciente al más antiguo, y cada tarjeta abre su detalle |
-| CP-26.1 a CP-26.3 | ✅ Aprobados | Pills "Todos 9 · En progreso 4 · Por revisar 5 · Completados 0 · Borradores 0", coherentes con las tarjetas; filtro y búsqueda combinados. "Completado" se verifica con pruebas automáticas |
-| CP-49.1 a CP-49.4 | ✅ Aprobados | Archivo falso rechazado con su motivo; PNG subido como portada de "Superman"; "Quitar portada" volvió a la ilustración generada |
-| CP-50.1 a CP-50.4 | ✅ Aprobados | "FLASH" y "álfabeto" encuentran sus álbumes; "xyz" muestra el aviso con "Limpiar búsqueda"; la búsqueda en vivo devuelve solo el bloque de resultados |
-| CP-69.1 a CP-69.6 | ✅ Aprobados | "The Flash" se archivó desde su tarjeta con "Deshacer", apareció en "Archivados 1" conservando "En revisión" y se desarchivó desde el detalle |
+| CP-11.2 | ✅ Aprobada | La página 1 de 3 muestra número, archivo, dimensiones, tamaño, estado y fecha de carga; "‹" y "›" navegan entre páginas (las flechas del teclado se verificaron el 21/10) |
+| CP-11.4 | ✅ Aprobada, con [BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) | La página ajena responde 404 (la imagen, la miniatura y el acceso sin sesión se verificaron el 21/10). Pero la página de error es la genérica de Django, en inglés |
+| CP-12.1 | ✅ Aprobada | "Procesar página" → "Procesando…" con el aviso de que se puede seguir usando PaneLingo → "Necesita revisión" con 10 regiones, sin recargar a mano |
+| CP-12.2 | ✅ Aprobada | 10 regiones numeradas de derecha a izquierda y de arriba abajo, viñeta por viñeta, con "orden de lectura de derecha a izquierda" |
+| CP-12.3 | ✅ Aprobada | La página en blanco queda "Procesada" con "No se detectó texto en esta página"; "Traducir página" queda deshabilitado |
+| CP-12.4 | ✅ Aprobada | Con Azure caído: "El servicio de detección de texto no está disponible. Puedes intentarlo de nuevo." y estado "Error". Con el servicio repuesto, "Reintentar" detectó las 7 regiones |
+| CP-12.5 | ✅ Aprobada, con [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) | "Volver a procesar" pide confirmación y avisa de cuántas regiones, correcciones y traducciones se perderán |
+| CP-12.6 | ✅ Aprobada | La página ajena responde 404 (CP-11.4); pedir procesarla responde 404 y la página sigue pendiente (verificado el 21/10 y con prueba automática) |
+| CP-13.1 | ✅ Aprobada | Cada región muestra su texto y su confianza (de 65 % a 97 % en *Naruto*) |
+| CP-13.2 | ✅ Aprobada | Página en inglés en un álbum japonés: las 12 regiones se marcan "Revisar" aunque su confianza sea del 96 % al 98 %. En la comparación, solo se marcan las regiones en inglés |
+| CP-13.3 | ✅ Aprobada | La región 5 de *Naruto* (65 %, baja) se marca "Revisar" y la página pasa a "Necesita revisión" |
+| CP-13.4 | ⛔ Bloqueada | Falta el juego de páginas de prueba y la precisión mínima que debe fijar el PO; el comando `ocr_accuracy_report` está listo |
+| CP-13.5 | 🤖 Solo automática | Azure no permite provocar a mano el fallo de una sola región |
+| CP-14.1 a CP-14.5 | ✅ Aprobadas | Vista dividida; pulsar la región 3 resalta su texto y viceversa; el filtro "Por revisar (4)" deja solo las marcadas, con borde discontinuo y "!"; página sin procesar con "Procesar página"; con Tab el foco recorre las regiones con contorno visible |
+| CP-15.1 | ✅ Aprobada | La región 5, leída como 「やってくれと 490 あのなか♪」, se corrige a 「バカもの――――!!!」: "Se guardó la corrección de la región 5.", chip "Corregida" y el texto del OCR a la vista |
+| CP-15.2 | ✅ Aprobada | La región 1 de la comparación, vaciada a propósito, quedó fuera de la traducción de la página: la traducción usa el texto corregido |
+| CP-15.3 | ✅ Aprobada | "Restaurar texto del OCR" devuelve el texto detectado y la marca "Revisar" |
+| CP-15.4 | ✅ Aprobada | Con una edición sin guardar, el navegador pide confirmar antes de salir (verificado el 21/10) |
+| CP-15.5 | ✅ Aprobada | Vaciar la región 1 de la comparación: "La región 1 quedó sin texto que traducir." y la región no ofrece traducción |
+| CP-16.1 | ✅ Aprobada | "Traducir página" → "Traduciendo…" → las 10 regiones con su traducción "Generada" en unos 6 s; "0/10 aprobadas" |
+| CP-16.2 | ✅ Aprobada | Las traducciones respetan el contexto de la página (por ejemplo, 「バーカ!! うっせんだってばよ!!」 → "¡Imbécil! ¡Cállate de una vez!") |
+| CP-16.3 | ✅ Aprobada | "Traducir de nuevo" no cambia las regiones aprobadas (verificado el 21/10 y con prueba automática) |
+| CP-16.4 | ✅ Aprobada | Con la clave de Gemini inválida: "El servicio de traducción no está disponible. Puedes intentarlo de nuevo." con "Reintentar" y "Reintentar traducción" |
+| CP-16.5 | ✅ Aprobada | La página en blanco no permite traducir |
+| CP-16.6 | ✅ Aprobada | "Crear álbum" pide título, idiomas y portada opcional, sin selector de estilo de traducción |
+| CP-17.1 a CP-17.4 | ✅ Aprobadas | Origen y traducción en la misma tarjeta; "Anterior" y "Siguiente" recorren las regiones; "Sin aprobar (10)" y "10 traducciones sin aprobar de 10"; recorrer no guarda nada |
+| CP-18.1 a CP-18.4 | ✅ Aprobadas | La región 2 se guardó con su salto de línea y el chip "Editada", con la propuesta de la IA consultable; editar la región 4 aprobada la devolvió a "Editada"; vaciar la región 3 la dejó como "Se deja sin traducir" |
+| CP-19.1 a CP-19.5 | ✅ Aprobadas | "Región 1 aprobada." con la fecha; al aprobar la última, "Todas las traducciones están aprobadas." y "10/10 aprobadas"; la región 2 de la comparación, sin traducción, tiene "Aprobar" deshabilitado con su motivo; "Retirar aprobación" la devuelve a "Editada"; al volver a abrir la página todo sigue aprobado |
+| CP-21.1 a CP-21.5 | ✅ Aprobadas | Biblioteca con 11 álbumes del más reciente al más antiguo, sin los ajenos; cada tarjeta abre su detalle; una cuenta nueva ve "Todavía no tienes álbumes" con "Crear mi primer álbum" |
+| CP-26.1 | ❌ Fallida: [BUG-072](https://github.com/RestrepoJuanP/PaneLingo/issues/72) y [BUG-073](https://github.com/RestrepoJuanP/PaneLingo/issues/73) | "Borrador", "En progreso" y "En revisión" son correctos. Pero "Naruto vol. 2", con todo traducido y aprobado, se queda "En revisión" porque su página en blanco nunca llega a "Aprobada"; y "Naruto vol. 1", "Completado", muestra "7 por revisar" y 59 % |
+| CP-26.2 | ✅ Aprobada | "Todos 11 · En progreso 5 · Por revisar 4 · Completados 1 · Borradores 1"; "En progreso" deja solo esos cinco |
+| CP-26.3 | ✅ Aprobada | El estado se mantiene al abrir la biblioteca en otra sesión |
+| CP-49.1 | ✅ Aprobada | La imagen subida en "Editar álbum" aparece como portada de la tarjeta |
+| CP-49.2 | ❌ Fallida: [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74) | El archivo falso se rechaza y la portada no cambia, pero el mensaje no es el de la carga de páginas |
+| CP-49.3 y CP-49.4 | ✅ Aprobadas | "Quitar portada" vuelve a la ilustración generada; la portada de un álbum ajeno no se puede cambiar: 404 (prueba automática) |
+| CP-50.1 a CP-50.4 | ✅ Aprobadas | "FLASH" deja los tres álbumes de Flash; "凪" encuentra "凪のあすから"; "xyz" muestra "Ningún álbum coincide con tu búsqueda" con "Limpiar búsqueda"; nunca aparecen álbumes ajenos |
+| CP-69.1 a CP-69.6 | ✅ Aprobadas | "Álbum «凪のあすから» archivado." con "Deshacer"; aparece en "Archivados 1" y desaparece de los resúmenes; su detalle avisa "Este álbum está archivado." con "Desarchivar"; al desarchivar vuelve con su estado |
 
-HU-16 a HU-69 se ejecutaron el mismo día sobre su rama y, tras la fusión, sobre `main` (commit `875fa56`) en `localhost:8000`, con Azure y Gemini reales y la cuenta del equipo.
-
-**Totales:** 64 CP diseñados; 62 aprobados (CP-15.2 y CP-50.2 con observación), 1 bloqueado (CP-13.4) y 1 cubierto solo por pruebas automáticas (CP-13.5).
+**Totales:** 64 CP diseñados y ejecutados: **60 aprobados** (2 de ellos con un bug menor), **2 fallidos** (CP-26.1 y CP-49.2), 1 bloqueado (CP-13.4) y 1 cubierto solo por pruebas automáticas (CP-13.5).
 
 ### Evidencias por cada CP
 
-Capturas a 1440 × 900 tomadas el 21/10/2026 sobre la misma copia de `main`, con Azure real.
+Capturas a 1440 × 900 de la ejecución del 28/10/2026 sobre `main`.
 
-- **CP-11.2 y CP-14.4** — La página 2 de 3 muestra sus datos (número, archivo original, dimensiones, tamaño, estado y fecha de carga) y los botones "Anterior" y "Siguiente". Como aún no está procesada, el panel dice "Esta página aún no se ha procesado" y ofrece "Procesar página".
+#### HU-11 — Visualizar páginas de un álbum
 
-  ![CP-11.2 y CP-14.4](images/sprint-2/cp-11-2-datos-y-navegacion.png)
+- **CP-11.2** — Datos de la página y navegación entre páginas.
 
-- **CP-11.4 y CP-12.6** — Con la sesión de otra cuenta, la página ajena responde "no encontrada" (404). En desarrollo Django muestra su página técnica; en producción se ve la página de error normal. Pedir su imagen, su miniatura o procesarla da el mismo 404.
+  ![CP-11.2](images/sprint-2/cp-11-2-datos-y-navegacion.png)
+
+- **CP-11.4 y CP-12.6** — La página ajena responde 404. La página de error es la genérica de Django ([BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71)).
 
   ![CP-11.4](images/sprint-2/cp-11-4-pagina-ajena-404.png)
 
-- **CP-12.1** — Al procesar la página de *Naruto*, la página pasa a "Procesando": se ve el aviso de que puede seguir usando PaneLingo y el botón queda deshabilitado. Como es un reproceso, las regiones anteriores siguen a la vista hasta que llegan las nuevas. La vista se actualiza sola al terminar, sin recargar a mano.
+#### HU-12 — Detectar regiones de texto
 
-  ![CP-12.1](images/sprint-2/cp-12-1a-procesando.png)
+- **CP-12.1** — Mientras se procesa, y la página procesada.
 
-- **CP-12.2, CP-13.1 y CP-14.1** — Página real de *Naruto*:
-  - 10 regiones numeradas en orden de lectura japonés: de derecha a izquierda y de arriba abajo, viñeta por viñeta;
-  - en el panel, el texto reconocido de cada una con su tipo y su confianza;
-  - el resumen indica "4 necesitan revisión".
+  ![CP-12.1 procesando](images/sprint-2/cp-12-1a-procesando.png)
+
+  ![CP-12.1 procesada](images/sprint-2/cp-12-1b-procesada.png)
+
+- **CP-12.2** — Regiones numeradas en orden de lectura japonés.
 
   ![CP-12.2](images/sprint-2/cp-12-2-regiones-orden-de-lectura.png)
 
-- **CP-12.3** — Una página en blanco queda "Procesada" con el mensaje "No se detectó texto en esta página."
+- **CP-12.3** — Página en blanco.
 
   ![CP-12.3](images/sprint-2/cp-12-3-pagina-sin-texto.png)
 
-- **CP-12.4** — Con el servicio de detección inalcanzable, la página pasa a "Error". Muestra el motivo ("El servicio de detección de texto no está disponible.") y el botón "Reintentar". Para la captura se reprodujo apuntando el trabajador a una dirección de Azure inexistente; la primera vez ocurrió de forma espontánea, por falta de red.
+- **CP-12.4** — El servicio no está disponible, y el reintento con el servicio repuesto.
 
-  ![CP-12.4](images/sprint-2/cp-12-4-servicio-no-disponible.png)
+  ![CP-12.4 error](images/sprint-2/cp-12-4-servicio-no-disponible.png)
 
-- **CP-12.5** — "Volver a procesar" pide confirmación. Avisa de que se reemplazarán las 10 regiones y de que se perderá la corrección hecha a mano. En el aviso se ve el BUG-063 de la sección 6.
+  ![CP-12.4 reintento](images/sprint-2/cp-12-4b-reintento-correcto.png)
+
+- **CP-12.5** — Confirmación antes de volver a procesar.
 
   ![CP-12.5](images/sprint-2/cp-12-5-confirmar-volver-a-procesar.png)
 
-- **CP-13.2** — Comparación de *Naruto* (original japonés y traducción inglesa lado a lado) en un álbum japonés:
-  - las regiones japonesas (1, 2, 3 y 6) pasan;
-  - las inglesas (4, 5 y 7) se marcan para revisión, con borde discontinuo y "!", aunque su confianza sea alta: el texto no está en el alfabeto del idioma de origen.
+#### HU-13 — Extraer texto mediante OCR
+
+- **CP-13.1** — Texto y confianza de cada región.
+
+  ![CP-13.1](images/sprint-2/cp-13-1-texto-y-confianza.png)
+
+- **CP-13.2** — Página en inglés en un álbum japonés: todo marcado "Revisar".
 
   ![CP-13.2](images/sprint-2/cp-13-2-alfabeto-equivocado.png)
 
-- **CP-13.3 y CP-14.3** — En la página de *Naruto*, con el filtro "Por revisar (4)":
-  - quedan solo las regiones marcadas; la primera es la 5, con 65 % de confianza;
-  - en la imagen se distinguen por el borde discontinuo y el "!";
-  - la página está en "Necesita revisión".
+- **CP-13.3** — Región de baja confianza (65 %) marcada.
 
-  ![CP-13.3 y CP-14.3](images/sprint-2/cp-14-3-filtro-por-revisar.png)
+  ![CP-13.3](images/sprint-2/cp-13-3-baja-confianza.png)
 
-- **CP-14.2** — Al pulsar la región 4 en la imagen, se resalta a la vez su recuadro y su texto en la lista (abajo a la derecha).
+#### HU-14 — Visualizar texto detectado
+
+- **CP-14.1 y CP-14.2** — Vista dividida, con la región 3 y su texto enlazados.
 
   ![CP-14.2](images/sprint-2/cp-14-2-region-y-texto-enlazados.png)
 
-- **CP-14.5** — Con la tecla Tab, el foco llega a la región 1 (arriba a la derecha) y se ve el contorno de foco alrededor de su recuadro. El lector de pantalla anuncia su número, su tipo y su texto.
+- **CP-14.3** — Filtro "Por revisar".
+
+  ![CP-14.3](images/sprint-2/cp-14-3-filtro-por-revisar.png)
+
+- **CP-14.4** — Página sin procesar.
+
+  ![CP-14.4](images/sprint-2/cp-14-4-pagina-sin-procesar.png)
+
+- **CP-14.5** — Foco visible con el teclado.
 
   ![CP-14.5](images/sprint-2/cp-14-5-foco-con-teclado.png)
 
-- **CP-15.1** — La región 10, que el OCR leyó mal ("パカもの— -E", 62 %), corregida a 「バカもの――――!!!」. Muestra "Corregida", el texto nuevo y el aviso "Se guardó la corrección de la región 10."
+#### HU-15 — Corregir texto detectado
+
+- **CP-15.1** — Región 5 corregida.
 
   ![CP-15.1](images/sprint-2/cp-15-1-region-corregida.png)
 
-- **CP-15.3** — "Restaurar texto del OCR" devuelve la región 10 al texto detectado. Vuelve a quedar marcada "Revisar" y aparece "Se restauró el texto del OCR de la región 10."
+- **CP-15.3** — Texto del OCR restaurado.
 
   ![CP-15.3](images/sprint-2/cp-15-3-texto-restaurado.png)
 
-- **CP-15.5** — La región 6 (una "M" suelta, sin nada que traducir) vaciada y guardada queda "Corregida" con "Sin texto que traducir", y la página pasa a 3 regiones por revisar.
+- **CP-15.5** — Región sin texto que traducir.
 
   ![CP-15.5](images/sprint-2/cp-15-5-sin-texto-que-traducir.png)
 
+#### HU-16 — Generar traducción asistida por IA
+
+- **CP-16.1** — Traduciendo, y la página traducida.
+
+  ![CP-16.1 traduciendo](images/sprint-2/cp-16-1a-traduciendo.png)
+
+  ![CP-16.1 traducida](images/sprint-2/cp-16-1b-pagina-traducida.png)
+
+- **CP-16.4** — Falla el servicio de IA.
+
+  ![CP-16.4](images/sprint-2/cp-16-4-falla-la-ia.png)
+
+- **CP-16.5** — Página sin texto de origen: no se puede traducir.
+
+  ![CP-16.5](images/sprint-2/cp-16-5-pagina-sin-texto-de-origen.png)
+
+- **CP-16.6** — Crear un álbum no pide estilo de traducción.
+
+  ![CP-16.6](images/sprint-2/cp-16-6-crear-album-sin-estilo.png)
+
+#### HU-17 y HU-18 — Revisar y editar la traducción
+
+- **CP-17.1** — Origen y traducción en la misma tarjeta.
+
+  ![CP-17.1](images/sprint-2/cp-17-1-origen-y-traduccion.png)
+
+- **CP-17.2** — Recorrer las regiones con "Siguiente".
+
+  ![CP-17.2](images/sprint-2/cp-17-2-recorrer-con-alt-flecha.png)
+
+- **CP-17.3** — Filtro "Sin aprobar" y contador.
+
+  ![CP-17.3](images/sprint-2/cp-17-3-sin-aprobar.png)
+
+- **CP-18.1 y CP-18.3** — Traducción editada con salto de línea.
+
+  ![CP-18.1](images/sprint-2/cp-18-1-traduccion-editada.png)
+
+- **CP-18.2** — Editar una traducción aprobada la devuelve a "Editada".
+
+  ![CP-18.2](images/sprint-2/cp-18-2-editar-una-aprobada.png)
+
+- **CP-18.4** — Traducción vacía: "Se deja sin traducir".
+
+  ![CP-18.4](images/sprint-2/cp-18-4-traduccion-vacia.png)
+
+#### HU-19 — Aprobar traducción
+
+- **CP-19.1** — Región aprobada.
+
+  ![CP-19.1](images/sprint-2/cp-19-1-region-aprobada.png)
+
+- **CP-19.2** — Página aprobada. Se ve también [BUG-072](https://github.com/RestrepoJuanP/PaneLingo/issues/72): sigue el aviso "4 necesitan revisión".
+
+  ![CP-19.2](images/sprint-2/cp-19-2-pagina-aprobada.png)
+
+- **CP-19.3** — Sin traducción no se puede aprobar.
+
+  ![CP-19.3](images/sprint-2/cp-19-3-sin-traduccion-no-se-aprueba.png)
+
+- **CP-19.4** — Retirar una aprobación.
+
+  ![CP-19.4](images/sprint-2/cp-19-4-retirar-aprobacion.png)
+
+- **CP-19.5** — Al volver a abrir la página, todo sigue aprobado.
+
+  ![CP-19.5](images/sprint-2/cp-19-5-aprobacion-conservada.png)
+
+#### HU-21 y HU-26 — Biblioteca y estado de los álbumes
+
+- **CP-21.1 y CP-21.5** — Biblioteca del más reciente al más antiguo.
+
+  ![CP-21.1](images/sprint-2/cp-21-1-biblioteca.png)
+
+- **CP-21.3** — Detalle del álbum.
+
+  ![CP-21.3](images/sprint-2/cp-21-3-detalle-del-album.png)
+
+- **CP-21.4** — Biblioteca vacía de una cuenta nueva.
+
+  ![CP-21.4](images/sprint-2/cp-21-4-biblioteca-vacia.png)
+
+- **CP-26.1** — Estado de cada álbum. "Naruto vol. 1" aparece "Completado" con "7 por revisar" ([BUG-072](https://github.com/RestrepoJuanP/PaneLingo/issues/72)).
+
+  ![CP-26.1](images/sprint-2/cp-26-1-estado-de-cada-album.png)
+
+- **CP-26.1** — "Naruto vol. 2", con todo aprobado, sigue "En revisión" por su página en blanco ([BUG-073](https://github.com/RestrepoJuanP/PaneLingo/issues/73)).
+
+  ![CP-26.1 completado](images/sprint-2/cp-26-1b-album-completado.png)
+
+- **CP-26.2** — Filtro "En progreso".
+
+  ![CP-26.2](images/sprint-2/cp-26-2-filtro-en-progreso.png)
+
+#### HU-49 — Portada del álbum
+
+- **CP-49.1** — Portada subida en la tarjeta.
+
+  ![CP-49.1](images/sprint-2/cp-49-1-portada-en-la-tarjeta.png)
+
+- **CP-49.2** — Archivo que no es imagen ([BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74)).
+
+  ![CP-49.2](images/sprint-2/cp-49-2-imagen-no-valida.png)
+
+- **CP-49.3** — Portada quitada: vuelve la ilustración generada.
+
+  ![CP-49.3](images/sprint-2/cp-49-3-portada-generada.png)
+
+#### HU-50 — Buscar álbumes por título
+
+- **CP-50.1** — Búsqueda de una parte del título sin distinguir mayúsculas.
+
+  ![CP-50.1](images/sprint-2/cp-50-1-buscar-parte-del-titulo.png)
+
+- **CP-50.2** — Título japonés.
+
+  ![CP-50.2](images/sprint-2/cp-50-2-titulo-japones.png)
+
+- **CP-50.3** — Sin resultados.
+
+  ![CP-50.3](images/sprint-2/cp-50-3-sin-resultados.png)
+
+#### HU-69 — Archivar álbum
+
+- **CP-69.1** — Archivado con "Deshacer".
+
+  ![CP-69.1](images/sprint-2/cp-69-1-archivado-con-deshacer.png)
+
+- **CP-69.2** — Filtro "Archivados".
+
+  ![CP-69.2](images/sprint-2/cp-69-2-filtro-archivados.png)
+
+- **CP-69.4** — Detalle de un álbum archivado.
+
+  ![CP-69.4](images/sprint-2/cp-69-4-detalle-archivado.png)
+
+- **CP-69.3** — Desarchivado.
+
+  ![CP-69.3](images/sprint-2/cp-69-3-desarchivado.png)
+
 **Sin captura:**
-- **CP-15.4:** el aviso de cambios sin guardar es un cuadro del propio navegador y no aparece en una captura de la página.
-- **CP-15.2:** se comprueba en la base de datos.
+- **CP-15.4:** el aviso de cambios sin guardar es un cuadro del propio navegador.
+- **CP-16.3 y CP-26.3:** se comprueban en los datos guardados.
 - **CP-13.5:** solo tiene prueba automática.
 - **CP-13.4:** está bloqueado.
 
@@ -1383,12 +1559,19 @@ Capturas a 1440 × 900 tomadas el 21/10/2026 sobre la misma copia de `main`, con
 
 | Bug | CP | Descripción | Gravedad | Estado |
 |---|---|---|---|---|
-| [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) — Concordancia en el aviso de reprocesar | CP-12.5 | Con una sola corrección, el aviso dice "Se perderán **1 corrección** que hiciste a mano"; debería decir "Se perderá 1 corrección". Está en `templates/albums/page_detail.html` y la prueba lo da por bueno | Baja: solo redacción, no impide el resultado esperado | Registrado, pendiente de corrección |
+| [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) — Concordancia en el aviso de reprocesar | CP-12.5 | Con una corrección dice "Se perderán 1 corrección"; debería decir "Se perderá" | Baja | Pendiente (Sprint 3) |
+| [BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) — Páginas de error en inglés | CP-11.4, CP-12.6 | Sin plantillas `404.html` ni `500.html`, en producción se ve "Not Found" de Django, sin diseño ni navegación | Media | Pendiente (Sprint 3) |
+| [BUG-072](https://github.com/RestrepoJuanP/PaneLingo/issues/72) — Lo aprobado sigue "por revisar" | CP-26.1, CP-19.2 | Aprobar la traducción no limpia la marca de revisión del OCR: un álbum "Completado" muestra "7 por revisar" y la página aprobada sigue avisando "4 necesitan revisión" | Media | Pendiente (Sprint 3) |
+| [BUG-073](https://github.com/RestrepoJuanP/PaneLingo/issues/73) — Nunca "Completado" con una página sin texto | CP-26.1 | Una página en blanco no puede llegar a "Aprobada", así que su álbum se queda "En revisión" | Media | Pendiente (Sprint 3) |
+| [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74) — Mensaje de portada no válida | CP-49.2 | Sale el mensaje genérico de Django ("El fichero…") y no el de la carga de páginas | Baja | Pendiente (Sprint 3) |
+
+**Por qué no los detectaron las pruebas automáticas:** las pruebas corren con `DEBUG` activo (BUG-071), comprueban el estado y los contadores por separado, sin combinar aprobación y marca de revisión (BUG-072) ni una página en blanco dentro de un álbum terminado (BUG-073), y solo comprueban que la portada falsa se rechaza, no el texto del mensaje (BUG-074). Cada bug propone la prueba que lo cubrirá.
 
 ### Observaciones (no son bugs)
 
-- **El umbral del 70 % deja pasar texto mal leído.** En la página real de *Naruto* (355 × 563 px, por debajo de la resolución recomendada), Azure unió dos globos cercanos en la región 2 y confundió caracteres. Aun así, devolvió 80 % de confianza, así que la región no se marcó para revisión. Es un dato para que el PO fije el umbral definitivo y el juego de páginas de CA-13.4. Mientras tanto, HU-15 permite corregir la región a mano.
-- **La barra lateral no acompaña el desplazamiento en `main`.** Al bajar hasta el final de una página larga, la barra lateral se queda arriba, como se ve en las capturas de CP-15.1 y CP-15.3. Se corrigió en el PR #61, ya fusionado.
+- **Regiones bien leídas con confianza alta y marcadas por el alfabeto:** en la comparación de *Naruto*, una región en inglés con 97 % se marca "Revisar" porque el álbum es japonés. Es el comportamiento acordado (CA-13.2).
+- **La barra de herramientas del espacio de trabajo ocupa dos filas** a 1440 px cuando hay traducción ("Traducir página" pasa a la segunda fila). Funciona, pero conviene compactarla.
+- **"Por revisar" y "En revisión":** el filtro de la biblioteca y el chip de la tarjeta usan palabras distintas para el mismo estado.
 
 ## 6. Trazabilidad HU → CA → CP → prueba
 
@@ -1441,15 +1624,15 @@ Capturas a 1440 × 900 tomadas el 21/10/2026 sobre la misma copia de `main`, con
 | HU-21 | CA-21.3 | CP-21.3 | `albums/tests/test_library.py` › `OpenAlbumTests`; también `albums/tests/test_detail.py` › `AlbumCardLinkTests` | Aprobada |
 | HU-21 | CA-21.4 | CP-21.4 | `albums/tests/test_library.py` › `EmptyLibraryTests` | Aprobada |
 | HU-21 | CA-21.5 | CP-21.5 | `albums/tests/test_library.py` › `LibraryOrderTests` | Aprobada |
-| HU-26 | CA-26.1 | CP-26.1 | `albums/tests/test_library_progress.py` › `DerivedStatusTests` | Aprobada |
+| HU-26 | CA-26.1 | CP-26.1 | `albums/tests/test_library_progress.py` › `DerivedStatusTests` | Fallida: BUG-072 y BUG-073 |
 | HU-26 | CA-26.2 | CP-26.2 | `albums/tests/test_library_progress.py` › `LibraryFilterTests` | Aprobada |
 | HU-26 | CA-26.3 | CP-26.3 | `albums/tests/test_library_progress.py` › `DerivedStatusTests` (el estado se calcula en cada consulta) | Aprobada |
 | HU-49 | CA-49.2 | CP-49.1 | `albums/tests/test_cover.py` › `test_create_album_with_cover`, `test_edit_replaces_cover_and_deletes_the_old_file`, `test_list_card_shows_the_cover_and_links_to_edit` | Aprobada |
-| HU-49 | CA-49.3 | CP-49.2 | `albums/tests/test_cover.py` › `test_fake_image_is_rejected` | Aprobada |
+| HU-49 | CA-49.3 | CP-49.2 | `albums/tests/test_cover.py` › `test_fake_image_is_rejected` | Fallida: BUG-074 |
 | HU-49 | CA-49.4 | CP-49.3 | `albums/tests/test_cover.py` › `test_remove_cover_returns_to_the_default`, `test_edit_without_file_keeps_current_cover`, `test_deleting_the_album_removes_the_cover_file` | Aprobada |
 | HU-49 | CA-49.6 | CP-49.4 | `albums/tests/test_cover.py` › `test_foreign_album_cover_cannot_be_changed` | Aprobada |
 | HU-50 | CA-50.1, CA-50.2 | CP-50.1 | `albums/tests/test_search.py` › `test_partial_match_ignores_case`, `test_match_ignores_accents_in_both_directions`, `LiveSearchTests` | Aprobada |
-| HU-50 | CA-50.3 | CP-50.2 | Sin prueba propia: la normalización se verificó a mano (ver ejecución). Pendiente añadirla | Aprobada (manual) |
+| HU-50 | CA-50.3 | CP-50.2 | Sin prueba propia: la normalización se verificó a mano (ver ejecución). Pendiente añadirla | Aprobada (manual; falta prueba automática) |
 | HU-50 | CA-50.4, CA-50.5 | CP-50.3 | `albums/tests/test_search.py` › `test_no_results_shows_a_specific_empty_state`, `test_no_results_offers_to_clear_the_search`, `test_empty_or_blank_query_lists_everything`, `test_without_javascript_the_search_button_remains` | Aprobada |
 | HU-50 | CA-50.6 | CP-50.4 | `albums/tests/test_search.py` › `test_other_accounts_albums_never_appear`, `test_live_requests_keep_owner_isolation` | Aprobada |
 | HU-69 | CA-69.1 | CP-69.1 | `albums/tests/test_archive.py` › `ArchiveAlbumTests` | Aprobada |
@@ -1511,13 +1694,14 @@ Todas las historias del sprint tienen al menos una prueba del happy path y otra 
 | HU-69 Archivar | 16 | Archivar con "Deshacer" | Desarchivar; álbum ajeno 404 |
 | Transversales | 16 | Auditoría de rutas, higiene de plantillas, recursos estáticos y sistema de diseño | — |
 
-**Coherencia con los CP:** cada CP de la sección [Casos de prueba](#casos-de-prueba) nombra la clase o la prueba que lo verifica, y cada prueba cita en su docstring el CP o el CA que cubre. La matriz de trazabilidad está en [Casos de prueba › Trazabilidad](#trazabilidad-hu--ca--cp--prueba).
+**Coherencia con los CP:** cada CP de la sección [Casos de prueba](#casos-de-prueba) nombra la clase o la prueba que lo verifica, y cada prueba cita en su docstring el CP o el CA que cubre. La matriz de trazabilidad está en [Casos de prueba › Trazabilidad](#6-trazabilidad-hu--ca--cp--prueba).
 
 **Lo que no se automatiza:** las pruebas automáticas no sustituyen a las manuales. La calidad real del OCR y de la traducción con páginas reales, la claridad de la interfaz y la accesibilidad con lector de pantalla se verificaron a mano (sección de ejecución de los CP) y se evaluarán con usuarios en el [Protocolo de pruebas de usabilidad](#protocolo-de-pruebas-de-usabilidad).
 
 **Huecos conocidos:**
 - CP-50.2 (búsqueda con caracteres japoneses) solo tiene verificación manual.
 - CP-13.4 (precisión mínima por idioma) espera el juego de páginas y los umbrales del PO.
+- La ejecución manual del 28/10 encontró cuatro bugs que ninguna prueba automática detectaba ([BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) a [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74)); cada uno propone la prueba que lo cubrirá. Es el caso que el documento maestro describe: las pruebas manuales complementan a las automáticas.
 
 ## 4. Integración continua y cobertura
 
@@ -1729,6 +1913,7 @@ Biblioteca con resumen, filtros por estado, búsqueda en vivo y archivados; deta
 | HU-49: portada desde una página | CA-49.1 (elegir una página del álbum como portada) y CA-49.5 (qué pasa al borrar esa página) no se implementaron | Sprint 3 |
 | CP-13.4 | La precisión mínima del OCR por idioma necesita el juego de páginas y los umbrales del PO | Sprint 3, con el PO |
 | [BUG-063](https://github.com/RestrepoJuanP/PaneLingo/issues/63) | Concordancia en el aviso de volver a procesar ("se perderá" / "se perderán") | Sprint 3 |
+| [BUG-071](https://github.com/RestrepoJuanP/PaneLingo/issues/71) a [BUG-074](https://github.com/RestrepoJuanP/PaneLingo/issues/74) | Páginas de error en inglés; lo aprobado sigue "por revisar"; un álbum con una página en blanco no llega a "Completado"; mensaje de portada no válida | Sprint 3, antes de las HU nuevas |
 | HU-22 | Del estado de una página falta CA-22.2 y CA-22.3; CA-22.4 (filtro por estado en el detalle) ya está | Sprint 3 |
 | CP-50.2 | La búsqueda con caracteres japoneses no tiene prueba automática propia | Sprint 3 |
 | DT-04 | Las cuatro advertencias de HTTPS de `check --deploy` | Antes de desplegar |
@@ -1751,26 +1936,32 @@ Siguen en el backlog del Sprint 3: [HU-20](https://github.com/RestrepoJuanP/Pane
 | Campo | Valor |
 |---|---|
 | Fecha | 21 de octubre de 2026 |
-| Modalidad | Video de hasta 10 minutos, grabado en videollamada por todo el equipo |
-| Entrega | Formulario del docente, hasta las 6 p. m. del 21 de octubre |
-| Grabación | ⏳ Enlace por añadir |
+| Modalidad | Video grabado en videollamada por los cinco integrantes, dirigido al docente (la presencia del PO era opcional) |
+| Duración | 11 min 44 s |
+| Grabación | [Review del Sprint 2 en YouTube](https://youtu.be/i-YLCrO6Fbc) |
+| Entrega | Formulario del docente, 21 de octubre |
 | Acta | [Acta de la Review del Sprint 2](Acta-Review-Sprint-2) |
 
-**Guion (tipo pitch):**
-1. **Problema y objetivo del sprint:** el traductor pierde tiempo copiando texto de las imágenes y traduciendo globo a globo; en este sprint PaneLingo lee el texto y propone la traducción.
-2. **Demo:** cargar una página → procesar con OCR → corregir una región marcada → traducir con IA → editar y aprobar → ver el álbum "En revisión" o "Completado" en la biblioteca, buscarlo y archivarlo.
-3. **Calidad:** 491 pruebas automáticas, 97 % de cobertura y CI que bloquea la fusión.
-4. **Deudas y pendientes:** los de la tabla anterior, en especial la imagen traducida y editable que pidió el PO.
+**Contenido del video:**
+
+| Tiempo | Integrante | Tema |
+|---|---|---|
+| 00:00 | Tomás Sepúlveda Franco | Presentación del equipo y del producto |
+| 00:22 | Andres Felipe Velez | Demo: la nueva biblioteca (continuar donde se dejó, estadísticas, progreso por álbum y por página, portada), y el flujo de una página de *Naruto*: procesar con OCR, revisar y corregir las regiones, "Traducir página", editar, reintentar con IA y aprobar las diez traducciones |
+| 03:20 | Simon Mazo Gomez | Recorrido por las HU del sprint en el backlog: páginas, OCR, corrección, traducción, edición, aprobación y archivo de álbumes |
+| 04:39 | Juan Pablo Restrepo | Lo que queda para el Sprint 3 (exportar y descargar resultados, guardar y continuar el trabajo) y la deuda acordada con el PO: generar con IA la imagen traducida |
+| 05:25 | Sebastian Salazar Henao | Casos de prueba de HU-11 a HU-15, uno por uno, con sus pasos y resultados esperados |
+| 11:16 | Tomás Sepúlveda Franco | Cierre |
 
 ## Para el profesor
 
 | Área | Qué se presenta | Dónde está |
 |---|---|---|
 | Desarrollo de código | Demo de las 14 HU del Sprint 2 sobre `main` | [Desarrollo MVP V2](#desarrollo-mvp-v2) |
-| Caso de negocio | Presupuesto pre-operación (COP 29 millones), operación (COP 1,1 millones fijos al mes y COP 3.600 variables por cliente), proyección del primer año y 12 riesgos con su matriz, RACI y mitigación | [Caso de negocio](#caso-de-negocio) |
+| Caso de negocio | Presupuesto pre-operación (COP 30,8 millones), operación (COP 3,9 millones fijos al mes y COP 3.380 variables por cliente), punto de equilibrio en 181 clientes y financiación necesaria de COP 44,2 millones; 13 riesgos con su matriz, RACI y mitigación | [Caso de negocio](#caso-de-negocio) |
 | Protocolo de pruebas de usabilidad | Seis tareas, seis hipótesis, métricas (éxito, tiempo, errores, SEQ y SUS) y cinco participantes, para ejecutar en el Sprint 3 | [Protocolo de pruebas de usabilidad](#protocolo-de-pruebas-de-usabilidad) |
 | Pruebas automáticas | Estrategia por tipo de prueba, cobertura por HU y demo técnica: `coverage run manage.py test` y la CI de un PR | [Pruebas automáticas de software](#pruebas-automáticas-de-software) |
 
 ## Ceremonias del sprint
 
-Las actas y registros del Sprint 2 están indexados en el anexo [Ceremonias](Ceremonias) y en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias). Como en el Sprint 1, la coordinación diaria se hizo por el chat del equipo; el resumen está en el [registro de coordinación del Sprint 2](Registro-de-coordinación-Sprint-2).
+Las actas y registros del Sprint 2 están indexados en el anexo [Ceremonias](Ceremonias). Como en el Sprint 1, la coordinación diaria se hizo por el chat del equipo; el resumen está en el [registro de coordinación del Sprint 2](Registro-de-coordinación-Sprint-2).

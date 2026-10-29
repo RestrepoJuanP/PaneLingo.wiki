@@ -15,5 +15,5 @@
 | Planificación del Sprint 2 | — | Alcance fijado en el backlog (etiqueta "Sprint 2") y compromisos de la Review del Sprint 1 | [Registro de coordinación › Planificación](Registro-de-coordinación-Sprint-2#planificación) | [Issues del Sprint 2](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3A%22Sprint+2%22) |
 | Coordinación durante el Sprint 2 | 10 de septiembre al 21 de octubre de 2026 | Chat de WhatsApp del equipo y pull requests | [Registro de coordinación](Registro-de-coordinación-Sprint-2) | Exportación del chat conservada por el equipo |
 | Piloto de prueba de aceptación | 14 de octubre de 2026 | En clase, con el formulario del curso | [Registro de coordinación](Registro-de-coordinación-Sprint-2#cronología) | Capturas del formulario conservadas por el equipo |
-| Sprint Review del Sprint 2 | 21 de octubre de 2026 | Video para el docente | [Acta de la Sprint Review](Acta-Review-Sprint-2) | Grabación entregada en el formulario del docente |
+| Sprint Review del Sprint 2 | 21 de octubre de 2026 | Video para el docente | [Acta de la Sprint Review](Acta-Review-Sprint-2) | [Grabación en YouTube](https://youtu.be/i-YLCrO6Fbc) |
 | Retrospectiva del Sprint 2 | — | No se hizo reunión | Lecciones y acuerdos en el [registro de coordinación](Registro-de-coordinación-Sprint-2#lecciones-del-sprint) | — |

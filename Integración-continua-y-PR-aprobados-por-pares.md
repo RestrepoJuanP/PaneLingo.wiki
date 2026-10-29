@@ -1,6 +1,6 @@
 # Anexo — Evidencias de integración continua y PR aprobados por pares
 
-> Anexo de la sección [Calidad del software](Sprint-1#calidad-del-software) de la página [Sprint 1](Sprint-1). Para cada etapa del sprint muestra la ejecución del pipeline en verde y el pull request aprobado por un par.
+> Anexo de [Sprint 1 › Calidad del software](Sprint-1#calidad-del-software) y de [Sprint 2 › Pruebas automáticas de software](Sprint-2#pruebas-automáticas-de-software). Para cada etapa muestra la ejecución del pipeline en verde y el pull request aprobado por un par. El Sprint 2 está en [su propia sección](#sprint-2).
 
 ## Índice de etapas
 
@@ -161,3 +161,34 @@ Cada carpeta contiene la salida de los siete pasos del Quality Gate y un resumen
 <img  alt="image" src="https://github.com/user-attachments/assets/14ffb5f5-6a5f-4aaf-b2ff-c69877b97428" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/58b3f617-4a33-4ae0-8e08-742a0b053e7b" />
+
+## Sprint 2
+
+Cada historia se integró en `main` por un pull request con el check **"Analisis estatico, pruebas y auditoria"** en verde (Ruff, Black, Django checks, pruebas con cobertura mínima del 90 % y pip-audit) y la aprobación de otro integrante. La regla de `main` impide fusionar sin ambas cosas.
+
+### Etapas con Quality Gate
+
+| Etapa | Contenido | PR en `main` | Aprobó | CI | Carpeta |
+|---|---|---|---|---|---|
+| 01 | HU-12 Detectar regiones de texto | [#54](https://github.com/RestrepoJuanP/PaneLingo/pull/54) | @Salazar1022 | ✅ | [`etapa-01/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-01) |
+| 02 | HU-13 Extraer texto mediante OCR | [#62](https://github.com/RestrepoJuanP/PaneLingo/pull/62) | @Salazar1022 | ✅ | [`etapa-02/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-02) |
+| 03 | HU-11 Visualizar páginas de un álbum | [#62](https://github.com/RestrepoJuanP/PaneLingo/pull/62) | @Salazar1022 | ✅ | [`etapa-03/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-03) |
+| 04 | HU-14 Visualizar texto detectado | [#62](https://github.com/RestrepoJuanP/PaneLingo/pull/62) | @Salazar1022 | ✅ | [`etapa-04/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-04) |
+| 05 | HU-15 Corregir texto detectado | [#62](https://github.com/RestrepoJuanP/PaneLingo/pull/62) | @Salazar1022 | ✅ | [`etapa-05/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-05) |
+| 06 | HU-26 Estado de los álbumes | [#61](https://github.com/RestrepoJuanP/PaneLingo/pull/61) | @RestrepoJuanP | ✅ | [`etapa-06/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-06) |
+| 07 | HU-16 Traducción asistida por IA | [#65](https://github.com/RestrepoJuanP/PaneLingo/pull/65) | @RestrepoJuanP | ✅ | [`etapa-07/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-07) |
+| 08 | HU-17 y HU-18 Revisar y editar la traducción | [#66](https://github.com/RestrepoJuanP/PaneLingo/pull/66) | @RestrepoJuanP | ✅ | [`etapa-08/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-08) |
+| 09 | HU-19 Aprobar traducción | [#67](https://github.com/RestrepoJuanP/PaneLingo/pull/67) | @RestrepoJuanP | ✅ | [`etapa-09/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-09) |
+| 10 | HU-21 Visualizar álbumes | [#68](https://github.com/RestrepoJuanP/PaneLingo/pull/68) | @RestrepoJuanP | ✅ | [`etapa-10/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-10) |
+| 11 | HU-69 Archivar álbum | [#70](https://github.com/RestrepoJuanP/PaneLingo/pull/70) | @Smg4315 | ✅ | [`etapa-11/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/evidence/sprint-2/etapa-11) |
+
+### Otros PR del sprint
+
+| PR | Contenido | Aprobó | CI |
+|---|---|---|---|
+| [#53](https://github.com/RestrepoJuanP/PaneLingo/pull/53) | HU-49 Portada del álbum y HU-50 Búsqueda por título | @AndresVelez31 | ✅ |
+| [#55](https://github.com/RestrepoJuanP/PaneLingo/pull/55) | HU-50 Búsqueda automática al escribir | @RestrepoJuanP | ✅ |
+| [#56](https://github.com/RestrepoJuanP/PaneLingo/pull/56) | Pillow 13 (corrige una vulnerabilidad detectada por pip-audit) y pruebas más rápidas | @Salazar1022 | ✅ |
+| [#64](https://github.com/RestrepoJuanP/PaneLingo/pull/64) | Cobertura de código en la CI y reporte de pruebas | @RestrepoJuanP | ✅ |
+
+HU-49 y HU-50 (#53) no tienen carpeta de Quality Gate propia: su verificación es la ejecución de la CI en su PR. Desde #64, cada ejecución publica el resumen de cobertura en la pestaña *Checks* y el reporte HTML como artefacto `cobertura-html`.
