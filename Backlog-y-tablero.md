@@ -31,7 +31,7 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 - **Un issue por historia o bug.** El identificador es el número del issue: HU-09 es el issue #9 y BUG-043 es el issue #43. Los títulos empiezan por el identificador, por ejemplo "HU-01 — Crear cuenta de usuario".
 - **Contenido de cada historia:** la historia de usuario, sus criterios de aceptación en formato Dado / cuando / entonces, sus casos de prueba, la definición de listo y la definición de terminado.
 - **Campos del tablero:** estado (*Todo*, *In progress*, *Done*), talla (*Size*: S, M, L, XL) y responsable.
-- **Etiquetas:** la épica (EP-01 a EP-07) y el sprint planificado (Sprint 1, 2 o 3).
+- **Etiquetas:** la épica (EP-01 a EP-08) y el sprint planificado (Sprint 1, 2 o 3). Los documentos de decisión, como el ADR-003, llevan además la etiqueta `documentation`.
 - **Hitos:** cada sprint se cierra con su hito. El del Sprint 1 está cerrado con sus 10 historias y sus 2 bugs, y el del Sprint 2 con sus 14 historias.
 
 ## Estado al cierre del Sprint 1
@@ -63,3 +63,25 @@ HU-21 y HU-26 estaban planificadas para el Sprint 3 y se adelantaron; HU-49 y HU
 | EP-05 Traducción asistida y revisión | [HU-16](https://github.com/RestrepoJuanP/PaneLingo/issues/16) · [HU-17](https://github.com/RestrepoJuanP/PaneLingo/issues/17) · [HU-18](https://github.com/RestrepoJuanP/PaneLingo/issues/18) · [HU-19](https://github.com/RestrepoJuanP/PaneLingo/issues/19) |
 | EP-06 Gestión del progreso | [HU-23](https://github.com/RestrepoJuanP/PaneLingo/issues/23) · [HU-24](https://github.com/RestrepoJuanP/PaneLingo/issues/24) · [HU-25](https://github.com/RestrepoJuanP/PaneLingo/issues/25) · [HU-26](https://github.com/RestrepoJuanP/PaneLingo/issues/26) |
 | EP-07 Finalización y exportación | [HU-27](https://github.com/RestrepoJuanP/PaneLingo/issues/27) · [HU-28](https://github.com/RestrepoJuanP/PaneLingo/issues/28) |
+| EP-08 Edición de imagen | [HU-85](https://github.com/RestrepoJuanP/PaneLingo/issues/85) · [HU-86](https://github.com/RestrepoJuanP/PaneLingo/issues/86) · [HU-87](https://github.com/RestrepoJuanP/PaneLingo/issues/87) · [HU-88](https://github.com/RestrepoJuanP/PaneLingo/issues/88) · [HU-89](https://github.com/RestrepoJuanP/PaneLingo/issues/89) · [HU-90](https://github.com/RestrepoJuanP/PaneLingo/issues/90) · [HU-91](https://github.com/RestrepoJuanP/PaneLingo/issues/91) |
+
+## Épica EP-08 Edición de imagen
+
+> **Propuesta pendiente de aprobación del PO.** Las decisiones de diseño están en [ADR-003 — Edición de imagen: componer la página traducida a partir de capas](https://github.com/RestrepoJuanP/PaneLingo/issues/84). Al aprobarse, hay que actualizar [Sprint 0 › Alcance](Sprint-0#alcance), que hoy excluye la reinserción del texto en la imagen, y añadir el requisito RF-15.
+
+**Origen:** en la entrevista (08/08/2026) el PO pidió exportar las páginas en PNG con la traducción y sin el texto original, y en la reunión del 04/08/2026, dejar las burbujas en blanco y poder cambiar las fuentes. En la [Review del Sprint 2](Acta-Review-Sprint-2) el equipo lo presentó como deuda acordada con el PO.
+
+**Flujo de una página:** Detección → Traducción → Maquetación → Exportar. La página final se **compone** a partir de tres capas (imagen original, imagen limpia y textos con su caja y estilo) en lugar de generarse con un modelo de imagen, para que cada texto siga siendo editable y lo que se ve en el editor sea exactamente lo que se exporta.
+
+| Orden | Historia | Prioridad | Talla | Depende de |
+|---|---|---|---|---|
+| 1 | [HU-85 — Añadir una región de texto a mano](https://github.com/RestrepoJuanP/PaneLingo/issues/85) | Must | M | — |
+| 2 | [HU-86 — Eliminar una región y marcarla "No traducir"](https://github.com/RestrepoJuanP/PaneLingo/issues/86) | Must | S | — |
+| 3 | [HU-87 — Vista previa de la página traducida](https://github.com/RestrepoJuanP/PaneLingo/issues/87) | Must | M | — |
+| 4 | [HU-88 — Limpiar el texto original de la página](https://github.com/RestrepoJuanP/PaneLingo/issues/88) | Must | M | HU-86 |
+| 5 | [HU-89 — Maquetar la traducción sobre la imagen](https://github.com/RestrepoJuanP/PaneLingo/issues/89) | Must | L | HU-87 y HU-88 |
+| 6 | [HU-90 — Exportar las páginas traducidas como PNG](https://github.com/RestrepoJuanP/PaneLingo/issues/90) | Must | M | HU-89; amplía [HU-27](https://github.com/RestrepoJuanP/PaneLingo/issues/27) y [HU-28](https://github.com/RestrepoJuanP/PaneLingo/issues/28) |
+| 7 | [HU-91 — Limpiar con IA el texto que está sobre el dibujo](https://github.com/RestrepoJuanP/PaneLingo/issues/91) | Could | L | HU-88 |
+
+HU-85, HU-86 y HU-87 se pueden desarrollar en paralelo. Cada historia trae sus criterios de aceptación, notas técnicas sobre el código actual, casos de prueba sugeridos, definición de listo y definición de terminado.
+
