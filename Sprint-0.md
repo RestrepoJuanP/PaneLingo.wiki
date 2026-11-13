@@ -250,6 +250,7 @@ Los siguientes requisitos constituyen un resultado preliminar y deberán validar
 12. RF-12 El usuario debe poder consultar el progreso de cada álbum y página.
 13. RF-13 El usuario debe poder identificar sus proyectos en progreso y finalizados.
 14. RF-14 El sistema debe permitir exportar o descargar los resultados de la traducción.
+15. RF-15 El usuario debe poder obtener las páginas traducidas como imágenes: el sistema limpia el texto original de cada región, permite maquetar la traducción sobre la página (posición, tamaño, fuente, alineación y color) y exporta las páginas resultantes en PNG con la resolución y el modo de color de la original. *(Añadido en el Sprint 3 con la épica EP-08 Edición de imagen; ver [ADR-003](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/adr/ADR-003-edicion-de-imagen.md).)*
 
 
 ### Análisis de la competencia
@@ -543,7 +544,9 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 
 ## Alcance
 
-El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-14: gestión de cuenta (crear, iniciar y cerrar sesión, recuperar el acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión y edición manual, guardado del progreso, consulta del estado de los proyectos y exportación de resultados.
+El MVP de PaneLingo cubre el flujo individual de traducción asistida descrito en los requisitos RF-01 a RF-15: gestión de cuenta (crear, iniciar y cerrar sesión, recuperar el acceso), administración de álbumes y páginas, extracción de texto mediante OCR, traducción asistida por IA, revisión y edición manual, guardado del progreso, consulta del estado de los proyectos y exportación de resultados, tanto en texto (DOCX) como en páginas traducidas (PNG).
+> **Cambio de alcance (Sprint 3).** La reinserción del texto traducido en la imagen, que el MVP dejaba fuera, entró en el alcance con RF-15 y la épica EP-08 Edición de imagen, a pedido del PO (entrevista del 08/08/2026 y reunión del 04/08/2026) y como deuda acordada en la [Review del Sprint 2](Acta-Review-Sprint-2). La página se **compone por capas** (original, imagen limpia y textos maquetados) y no se genera con un modelo de imagen. La limpieza con IA del texto que está sobre el dibujo (HU-91) se evaluó con un *spike* y se descartó. Decisiones: [ADR-003](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/adr/ADR-003-edicion-de-imagen.md).
+
 
 Quedan fuera del alcance del MVP, y se consideran para versiones posteriores:
 
@@ -552,7 +555,6 @@ Quedan fuera del alcance del MVP, y se consideran para versiones posteriores:
 - Integración con una plataforma de pagos.
 - Servicio de notificaciones (correo o push).
 - Panel administrativo completo (gestión avanzada de usuarios, reportes de soporte, configuración de límites).
-- Reinserción automática del texto traducido dentro de la imagen. El MVP exporta el texto traducido asociado a cada región, no una imagen recompuesta.
 
 El objetivo del MVP es validar, con el Product Owner y traductores reales, que el flujo "cargar página → OCR → traducción asistida → revisión → exportación" reduce el tiempo del proceso actual, antes de invertir en las funcionalidades colaborativas y comerciales.
 

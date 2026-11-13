@@ -1,6 +1,6 @@
 # Ceremonias
 
-> Anexo de la sección Sustentación de las páginas [Sprint 1](Sprint-1#sustentación) y [Sprint 2](Sprint-2#sustentación).
+> Anexo de la sección Sustentación de las páginas [Sprint 1](Sprint-1#sustentación) y [Sprint 2](Sprint-2#sustentación) y [Sprint 3](Sprint-3#sustentación).
 
 Índice de las ceremonias del proyecto. Cada acta tiene su propia página en esta wiki y una copia versionada en el repositorio, en [`docs/ceremonias/`](https://github.com/RestrepoJuanP/PaneLingo/tree/main/docs/ceremonias). Las grabaciones, las transcripciones y las capturas de chat no se publican porque contienen datos personales; cada acta resume sus ideas principales.
 
@@ -17,3 +17,9 @@
 | Piloto de prueba de aceptación | 14 de octubre de 2026 | En clase, con el formulario del curso | [Registro de coordinación](Registro-de-coordinación-Sprint-2#cronología) | Capturas del formulario conservadas por el equipo |
 | Sprint Review del Sprint 2 | 21 de octubre de 2026 | Video para el docente | [Acta de la Sprint Review](Acta-Review-Sprint-2) | [Grabación en YouTube](https://youtu.be/i-YLCrO6Fbc) |
 | Retrospectiva del Sprint 2 | — | No se hizo reunión | Lecciones y acuerdos en el [registro de coordinación](Registro-de-coordinación-Sprint-2#lecciones-del-sprint) | — |
+| Planificación del Sprint 3 | Tras la Review del Sprint 2 (21 de octubre de 2026) | Alcance fijado en el backlog (historias del Sprint 3 y épica EP-08) | [Backlog y tablero](Backlog-y-tablero#estado-al-cierre-del-sprint-3) | [Issues del Sprint 3](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3A%22Sprint+3%22) |
+| Decisión de alcance EP-08 con el PO | 9 de noviembre de 2026 | ADR propuesto al PO | [ADR-003](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/adr/ADR-003-edicion-de-imagen.md) | [Issue #84](https://github.com/RestrepoJuanP/PaneLingo/issues/84) |
+| Coordinación durante el Sprint 3 | 22 de octubre al 13 de noviembre de 2026 | Chat de WhatsApp del equipo y pull requests | [Registro de coordinación](Registro-de-coordinación-Sprint-3) | Exportación del chat conservada por el equipo; PR [#98 a #108](https://github.com/RestrepoJuanP/PaneLingo/pulls?q=is%3Apr) |
+| Sesiones de usabilidad | Pendientes de ejecutar | Moderador y observador con cinco participantes | [Resultados](Sprint-3#resultados-de-las-pruebas-de-usabilidad) | Hojas de registro conservadas por el equipo |
+| Sprint Review del Sprint 3 (cliente) | 12 de noviembre de 2026 | Video tipo *pitch* de los cinco integrantes (7 min) | [Sprint 3 › Review](Sprint-3#review-con-el-cliente) | [Grabación en YouTube](https://youtu.be/_Mbw2RPnL88) · transcripción conservada por el equipo |
+| Retrospectiva del Sprint 3 | — | No se hizo reunión | Lecciones y acuerdos en el [registro de coordinación](Registro-de-coordinación-Sprint-3#lecciones-del-sprint) | — |

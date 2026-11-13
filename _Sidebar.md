@@ -32,6 +32,23 @@
   - [Coordinación — Sprint 2](Registro-de-coordinación-Sprint-2)
   - [Review — Sprint 2](Acta-Review-Sprint-2)
 
+**Sprint 3 — entrega**
+- [1. Caso de negocio](Sprint-3#caso-de-negocio)
+- [2. Usabilidad](Sprint-3#resultados-de-las-pruebas-de-usabilidad)
+- [3. Manual de usuario](Sprint-3#manual-de-usuario)
+- [4. Despliegue](Sprint-3#despliegue-de-la-aplicación)
+- [5. Desarrollo producto final](Sprint-3#desarrollo-del-producto-final)
+- [6. Sustentación](Sprint-3#sustentación)
+
+**Anexos del Sprint 3**
+- [Casos de prueba](Sprint-3-Casos-de-prueba)
+- [Pruebas automáticas](Sprint-3-Pruebas-automáticas)
+- [Despliegue en AWS](Sprint-3-Despliegue)
+- [Manual de usuario](Manual-de-usuario)
+- [Ceremonias](Ceremonias)
+  - [Coordinación — Sprint 3](Registro-de-coordinación-Sprint-3)
+
 **Proyecto**
+- [Aplicación desplegada](https://13-185-1-92.sslip.io)
 - [Backlog y tablero](Backlog-y-tablero)
 - [Repositorio](https://github.com/RestrepoJuanP/PaneLingo)
