@@ -1,4 +1,4 @@
-> Anexo de [Sprint 3 › Desarrollo del producto final](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/Sprint-3#desarrollo-del-producto-final). Casos de prueba: [Sprint 3 › Casos de prueba](https://github.com/RestrepoJuanP/PaneLingo/blob/main/docs/Sprint-3-Casos-de-prueba).
+> Anexo de [Sprint 3 › Desarrollo del producto final](Sprint-3#desarrollo-del-producto-final). Casos de prueba: [Sprint 3 › Casos de prueba](Sprint-3-Casos-de-prueba).
 
 Fecha de ejecución: **10 de noviembre de 2026** (primera versión: 9 de
 noviembre de 2026, sobre `main` en `99113ef`, con 555 pruebas)
