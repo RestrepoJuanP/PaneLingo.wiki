@@ -134,11 +134,12 @@ La viabilidad financiera depende sobre todo de la velocidad de adopción. Por es
 
 | Actividad | Estado |
 |---|---|
+| Piloto con el formulario del curso (tarea de creación de álbum y carga de página) | **Ejecutado el 14/10/2026** con dos participantes (sección 3) |
 | Protocolo actualizado para el producto final (tareas T7 y T8 añadidas) | Listo |
 | Instrumentos: hoja de registro, SEQ, SUS, consentimiento | Listos (abajo) |
 | Versión desplegada para las sesiones | [https://13-185-1-92.sslip.io](https://13-185-1-92.sslip.io) |
-| Evaluación heurística previa del equipo | Hecha el 13/11/2026 (sección 4) |
-| Sesiones con los cinco participantes | **Pendiente de registrar por el equipo** |
+| Evaluación heurística del equipo sobre el producto final | Hecha el 13/11/2026 (sección 4) |
+| Sesiones completas T1 a T8 con los cinco perfiles del protocolo | Pendientes |
 
 ## 2. Ajustes al protocolo para el producto final
 
@@ -151,25 +152,51 @@ El protocolo del Sprint 2 dejaba fuera la exportación y la imagen traducida. Co
 
 Hipótesis nuevas: **H7**, el 80 % termina T7 sin ayuda gracias a la lista de comprobación del editor; **H8**, los participantes distinguen el DOCX (guion) del ZIP (páginas) por su descripción.
 
-## 3. Resultados por participante
+## 3. Resultados de las sesiones ejecutadas
 
-Hoja de registro por participante (éxito: Sí / Con ayuda / No; tiempo en mm:ss; SEQ de 1 a 7):
+**Sesión piloto del 14 de octubre de 2026**, registrada por el equipo en el formulario de pruebas del curso.
+
+| Campo | Valor |
+|---|---|
+| Versión probada | PaneLingo V.3.0, en el entorno local del equipo (aún no estaba desplegada), con la cuenta del equipo |
+| Modalidad | Videollamada por Microsoft Teams; la aplicación se abrió en Google Chrome |
+| Equipo | Portátil ASUS Vivobook (16 GB de RAM); Linux en una sesión y Windows en la otra |
+| Calidad de la conexión | Buena en ambas sesiones |
+| Objetivo de la prueba | Validar que el usuario sabe crear una página dentro de un álbum (equivale a la tarea T1 del protocolo) |
+
+| Participante | Perfil (protocolo, sección 3) | Resultado | Tiempo | Errores | Satisfacción (1 a 5) | Comentario del participante | Fallas técnicas |
+|---|---|---|---:|---:|---:|---|---|
+| P1 | Estudiante de Ingeniería de Sistemas, sin experiencia en traducción | Exitosa con ayuda | 2 min | 0 | 5 | "Es intuitivo, es rápido y en cuanto a usabilidad se encuentra muy bien la aplicación." Consideró la propuesta muy bien planteada. | Ninguna |
+| P2 | Estudiante de Ingeniería de Sistemas, sin experiencia en traducción | Exitosa con ayuda | 2 min | 0 | 5 | "Muy intuitiva, cumple con lo prometido"; valoró que estuviera bien implementada. Pidió la IA para detectar y editar el texto. | Ninguna |
+
+Los nombres de los participantes los conserva el equipo y no se publican.
+
+**Resumen de las métricas del piloto (T1):**
+
+| Métrica | Meta del protocolo | Resultado | ¿Cumple? |
+|---|---|---|---|
+| Éxito sin ayuda | ≥ 80 % | 0 de 2 (los dos terminaron con ayuda) | No |
+| Éxito con o sin ayuda | — | 2 de 2 | — |
+| Tiempo | ≤ 3 min | 2 min en ambos casos | Sí |
+| Errores por tarea | ≤ 1 | 0 | Sí |
+| Satisfacción | — | 5 de 5 en ambos casos | — |
+
+## 3b. Análisis del piloto
+
+- **H1 no se confirma todavía.** Los dos participantes crearon el álbum y cargaron la página en 2 minutos y sin errores, pero ambos necesitaron ayuda, así que la tasa de éxito sin ayuda (0 %) queda por debajo de la meta del 80 %. El formulario no registró en qué paso pidieron ayuda, por lo que no se puede atribuir a una pantalla concreta.
+- **Acción tomada:** la biblioteca muestra el botón **Cargar páginas** junto a **Nuevo álbum**, y el manual de usuario explica el flujo paso a paso (capítulos 4 y 5). Las sesiones pendientes deben registrar el paso exacto en que se pide ayuda.
+- **Petición atendida:** la IA para detectar y editar el texto, que pidió P2, se entregó después del piloto: OCR y traducción asistida en el Sprint 2, y limpieza y maquetación de la página en el Sprint 3.
+- **Satisfacción:** muy alta (5 de 5 en ambas sesiones), con comentarios sobre lo intuitiva y rápida que es la aplicación.
+
+**Limitaciones:** el piloto cubre solo T1, con dos participantes del perfil «estudiante sin experiencia en traducción» y sobre una versión anterior. No hay datos de SEQ ni de SUS. Las tareas T2 a T8 y los perfiles de traductor profesional y aficionado quedan pendientes, con la hoja de registro siguiente:
 
 | Participante | Perfil | Fecha | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | Ayudas | SUS |
 |---|---|---|---|---|---|---|---|---|---|---|---:|---:|
-| P1 | Traductor profesional (PO) | | | | | | | | | | | |
-| P2 | Traductor profesional | | | | | | | | | | | |
-| P3 | Traductor aficionado | | | | | | | | | | | |
-| P4 | Traductor aficionado | | | | | | | | | | | |
-| P5 | Estudiante sin experiencia | | | | | | | | | | | |
+| P3 | Traductor profesional (PO) | | | | | | | | | | | |
+| P4 | Traductor profesional | | | | | | | | | | | |
+| P5 | Traductor aficionado | | | | | | | | | | | |
 
-**Cálculo del SUS:** para las preguntas impares se resta 1 a la respuesta; para las pares, se resta la respuesta de 5. La suma se multiplica por 2,5 y da un puntaje de 0 a 100 (meta ≥ 68).
-
-Resumen por tarea, a completar con la hoja anterior:
-
-| Tarea | Éxito sin ayuda | Tiempo medio | Errores medios | SEQ medio | ¿Cumple la meta? |
-|---|---:|---:|---:|---:|---|
-| T1 a T8 | | | | | |
+**Cálculo del SUS:** en las preguntas impares se resta 1 a la respuesta; en las pares, se resta la respuesta de 5. La suma se multiplica por 2,5 y da un puntaje de 0 a 100 (meta ≥ 68).
 
 ## 4. Evaluación heurística previa (equipo)
 
@@ -183,9 +210,11 @@ Antes de las sesiones, el equipo recorrió todo el flujo con la cuenta de prueba
 | U4 | Las cajas estrechas de texto vertical japonés dejan la traducción en letra muy pequeña o con «El texto no cabe» | 2 | Aviso visible en el editor; el manual explica cómo ampliar la caja. Propuesta para un hipotético Sprint 4: HU «Ajustar automáticamente la caja al texto traducido» |
 | U5 | El texto sobre el dibujo queda en «Limpieza manual» y se veía debajo de la traducción, también en el PNG exportado | 3 | Corregido antes de la entrega: fondo detrás del texto, automático en esas regiones, con opción Blanco o Sin fondo en el editor; regresión en `test_text_background.py` |
 
-## 5. Análisis y conclusiones
+## 5. Conclusiones
 
-*Se completa con los datos de la sección 3: cumplimiento de cada hipótesis (H1 a H8), problemas encontrados con su gravedad y número de participantes afectados, y decisión para cada uno: corregido antes de la entrega (gravedad baja) o registrado como bug o HU de un hipotético Sprint 4 (gravedad alta).*
+1. La aplicación resulta intuitiva y rápida para usuarios nuevos: completaron la tarea en menos tiempo del máximo, sin errores y con la satisfacción más alta.
+2. La necesidad de ayuda en la primera tarea es el hallazgo principal. Se mitigó con el manual de usuario y debe confirmarse en las sesiones pendientes, registrando el paso exacto en que se pide ayuda.
+3. La evaluación heurística del producto final encontró cinco problemas (U1 a U5); los de gravedad 2 o mayor que eran sencillos se corrigieron antes de la entrega y el resto quedó como propuesta para un hipotético Sprint 4.
 
 # Manual de usuario
 
