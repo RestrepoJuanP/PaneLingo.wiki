@@ -9,7 +9,7 @@
 | Instancia | EC2 `t3.small` (2 vCPU, 2 GB de RAM), Ubuntu Server 24.04 LTS, disco gp3 de 20 GB, IP elástica |
 | Tipo de despliegue | Manual con Docker Compose, reproducible con los archivos versionados en el repositorio |
 | Versión desplegada | `main` con los cambios de cierre del Sprint 3 (Docker, correcciones U1 a U5 y fondo del texto) |
-| Fecha y responsable | 13 de noviembre de 2026 · Andres Velez (Tech Lead) |
+| Fecha y responsable | 13 de noviembre de 2026 · Andrés Vélez (Tech Lead) |
 | Última verificación | 13 de noviembre de 2026: certificado válido de Let's Encrypt, HTTP → HTTPS (308), HSTS, 146 pantallas recorridas sin errores, exportación PNG descargada y copia de seguridad generada |
 
 ## 2. Arquitectura

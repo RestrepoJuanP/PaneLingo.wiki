@@ -28,9 +28,9 @@ PaneLingo es una plataforma web para la traducción asistida de cómics, mangas 
 | --- | --- | --- | --- |
 | Juan Sebastián Lopez | js.lopez.academic.2003@gmail.com | Product Owner | Define la visión del producto, prioriza los requisitos y valida que la solución responda a las necesidades reales de los traductores. |
 | Tomás Sepúlveda Franco | tsepulvedf@eafit.edu.co | Líder del proyecto/Scrum master | Coordina las actividades, facilita la comunicación del equipo y realiza seguimiento al avance del proyecto. |
-| Sebastian Salazar Henao | ssalazarh3@eafit.edu.co | Desarrollador frontend | Implementa la interfaz de usuario, el diseño responsivo y la interacción con álbumes, páginas y traducciones. |
-| Simon Mazo Gomez | smazog@eafit.edu.co | Desarrollador backend | Implementa la lógica de negocio, autenticación, almacenamiento, gestión de proyectos y comunicación con servicios externos. |
-| Andres Felipe Velez | afveleza@eafit.edu.co | Responsable de OCR e IA | Integra y evalúa los servicios de reconocimiento de texto y traducción asistida por inteligencia artificial. |
+| Sebastián Salazar Henao | ssalazarh3@eafit.edu.co | Desarrollador frontend | Implementa la interfaz de usuario, el diseño responsivo y la interacción con álbumes, páginas y traducciones. |
+| Simón Mazo Gómez | smazog@eafit.edu.co | Desarrollador backend | Implementa la lógica de negocio, autenticación, almacenamiento, gestión de proyectos y comunicación con servicios externos. |
+| Andrés Felipe Vélez | afveleza@eafit.edu.co | Responsable de OCR e IA | Integra y evalúa los servicios de reconocimiento de texto y traducción asistida por inteligencia artificial. |
 | Juan Pablo Restrepo | jprestrep@eafit.edu.co | Diseñador UX/UI | Diseña los flujos, prototipos y componentes visuales para que la aplicación sea intuitiva y eficiente. |
 
 El Product Owner es un traductor e intérprete profesional independiente. Su experiencia permite validar los procesos del sistema desde la perspectiva de un usuario real del sector de la traducción.
@@ -308,7 +308,7 @@ Como traductor, quiero crear una cuenta personal para poder acceder a PaneLingo 
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Simon Mazo**
+**Responsable: Simón Mazo Gómez**
 
 ### US-02 - Iniciar sesión
 
@@ -333,7 +333,7 @@ Como traductor, quiero iniciar sesión para acceder a mis álbumes y traduccione
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Andres Velez**
+**Responsable: Andrés Vélez**
 
 ### US-03 - Cerrar sesión
 
@@ -358,7 +358,7 @@ Como traductor, quiero cerrar sesión para proteger el acceso a mi información 
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Sebastian Salazar**
+**Responsable: Sebastián Salazar**
 
 ### US-04 - Recuperar contraseña
 
@@ -384,7 +384,7 @@ Diseñar el flujo de recuperación de contraseña.
 
 **Estimación de esfuerzo: L (modelo de tallas)**
 
-**Responsable: Simon Mazo**
+**Responsable: Simón Mazo Gómez**
 
 ### US-05 - Crear álbum
 
@@ -434,7 +434,7 @@ Como traductor, quiero asignar un título a un álbum para identificar fácilmen
 
 **Estimación de esfuerzo: S (modelo de tallas)**
 
-**Responsable: Sebastian Salazar**
+**Responsable: Sebastián Salazar**
 
 ### US-07 - Configurar idiomas del álbum
 
@@ -484,7 +484,7 @@ Como traductor, quiero modificar la información de un álbum para mantener actu
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Sebastian Salazar**
+**Responsable: Sebastián Salazar**
 
 ### US-09 - Cargar páginas
 
@@ -536,7 +536,7 @@ Como usuario, quiero eliminar imágenes completas de páginas de cómic para ret
 
 **Estimación de esfuerzo: M (modelo de tallas)**
 
-**Responsable: Andres Velez**
+**Responsable: Andrés Vélez**
 
 # Diseño de la Arquitectura
 

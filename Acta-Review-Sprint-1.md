@@ -18,9 +18,9 @@
 |---|---|
 | Juan Sebastián Lopez | Product Owner |
 | Tomás Sepúlveda Franco | Líder del proyecto / Scrum Master |
-| Sebastian Salazar Henao | Desarrollador frontend |
-| Simon Mazo Gomez | Desarrollador backend |
-| Andres Felipe Velez | Responsable de OCR e IA |
+| Sebastián Salazar Henao | Desarrollador frontend |
+| Simón Mazo Gómez | Desarrollador backend |
+| Andrés Felipe Vélez | Responsable de OCR e IA |
 | Juan Pablo Restrepo | Diseñador UX/UI |
 
 ## 1. Contexto del producto

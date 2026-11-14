@@ -21,12 +21,12 @@ El alcance del sprint quedó fijado en el backlog con la etiqueta "Sprint 3": la
 | Fecha | Integrante | Resumen |
 |---|---|---|
 | 29 de octubre | Andrés Vélez y Juan Pablo Restrepo | Coordinan quién asiste a una actividad presencial del curso. |
-| 10 de noviembre | Sebastian Salazar | Informa que entre el fin de semana y ese día terminó 11 funcionalidades y corrigió 5 bugs, y que en el backlog quedan tres historias. Comparte el documento maestro del Sprint 3 y adelanta parte del entregable en `docs/`. |
+| 10 de noviembre | Sebastián Salazar | Informa que entre el fin de semana y ese día terminó 11 funcionalidades y corrigió 5 bugs, y que en el backlog quedan tres historias. Comparte el documento maestro del Sprint 3 y adelanta parte del entregable en `docs/`. |
 | 10 de noviembre | Juan Pablo Restrepo | Se compromete a terminar lo pendiente (la épica EP-08) y sube el trabajo del día. |
 | 10 de noviembre | Andrés Vélez y Juan Pablo Restrepo | Acuerdan grabar el video de la review; el documento maestro no exige la presencia del PO. |
-| 11 de noviembre | Juan Pablo Restrepo y Simon Mazo | Juan Pablo abre los PR de EP-08 (#98 a #103) y asigna la revisión de pares; Simon y Sebastian los aprueban. |
+| 11 de noviembre | Juan Pablo Restrepo y Simón Mazo Gómez | Juan Pablo abre los PR de EP-08 (#98 a #103) y asigna la revisión de pares; Simón y Sebastián los aprueban. |
 | 11 de noviembre | Juan Pablo Restrepo y Andrés Vélez | Los PR #98 a #103 se fusionaron por error en sus ramas base y solo uno llegó a `main`. Juan Pablo abre el #104 para integrarlos; Andrés lo revisa y aprueba. Es la misma lección del Sprint 2 sobre las ramas apiladas. |
-| 12 de noviembre | Sebastian Salazar y equipo | Acuerdan la hora para grabar el video según los parciales de cada uno. |
+| 12 de noviembre | Sebastián Salazar y equipo | Acuerdan la hora para grabar el video según los parciales de cada uno. |
 | 12 de noviembre | Los cinco integrantes | Graban la Sprint Review en videollamada (Google Meet), con la demo sobre la aplicación local. |
 | 12 de noviembre | Tomás Sepúlveda | Publica el [video de la review](https://youtu.be/_Mbw2RPnL88) para la encuesta del curso, a la espera de la wiki con el despliegue. |
 | 13 de noviembre | Andrés Vélez | Despliega la aplicación en AWS con Docker, corrige los hallazgos de la evaluación heurística y de la review (PR #106 a #108), publica el manual de usuario y completa la wiki del Sprint 3. |

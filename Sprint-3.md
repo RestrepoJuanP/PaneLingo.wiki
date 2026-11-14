@@ -343,7 +343,7 @@ El manual está pensado para el cliente: explica, paso a paso y con capturas rea
 | Servidor | EC2 `t3.small`, Ubuntu 24.04, disco de 20 GB e IP elástica |
 | Contenedores | `web` (Django + Gunicorn), `worker` (Huey) y `caddy` (proxy inverso con HTTPS automático de Let's Encrypt) |
 | Tipo de despliegue | Manual y reproducible con `docker compose`, desde la rama `main` |
-| Fecha y responsable | 13 de noviembre de 2026 · Andres Velez (Tech Lead) |
+| Fecha y responsable | 13 de noviembre de 2026 · Andrés Vélez (Tech Lead) |
 | Costo | USD 20,43 al mes (detalle en [6.3](#63-análisis-costo-beneficio)) |
 
 Arquitectura:

@@ -156,7 +156,7 @@ Supuestos: precio de **COP 30.000 al mes**, por debajo de las alternativas espec
 
 R: responsable de ejecutar · A: rinde cuentas y aprueba · C: consultado · I: informado.
 
-| Actividad de gestión de riesgos | Product Owner (Juan Sebastián Lopez) | Scrum Master (Tomás Sepúlveda) | Tech Lead (Andres Velez) | Equipo de desarrollo (Sebastian Salazar, Simon Mazo, Juan Pablo Restrepo) | Docente |
+| Actividad de gestión de riesgos | Product Owner (Juan Sebastián Lopez) | Scrum Master (Tomás Sepúlveda) | Tech Lead (Andrés Vélez) | Equipo de desarrollo (Sebastián Salazar, Simón Mazo Gómez, Juan Pablo Restrepo) | Docente |
 |---|---|---|---|---|---|
 | 1. Identificar riesgos | C | A | R | R | I |
 | 2. Valorar probabilidad e impacto | C | A | R | C | I |
@@ -1947,10 +1947,10 @@ Siguen en el backlog del Sprint 3: [HU-20](https://github.com/RestrepoJuanP/Pane
 | Tiempo | Integrante | Tema |
 |---|---|---|
 | 00:00 | Tomás Sepúlveda Franco | Presentación del equipo y del producto |
-| 00:22 | Andres Felipe Velez | Demo: la nueva biblioteca (continuar donde se dejó, estadísticas, progreso por álbum y por página, portada), y el flujo de una página de *Naruto*: procesar con OCR, revisar y corregir las regiones, "Traducir página", editar, reintentar con IA y aprobar las diez traducciones |
-| 03:20 | Simon Mazo Gomez | Recorrido por las HU del sprint en el backlog: páginas, OCR, corrección, traducción, edición, aprobación y archivo de álbumes |
+| 00:22 | Andrés Felipe Vélez | Demo: la nueva biblioteca (continuar donde se dejó, estadísticas, progreso por álbum y por página, portada), y el flujo de una página de *Naruto*: procesar con OCR, revisar y corregir las regiones, "Traducir página", editar, reintentar con IA y aprobar las diez traducciones |
+| 03:20 | Simón Mazo Gómez | Recorrido por las HU del sprint en el backlog: páginas, OCR, corrección, traducción, edición, aprobación y archivo de álbumes |
 | 04:39 | Juan Pablo Restrepo | Lo que queda para el Sprint 3 (exportar y descargar resultados, guardar y continuar el trabajo) y la deuda acordada con el PO: generar con IA la imagen traducida |
-| 05:25 | Sebastian Salazar Henao | Casos de prueba de HU-11 a HU-15, uno por uno, con sus pasos y resultados esperados |
+| 05:25 | Sebastián Salazar Henao | Casos de prueba de HU-11 a HU-15, uno por uno, con sus pasos y resultados esperados |
 | 11:16 | Tomás Sepúlveda Franco | Cierre |
 
 ## Para el profesor

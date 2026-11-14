@@ -17,10 +17,10 @@
 | Integrante | Rol | Parte que presentó |
 |---|---|---|
 | Tomás Sepúlveda Franco | Líder del proyecto / Scrum Master | Apertura y cierre |
-| Andres Felipe Velez | Tech Lead, responsable de OCR e IA | Demo de la aplicación |
-| Simon Mazo Gomez | Desarrollador backend | Historias del sprint en el backlog |
+| Andrés Felipe Vélez | Tech Lead, responsable de OCR e IA | Demo de la aplicación |
+| Simón Mazo Gómez | Desarrollador backend | Historias del sprint en el backlog |
 | Juan Pablo Restrepo | Diseñador UX/UI | Pendientes y plan del Sprint 3 |
-| Sebastian Salazar Henao | Desarrollador frontend | Casos de prueba |
+| Sebastián Salazar Henao | Desarrollador frontend | Casos de prueba |
 
 ## 1. Objetivo del sprint
 
@@ -28,12 +28,12 @@ Que el traductor pueda extraer el texto de sus páginas con OCR, corregirlo, obt
 
 ## 2. Qué se presentó
 
-1. **Demo (00:22).** Andres Velez mostró:
+1. **Demo (00:22).** Andrés Vélez mostró:
    - la nueva página principal: continuar donde se dejó, estadísticas, progreso por álbum y por página, y edición de álbumes con portada;
    - el flujo completo sobre una página de *Naruto*: procesar con OCR, revisar y corregir las regiones detectadas, "Traducir página", editar, reintentar una traducción con IA y aprobar las diez;
    - la carga de páginas.
-2. **Historias del sprint (03:20).** Simon Mazo las recorrió en el backlog: visualizar páginas (HU-11), detectar regiones y extraer texto (HU-12 y HU-13), visualizar y corregir el texto (HU-14 y HU-15), traducción con IA, edición y aprobación (HU-16 a HU-19) y archivar álbumes (HU-69).
-3. **Casos de prueba (05:25).** Sebastian Salazar explicó los CP de HU-11 a HU-15, con sus pasos y resultados esperados; los del resto de historias están en la wiki.
+2. **Historias del sprint (03:20).** Simón Mazo Gómez las recorrió en el backlog: visualizar páginas (HU-11), detectar regiones y extraer texto (HU-12 y HU-13), visualizar y corregir el texto (HU-14 y HU-15), traducción con IA, edición y aprobación (HU-16 a HU-19) y archivar álbumes (HU-69).
+3. **Casos de prueba (05:25).** Sebastián Salazar explicó los CP de HU-11 a HU-15, con sus pasos y resultados esperados; los del resto de historias están en la wiki.
 
 ## 3. Deudas y pendientes presentados
 

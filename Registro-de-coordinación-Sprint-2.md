@@ -22,20 +22,20 @@ No hubo una reunión de planning aparte. El alcance del sprint se fijó en el ba
 |---|---|---|
 | 13 de septiembre | Equipo | Se fusiona la documentación de evidencias del Sprint 1 (PR #48). |
 | 1 de octubre | Andrés Vélez y Juan Pablo Restrepo | Se recuperan las grabaciones de las reuniones con el PO para revisar sus acuerdos; se fusionan las actas de ceremonias y los anexos del Sprint 1 (PR #51), atendiendo la observación del docente de formalizar los acuerdos con el PO. |
-| 14 de octubre | Simon Mazo | Informa que la próxima review será con el docente en horario de clase; la presencia del PO es opcional. |
-| 14 de octubre | Tomás Sepúlveda y Simon Mazo | En clase preparan la prueba de aceptación con el formulario del curso. Se elige el flujo de la biblioteca: crear un álbum, editarlo, cargar imágenes y moverse entre álbumes, porque tiene criterios de entrada y salida claros. Tomás actúa como evaluador. Es el piloto del [protocolo de usabilidad](Sprint-2#protocolo-de-pruebas-de-usabilidad). |
-| 19 de octubre | Simon Mazo | Abre el PR de HU-49 y HU-50: el lápiz de la tarjeta lleva a la edición completa, portada al crear o editar el álbum, y búsqueda por título sin mayúsculas ni signos. Crea las páginas de la wiki del Sprint 2. |
-| 19 de octubre | Sebastian Salazar y Tomás Sepúlveda | Recuerdan las fechas: funcionalidades listas para la review del miércoles 21 y wiki y documentos para el viernes 23. |
+| 14 de octubre | Simón Mazo Gómez | Informa que la próxima review será con el docente en horario de clase; la presencia del PO es opcional. |
+| 14 de octubre | Tomás Sepúlveda y Simón Mazo Gómez | En clase preparan la prueba de aceptación con el formulario del curso. Se elige el flujo de la biblioteca: crear un álbum, editarlo, cargar imágenes y moverse entre álbumes, porque tiene criterios de entrada y salida claros. Tomás actúa como evaluador. Es el piloto del [protocolo de usabilidad](Sprint-2#protocolo-de-pruebas-de-usabilidad). |
+| 19 de octubre | Simón Mazo Gómez | Abre el PR de HU-49 y HU-50: el lápiz de la tarjeta lleva a la edición completa, portada al crear o editar el álbum, y búsqueda por título sin mayúsculas ni signos. Crea las páginas de la wiki del Sprint 2. |
+| 19 de octubre | Sebastián Salazar y Tomás Sepúlveda | Recuerdan las fechas: funcionalidades listas para la review del miércoles 21 y wiki y documentos para el viernes 23. |
 | 20 de octubre | Andrés Vélez | Conecta el OCR con Azure AI Vision (créditos de la cuenta de la universidad) y pide el mockup para rehacer la interfaz; Tomás comparte el enlace del mockup de Claude Design. |
 | 21 de octubre | Andrés Vélez | Informa que HU-11 a HU-15 (todo el OCR) están listas y propone la traducción con la API gratuita de Gemini. |
-| 21 de octubre | Juan Pablo Restrepo y Simon Mazo | Acuerdan mantener los PR por la metodología del curso y estandarizar el código en inglés; la wiki sigue en español. |
-| 21 de octubre | Sebastian Salazar y Juan Pablo Restrepo | Organizan la llamada para grabar el video de la review (máximo 10 minutos, entrega a las 6 p. m.). |
+| 21 de octubre | Juan Pablo Restrepo y Simón Mazo Gómez | Acuerdan mantener los PR por la metodología del curso y estandarizar el código en inglés; la wiki sigue en español. |
+| 21 de octubre | Sebastián Salazar y Juan Pablo Restrepo | Organizan la llamada para grabar el video de la review (máximo 10 minutos, entrega a las 6 p. m.). |
 | 21 de octubre | Andrés Vélez | Plantea que el PO pidió generar la imagen traducida y editarla sobre la página, algo que el alcance del MVP excluía; queda como propuesta para el Sprint 3. |
 
 ## Lecciones del sprint
 
 **Lo que funcionó**
-- El trabajo se repartió mejor que en el Sprint 1: Simon Mazo entregó HU-49 y HU-50, y Andrés Vélez el OCR y la traducción, con revisión de pares en cada PR.
+- El trabajo se repartió mejor que en el Sprint 1: Simón Mazo Gómez entregó HU-49 y HU-50, y Andrés Vélez el OCR y la traducción, con revisión de pares en cada PR.
 - Cada HU llegó con sus CP, sus pruebas automáticas y su Quality Gate.
 
 **Lo que hay que mejorar**
