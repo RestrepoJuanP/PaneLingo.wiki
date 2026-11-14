@@ -140,7 +140,7 @@ La viabilidad financiera depende sobre todo de la velocidad de adopción. Por es
 | Instrumentos: hoja de registro, SEQ, SUS, consentimiento | Listos (abajo) |
 | Versión desplegada para las sesiones | [https://13-185-1-92.sslip.io](https://13-185-1-92.sslip.io) |
 | Evaluación heurística del equipo sobre el producto final | Hecha el 13/11/2026 (sección 4) |
-| Sesión con un traductor profesional (P5, el PO) | Pendiente |
+| Sesión con un traductor profesional (P5, el PO) | **Ejecutada el 14/11/2026** con el mismo cuestionario (sección 3) |
 
 ## 2. Ajustes al protocolo para el producto final
 
@@ -224,52 +224,78 @@ SEQ promedio de P4: **4,6** de 7.
 - *Qué cambiaría:* «Añadiría la opción de poder aprobar todas las traducciones de un panel en un solo botón».
 - *¿La usaría?* «Sí, es una herramienta que sirve mucho para traducciones iniciales y, en mi caso, de realizarlo como algo no profesional, ahorra bastante tiempo y reúne varias herramientas en la misma web».
 
+**Sesión con el PO del 14 de noviembre de 2026** (P5), con el mismo cuestionario y en las mismas condiciones que P3 y P4. Como establece el [protocolo](Sprint-2#protocolo-de-pruebas-de-usabilidad), el PO participó en la definición y en las reviews del producto, así que sus resultados se analizan aparte.
+
+| Campo | Valor |
+|---|---|
+| Participante | P5: el Product Owner, traductor profesional (perfil «traductor profesional») |
+| Versión probada | La desplegada en https://13-185-1-92.sslip.io |
+| Material | Una página de manga en inglés para traducir al español |
+
+| Tarea | Resultado | Tiempo | SEQ | Observación del participante |
+|---|---|---:|---:|---|
+| T1 — Crear el álbum y cargar la página | Sin ayuda | 15 s | 2 | — |
+| T2 — Procesar la página e identificar lo mal leído | Sin ayuda | 25 s | 4 | «Algunas palabras de otros idiomas no se detectan bien» |
+| T3 — Corregir un texto | Sin ayuda | 20 s | 5 | — |
+| T4 — Traducir y editar una traducción | Sin ayuda | 15 s | 4 | — |
+| T5 — Aprobar la página | Sin ayuda | 25 s | 4 | — |
+| T6 — Archivar el álbum y encontrarlo | Sin ayuda | 8 s | 2 | — |
+| T7 — Limpiar y maquetar la página | Sin ayuda | 25 s | 6 | — |
+| T8 — Descargar el PNG y el DOCX | Sin ayuda | 15 s | 4 | — |
+
+SEQ promedio de P5: **3,9** de 7.
+
+**SUS de P5:** respuestas 4, 2, 4, 3, 4, 2, 2, 3, 5, 2 → (14 + 13) × 2,5 = **67,5**.
+
+**Respuestas abiertas de P5:**
+- *Lo más difícil:* «Hacer el proceso completo de exportación».
+- *Qué cambiaría:* «Que sea un poco más intuitiva y la misma página me guíe».
+- *¿La usaría?* «Sí, me facilita y me evita tener que usar varias aplicaciones a la vez y todo está en una sola página».
+
 Los nombres de los participantes los conserva el equipo y no se publican.
 
-**Resumen de métricas (cuatro participantes):**
+**Resumen de métricas (cinco participantes; el PO, aparte):**
 
-| Métrica | Meta del protocolo | Resultado | ¿Cumple? |
-|---|---|---|---|
-| Éxito sin ayuda en T1 | ≥ 80 % | 2 de 4 (50 %): P1 y P2 necesitaron ayuda en el piloto; P3 y P4 no | No |
-| Éxito sin ayuda en T2 a T8 | ≥ 80 % por tarea | 14 de 14 (P3 y P4, 100 %) | Sí |
-| Tiempo por tarea | Menor que el máximo (2 a 5 min) | 7 s a 2 min | Sí |
-| Errores por tarea | ≤ 1 | 0 (P1 y P2); P3 y P4 no reportaron errores | Sí |
-| Facilidad percibida (SEQ) | Promedio ≥ 5,5 | **4,3** (P3: 3,9; P4: 4,6). Por tarea: T1 2,5 · T2 5,5 · T3 5 · T4 4,5 · T5 4,5 · T6 2,5 · T7 6 · T8 3,5 | No |
-| Satisfacción general (SUS) | ≥ 68 | Promedio **81,3** (P3: 80; P4: 82,5) | Sí |
-| Satisfacción del piloto | — | 5 de 5 (P1 y P2) | — |
+| Métrica | Meta del protocolo | Usuarios nuevos (P1 a P4) | PO (P5) | ¿Cumple? |
+|---|---|---|---|---|
+| Éxito sin ayuda en T1 | ≥ 80 % | 2 de 4 (50 %): P1 y P2 necesitaron ayuda en el piloto; P3 y P4 no | Sin ayuda | No (3 de 5 en total, 60 %) |
+| Éxito sin ayuda en T2 a T8 | ≥ 80 % por tarea | 14 de 14 (P3 y P4, 100 %) | 7 de 7 | Sí |
+| Tiempo por tarea | Menor que el máximo (2 a 5 min) | 7 s a 2 min | 8 s a 25 s | Sí |
+| Errores por tarea | ≤ 1 | 0 (P1 y P2); P3 y P4 no reportaron errores | No reportó errores | Sí |
+| Facilidad percibida (SEQ) | Promedio ≥ 5,5 | **4,3** (P3: 3,9; P4: 4,6). Por tarea: T1 2,5 · T2 5,5 · T3 5 · T4 4,5 · T5 4,5 · T6 2,5 · T7 6 · T8 3,5 | **3,9** | No. Con el PO, 4,1; por tarea: T1 2,3 · T2 5 · T3 5 · T4 4,3 · T5 4,3 · T6 2,3 · T7 6 · T8 3,7 |
+| Satisfacción general (SUS) | ≥ 68 | Promedio **81,3** (P3: 80; P4: 82,5) | **67,5** | Sí en usuarios nuevos; el PO queda a 0,5 puntos de la meta. Con el PO, 76,7 |
+| Satisfacción del piloto | — | 5 de 5 (P1 y P2) | — | — |
 
 ## 3b. Análisis de resultados
 
 | Hipótesis | Evidencia | Resultado |
 |---|---|---|
-| H1 — 80 % crea el álbum y carga sin ayuda en < 3 min | 2 de 4 sin ayuda (P3 y P4 sí; el piloto no); todos en ≤ 2 min; SEQ de T1 = 2,5 (la más baja junto con T6) | **No se cumple**: con la versión final mejoró (2 de 2), pero el total queda en 50 % |
-| H2 — Se identifican las regiones por revisar | P3 (30 s) y P4 (20 s) lo lograron y señalaron lo que el OCR leyó mal: textos largos y onomatopeyas fuera de los globos | Se cumple |
-| H3 — El resaltado cruzado evita corregir la región equivocada | P3 y P4 corrigieron sin errores en 15 s y 10 s | Se cumple |
+| H1 — 80 % crea el álbum y carga sin ayuda en < 3 min | 2 de 4 usuarios nuevos sin ayuda (P3 y P4 sí; el piloto no) y el PO también sin ayuda; todos en ≤ 2 min; SEQ de T1 = 2,3 con el PO (la más baja junto con T6) | **No se cumple**: con la versión final mejoró (3 de 3), pero el total queda en 60 % |
+| H2 — Se identifican las regiones por revisar | P3 (30 s), P4 (20 s) y el PO (25 s) lo lograron y señalaron lo que el OCR leyó mal: textos largos, onomatopeyas fuera de los globos y palabras en otros idiomas | Se cumple |
+| H3 — El resaltado cruzado evita corregir la región equivocada | P3, P4 y el PO corrigieron sin errores en 15 s, 10 s y 20 s | Se cumple |
 | H4 — Se edita menos de la mitad de las traducciones | No se midió el número de traducciones editadas | Sin datos |
-| H5 — Aprobar una página en < 3 min | 20 s (P3) y 17 s (P4); P4 pidió aprobar todo con un botón | Se cumple |
-| H6 — Se entiende que archivar no borra | P3 (10 s, SEQ 2) y P4 (7 s, SEQ 3) archivaron y encontraron el álbum | Se cumple con fricción |
-| H7 — Limpiar y maquetar sin ayuda | P3 (20 s, SEQ 5) y P4 (20 s, SEQ 7): la tarea mejor valorada | Se cumple |
-| H8 — Se distinguen DOCX y PNG | Ambos descargaron los dos formatos (10 s y 24 s), pero con SEQ 4 y 3; a P4 le costó familiarizarse con la exportación DOCX | Se cumple con fricción |
+| H5 — Aprobar una página en < 3 min | 20 s (P3), 17 s (P4) y 25 s (PO); P4 pidió aprobar todo con un botón | Se cumple |
+| H6 — Se entiende que archivar no borra | P3 (10 s, SEQ 2), P4 (7 s, SEQ 3) y el PO (8 s, SEQ 2) archivaron y encontraron el álbum | Se cumple con fricción |
+| H7 — Limpiar y maquetar sin ayuda | P3 (20 s, SEQ 5), P4 (20 s, SEQ 7) y el PO (25 s, SEQ 6): la tarea mejor valorada | Se cumple |
+| H8 — Se distinguen DOCX y PNG | Los tres descargaron los dos formatos (10 s, 24 s y 15 s), pero con SEQ 4, 3 y 4; a P4 le costó familiarizarse con la exportación DOCX y el PO la señaló como lo más difícil | Se cumple con fricción |
 
 **Hallazgos de usuarios:**
 
 | # | Hallazgo | Participantes | Gravedad (1 a 4) | Decisión |
 |---|---|---|---:|---|
-| H-1 | Crear el álbum y cargar la primera página no es evidente a la primera (ayuda en el piloto, SEQ 2 y 3) | P1, P2, P3, P4 | 3 | Mitigado con el manual (capítulos 4 y 5). Propuesta Sprint 4: HU «Asistente del primer álbum» que encadene crear álbum y cargar páginas en un solo paso |
+| H-1 | Crear el álbum y cargar la primera página no es evidente a la primera (ayuda en el piloto, SEQ 2, 3 y 2). El PO pide que la aplicación sea «un poco más intuitiva» y que «la misma página me guíe» | P1, P2, P3, P4, P5 | 3 | Mitigado con el manual (capítulos 4 y 5). Propuesta Sprint 4: HU «Asistente del primer álbum» que encadene crear álbum y cargar páginas en un solo paso y guíe al usuario por el flujo |
 | H-2 | Los textos largos «no se traducen completos». La traducción con Gemini no recorta el texto (una respuesta incompleta falla entera), así que lo observado es que la traducción **no cabe en la caja** y la imagen la recorta («El texto no cabe»), igual que el hallazgo U4 | P3 | 3 | El editor ya avisa y permite ampliar la caja o fijar un tamaño menor. Propuesta Sprint 4: HU «Ajustar automáticamente la caja al texto traducido» |
-| H-3 | Archivar y encontrar el álbum archivado se percibe difícil (SEQ 2 y 3) | P3, P4 | 2 | Propuesta Sprint 4: mostrar un enlace a «Archivados» en el aviso de archivado |
+| H-3 | Archivar y encontrar el álbum archivado se percibe difícil (SEQ 2, 3 y 2) | P3, P4, P5 | 2 | Propuesta Sprint 4: mostrar un enlace a «Archivados» en el aviso de archivado |
 | H-4 | El OCR a veces no detecta las onomatopeyas que están fuera de los globos | P4 | 2 | Ya tiene solución en la interfaz: **Añadir región** (HU-85) para dibujarlas a mano; el manual lo explica (capítulos 6 y 12) |
 | H-5 | Aprobar región por región se hace largo; se pide aprobar todas las traducciones de la página con un botón | P4 | 2 | Hoy existe «Aprobar y pasar a la siguiente» con Ctrl+Enter. La aprobación una a una es deliberada (HU-19: revisión humana de cada texto). Propuesta Sprint 4: HU «Aprobar todas las traducciones revisadas», con confirmación |
-| H-6 | Exportar se percibe poco fácil (SEQ de T8 = 3,5); a P4 le costó familiarizarse con la exportación a DOCX | P3, P4 | 2 | El manual la explica paso a paso (capítulo 9). Propuesta Sprint 4: descargar desde el aviso «Lista para descargar» sin volver a la página |
+| H-6 | Exportar se percibe poco fácil (SEQ de T8 = 3,7); a P4 le costó familiarizarse con la exportación a DOCX y el PO la señaló como lo más difícil («el proceso completo de exportación») | P3, P4, P5 | 2 | El manual la explica paso a paso (capítulo 9). Propuesta Sprint 4: descargar desde el aviso «Lista para descargar» sin volver a la página |
+| H-7 | El OCR lee mal algunas palabras en otros idiomas dentro del texto en inglés | P5 | 2 | Se corrigen a mano en la lista de regiones antes de traducir (T3, que el PO completó en 20 s); el manual lo explica (capítulo 6) |
 
-- **Satisfacción alta:** SUS promedio de 81,3 (80 y 82,5) y 5 de 5 en el piloto. P3 dice que usaría PaneLingo porque «integra bien todas las aplicaciones que usamos los traductores día a día», y P4, traductor aficionado, porque «ahorra bastante tiempo y reúne varias herramientas en la misma web». Los participantes del piloto la describen como intuitiva y rápida.
+- **Satisfacción alta:** SUS promedio de 81,3 (80 y 82,5) y 5 de 5 en el piloto. P3 dice que usaría PaneLingo porque «integra bien todas las aplicaciones que usamos los traductores día a día», y P4, traductor aficionado, porque «ahorra bastante tiempo y reúne varias herramientas en la misma web». El PO, traductor profesional, también la usaría porque le evita «usar varias aplicaciones a la vez». Los participantes del piloto la describen como intuitiva y rápida.
+- **El PO, más exigente:** su SUS (67,5) queda justo por debajo de la meta y es el más bajo de los tres; le resta sobre todo la pregunta 7 («la mayoría aprendería a usarla rápido», 2 de 5). Coincide con los usuarios nuevos en los puntos débiles (crear el álbum, archivar y exportar) y pide más guía dentro de la propia página.
 - **Petición atendida:** la IA para detectar y editar el texto, que pidió P2 en el piloto, se entregó después: OCR y traducción en el Sprint 2, y limpieza y maquetación en el Sprint 3.
 
-**Limitaciones:** cuatro participantes en lugar de cinco; falta el perfil de traductor profesional. El piloto cubrió solo T1 con una versión anterior. Las sesiones de P3 y P4 fueron sin moderador, así que los tiempos son los que ellos reportaron y no se observaron errores ni ayudas. Ninguna SEQ de P3 pasa de 5, por lo que pudo haber usado una escala de 1 a 5; P4 sí usó la escala completa (de 3 a 7). Hoja de registro para el participante pendiente:
-
-| Participante | Perfil | Fecha | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | Ayudas | SUS |
-|---|---|---|---|---|---|---|---|---|---|---|---:|---:|
-| P5 | Traductor profesional (PO) | | | | | | | | | | | |
+**Limitaciones:** se completaron los cinco participantes, pero el traductor profesional es el PO, que conoce el producto; por eso sus resultados se presentan aparte. El piloto cubrió solo T1 con una versión anterior. Las sesiones de P3, P4 y P5 fueron sin moderador, así que los tiempos son los que ellos reportaron y no se observaron errores ni ayudas. Ninguna SEQ de P3 pasa de 5, por lo que pudo haber usado una escala de 1 a 5; P4 y P5 sí usaron valores por encima de 5.
 
 **Cálculo del SUS:** en las preguntas impares se resta 1 a la respuesta; en las pares, se resta la respuesta de 5. La suma se multiplica por 2,5 y da un puntaje de 0 a 100 (meta ≥ 68).
 
@@ -287,12 +313,12 @@ Antes de las sesiones, el equipo recorrió todo el flujo con la cuenta de prueba
 
 ## 5. Conclusiones
 
-1. **PaneLingo es eficiente y satisface:** con la versión final, los dos participantes completaron las 8 tareas sin ayuda, cada una en menos de 30 segundos, con un SUS promedio de 81,3 (por encima del promedio de la industria, 68). El piloto dio la mejor calificación de satisfacción. La facilidad percibida (SEQ 4,3) queda por debajo de la meta de 5,5: las tareas se logran, pero no todas se sienten fáciles.
+1. **PaneLingo es eficiente y satisface:** con la versión final, los tres participantes (P3, P4 y el PO) completaron las 8 tareas sin ayuda, cada una en menos de 30 segundos. Los usuarios nuevos dieron un SUS promedio de 81,3 (por encima del promedio de la industria, 68) y el PO, 67,5, en el límite de la meta. El piloto dio la mejor calificación de satisfacción. La facilidad percibida (SEQ 4,1 con el PO) queda por debajo de la meta de 5,5: las tareas se logran, pero no todas se sienten fáciles.
 2. **El primer paso y el archivado son los puntos débiles:** crear el álbum y cargar la primera página costó ayuda en el piloto, y junto con archivar fue la tarea peor valorada (SEQ 2,5 ambas). Con la versión final, los dos participantes la completaron sin ayuda. Se mitigó con el manual de usuario y queda propuesto un asistente del primer álbum para un Sprint 4.
 3. **Las traducciones largas necesitan más espacio:** el texto traducido no cabe en globos pequeños y se recorta en la imagen. El editor ya lo avisa y permite ajustarlo; el ajuste automático de la caja queda como HU de un Sprint 4.
 4. La evaluación heurística del equipo encontró cinco problemas (U1 a U5); los sencillos se corrigieron antes de la entrega, entre ellos el fondo blanco detrás del texto que la limpieza no puede borrar (U5).
 5. **Peticiones para un Sprint 4:** aprobar todas las traducciones revisadas de una vez y detectar mejor las onomatopeyas fuera de los globos (hoy se añaden a mano con «Añadir región»).
-6. Para cerrar la validación falta una sesión con un traductor profesional, idealmente el PO.
+6. **El PO valida el producto y pide guía:** como traductor profesional lo usaría porque reúne en una sola página lo que hoy hace con varias aplicaciones. Su principal petición, que la página guíe el flujo, refuerza el asistente del primer álbum propuesto para el Sprint 4, y su mayor dificultad, la exportación, coincide con H-6.
 
 # Manual de usuario
 
@@ -454,7 +480,7 @@ La estrategia, la matriz HU → CA → CP → prueba y cómo reproducir la ejecu
 | Desarrollo de código | Demo de las 13 HU del Sprint 3 sobre la versión desplegada | [Desarrollo del producto final](#desarrollo-del-producto-final) |
 | Despliegue | Acceso a la URL pública, arquitectura y procedimiento | [Despliegue](#despliegue-de-la-aplicación) |
 | Caso de negocio | Viabilidad técnica y operativa, costo-beneficio (69 % menos de tiempo por página), costos a escala, sensibilidad y conclusión | [Caso de negocio](#caso-de-negocio) |
-| Pruebas de usabilidad | Cuatro participantes, SUS promedio de 81,3, H1 sin cumplir y propuestas del Sprint 4 | [Resultados de usabilidad](#resultados-de-las-pruebas-de-usabilidad) |
+| Pruebas de usabilidad | Cinco participantes (el PO, aparte), SUS promedio de 81,3 en usuarios nuevos y 67,5 del PO, H1 sin cumplir y propuestas del Sprint 4 | [Resultados de usabilidad](#resultados-de-las-pruebas-de-usabilidad) |
 | Manual de usuario | Demostración interactiva del manual con la aplicación abierta | [Manual de usuario](#manual-de-usuario) |
 
 ## Ceremonias del sprint
