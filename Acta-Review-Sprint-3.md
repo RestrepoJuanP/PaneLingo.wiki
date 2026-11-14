@@ -10,7 +10,8 @@
 | Modalidad | Videollamada por Google Meet, grabada para el formulario del docente |
 | Duración | 7 min 4 s |
 | Asistentes | Tomás Sepúlveda Franco (Scrum Master), Andrés Vélez (Tech Lead), Sebastián Salazar, Simón Mazo Gómez y Juan Pablo Restrepo (equipo de desarrollo) |
-| Grabación | [Review del Sprint 3 en YouTube](https://youtu.be/_Mbw2RPnL88) |
+| **Video final de la review** | [PaneLingo — Review del Sprint 3 (9:38, 1080p60)](https://www.youtube.com/watch?v=9VEO22EdJfU): apertura con el problema, la solución y la comparación con el mercado; la grabación del equipo; la demo sobre la versión desplegada y los resultados |
+| Grabación original | [Videollamada del 12/11/2026 (7:04)](https://youtu.be/_Mbw2RPnL88) |
 | Evidencia | Transcripción conservada por el equipo; coordinación en el [registro del Sprint 3](Registro-de-coordinación-Sprint-3) |
 
 ## Objetivo del sprint

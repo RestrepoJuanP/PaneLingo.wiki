@@ -456,7 +456,8 @@ La estrategia, la matriz HU → CA → CP → prueba y cómo reproducir la ejecu
 | Fecha | 12 de noviembre de 2026 |
 | Modalidad | Videollamada grabada por los cinco integrantes, tipo *pitch* |
 | Duración | 7 min 4 s |
-| Grabación | [Review del Sprint 3 en YouTube](https://youtu.be/_Mbw2RPnL88) |
+| **Video final de la review** | [PaneLingo — Review del Sprint 3 (9:38, 1080p60)](https://www.youtube.com/watch?v=9VEO22EdJfU): apertura con el problema, la solución y la comparación con el mercado; la grabación del equipo; la demo sobre la versión desplegada y los resultados |
+| Grabación original | [Videollamada del 12/11/2026 (7:04)](https://youtu.be/_Mbw2RPnL88) |
 | Acta | [Acta de la Review del Sprint 3](Acta-Review-Sprint-3) |
 | Transcripción | Conservada por el equipo; el resumen está abajo |
 

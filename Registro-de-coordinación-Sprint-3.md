@@ -8,7 +8,7 @@
 | Sprint | 3 |
 | Periodo | 22 de octubre al 13 de noviembre de 2026 |
 | Canal | Chat de WhatsApp del equipo, videollamada de la review y pull requests en GitHub |
-| Evidencia | Exportación del chat conservada por el equipo; historial de issues y PR en GitHub; [grabación de la review](https://youtu.be/_Mbw2RPnL88) |
+| Evidencia | Exportación del chat conservada por el equipo; historial de issues y PR en GitHub; [grabación de la review](https://youtu.be/_Mbw2RPnL88) y [video final](https://www.youtube.com/watch?v=9VEO22EdJfU) |
 
 Como en los sprints anteriores, el equipo no celebró dailies sincrónicas: la coordinación se hizo de forma asíncrona por el chat y por los pull requests. Este registro resume lo relevante para el seguimiento del sprint; los datos personales del chat no se publican.
 
