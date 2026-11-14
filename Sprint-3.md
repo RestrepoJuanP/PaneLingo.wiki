@@ -45,7 +45,7 @@ La pregunta es si el producto, tal como se planteó, se puede construir y operar
 | Uso por el público objetivo | El flujo se recorre sin conocimientos técnicos; el [manual de usuario](#manual-de-usuario) cubre cada función con capturas. Los resultados de usabilidad se consignan en la [sección correspondiente](#resultados-de-las-pruebas-de-usabilidad) |
 | Operación diaria | Un solo servidor con `docker compose`: actualizar es `git pull` y `docker compose up -d --build`. Las migraciones se aplican solas al arrancar |
 | Soporte | Un desarrollador a medio tiempo (presupuestado en 4.2) atiende incidencias; la CI impide publicar código que no pase las pruebas |
-| Continuidad | Datos en un volumen persistente con copia diaria automática; el procedimiento de restauración está en [Despliegue en AWS](Sprint-3-Despliegue#copias-de-seguridad-y-restauración) |
+| Continuidad | Datos en un volumen persistente con copia diaria automática; el procedimiento de restauración está en [Despliegue en AWS](Sprint-3-Despliegue#6-copias-de-seguridad-y-restauración) |
 | Cumplimiento | Las imágenes son privadas y aisladas por propietario; las claves viven solo en variables de entorno. Ver el riesgo R14 de privacidad más abajo |
 
 ### 6.3 Análisis costo-beneficio
@@ -117,7 +117,7 @@ La evaluación del Sprint 2 pidió incluir riesgos de privacidad y planes de con
 | R14 | Tratamiento de datos personales sin cumplir la Ley 1581 de 2012 (*habeas data*): correos, nombres y obras de los clientes | Posible / crítico | Política de tratamiento de datos y aviso de privacidad antes del lanzamiento; mínimo de datos (nombre y correo); aislamiento por propietario probado en cada vista | Notificar a la SIC y a los afectados en los plazos de ley, revocar sesiones y rotar claves |
 | R15 | Envío de páginas a proveedores de IA fuera de Colombia | Muy probable / moderado | Informarlo en los términos; usar los planes de pago, que no entrenan con los datos del cliente | Cambiar de proveedor gracias al adaptador, sin tocar el resto del código |
 | R1 / R4 | Proveedor de OCR o de IA caído o con cambio de condiciones | Muy probable / marginal | Adaptadores, tiempo de espera y «Reintentar» en la interfaz | Activar el proveedor alterno; mientras tanto, el traductor puede escribir el texto a mano |
-| R10 | Pérdida de datos | Poco probable / crítico | Volumen persistente con copia diaria automática y retención de siete días | Restaurar la última copia (procedimiento en [Despliegue](Sprint-3-Despliegue#copias-de-seguridad-y-restauración)) |
+| R10 | Pérdida de datos | Poco probable / crítico | Volumen persistente con copia diaria automática y retención de siete días | Restaurar la última copia (procedimiento en [Despliegue](Sprint-3-Despliegue#6-copias-de-seguridad-y-restauración)) |
 | R13 | Falta de financiación | Posible / crítico | Piloto de bajo costo (COP 81.700 al mes) para validar la adopción antes de invertir | Precio de COP 35.000 y menor pauta: el equilibrio baja a 152 clientes |
 
 ### 6.5 Conclusión
@@ -429,6 +429,7 @@ La estrategia, la matriz HU → CA → CP → prueba y cómo reproducir la ejecu
 | Modalidad | Videollamada grabada por los cinco integrantes, tipo *pitch* |
 | Duración | 7 min 4 s |
 | Grabación | [Review del Sprint 3 en YouTube](https://youtu.be/_Mbw2RPnL88) |
+| Acta | [Acta de la Review del Sprint 3](Acta-Review-Sprint-3) |
 | Transcripción | Conservada por el equipo; el resumen está abajo |
 
 **Contenido del video:**

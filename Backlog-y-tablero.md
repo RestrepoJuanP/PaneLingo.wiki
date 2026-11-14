@@ -10,10 +10,16 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 | Todas las historias y bugs | [Issues del repositorio](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue) |
 | Sprint 1 cerrado | [Hito Sprint 1](https://github.com/RestrepoJuanP/PaneLingo/milestone/1?closed=1) |
 | Sprint 2 cerrado | [Hito Sprint 2](https://github.com/RestrepoJuanP/PaneLingo/milestone/2?closed=1) |
-| Sprint 3 | [Issues con la etiqueta «Sprint 3»](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3A%22Sprint+3%22) |
+| Sprint 3 cerrado | [Hito Sprint 3](https://github.com/RestrepoJuanP/PaneLingo/milestone/3?closed=1) |
 | Bugs registrados | [Issues con la etiqueta `bug`](https://github.com/RestrepoJuanP/PaneLingo/issues?q=is%3Aissue+label%3Abug) |
 
 ## Capturas del tablero
+
+**Al cierre del Sprint 3 (13/11/2026):** 55 ítems en *Done*; en *Todo* solo queda ADR-003, a la espera de la aprobación formal del PO. El hito del Sprint 3 quedó cerrado con sus 20 ítems.
+
+![Tablero al cierre del Sprint 3](images/sprint-3/tablero-cierre-sprint-3.jpg)
+
+![Hito Sprint 3 cerrado](images/sprint-3/hito-sprint-3-cerrado.jpg)
 
 **Al cierre del Sprint 2 (28/10/2026):** las 14 historias del sprint en *Done*, el hito cerrado al 100 % y, en *Todo*, las historias del Sprint 3 y los bugs pendientes.
 
@@ -33,7 +39,7 @@ El backlog de PaneLingo se gestiona en GitHub: cada historia de usuario y cada b
 - **Contenido de cada historia:** la historia de usuario, sus criterios de aceptación en formato Dado / cuando / entonces, sus casos de prueba, la definición de listo y la definición de terminado.
 - **Campos del tablero:** estado (*Todo*, *In progress*, *Done*), talla (*Size*: S, M, L, XL) y responsable.
 - **Etiquetas:** la épica (EP-01 a EP-08) y el sprint planificado (Sprint 1, 2 o 3). Los documentos de decisión, como el ADR-003, llevan además la etiqueta `documentation`.
-- **Hitos:** cada sprint se cierra con su hito. El del Sprint 1 está cerrado con sus 10 historias y sus 2 bugs, y el del Sprint 2 con sus 14 historias.
+- **Hitos:** cada sprint se cierra con su hito. El del Sprint 1 está cerrado con sus 10 historias y sus 2 bugs, el del Sprint 2 con sus 14 historias y el del Sprint 3 con sus 13 historias entregadas, la descartada (HU-91) y 6 bugs.
 
 ## Estado al cierre del Sprint 1
 

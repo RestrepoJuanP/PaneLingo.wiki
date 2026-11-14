@@ -47,6 +47,7 @@
 - [Manual de usuario](Manual-de-usuario)
 - [Ceremonias](Ceremonias)
   - [Coordinación — Sprint 3](Registro-de-coordinación-Sprint-3)
+  - [Review — Sprint 3](Acta-Review-Sprint-3)
 
 **Proyecto**
 - [Aplicación desplegada](https://13-185-1-92.sslip.io)

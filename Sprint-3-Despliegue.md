@@ -106,11 +106,11 @@ Variables obligatorias de `.env`:
 
 | Variable | Ejemplo | Para qué |
 |---|---|---|
-| `SITE_ADDRESS` | `3-15-20-10.sslip.io` | Dominio del certificado HTTPS |
+| `SITE_ADDRESS` | `13-185-1-92.sslip.io` | Dominio del certificado HTTPS |
 | `DJANGO_SECRET_KEY` | 50 caracteres aleatorios | Firma de sesiones y enlaces |
 | `DJANGO_DEBUG` | `False` | Nunca `True` en producción |
-| `DJANGO_ALLOWED_HOSTS` | `3-15-20-10.sslip.io` | Hosts aceptados |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://3-15-20-10.sslip.io` | Formularios POST detrás del proxy |
+| `DJANGO_ALLOWED_HOSTS` | `13-185-1-92.sslip.io` | Hosts aceptados |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://13-185-1-92.sslip.io` | Formularios POST detrás del proxy |
 | `DJANGO_SECURE_PROXY` | `True` | Cookies seguras y detección de HTTPS |
 | `OCR_PROVIDER`, `AZURE_VISION_ENDPOINT`, `AZURE_VISION_KEY` | `azure`, … | OCR real |
 | `TRANSLATION_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL` | `gemini`, … | Traducción real |
