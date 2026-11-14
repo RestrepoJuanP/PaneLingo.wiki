@@ -92,8 +92,8 @@ El piloto cuesta una cuarta parte de lo presupuestado porque aún no usa base de
 | Piloto | 30 | 81.700 | 101.400 | 756.300 | −3.056.800 |
 | Lanzamiento | 181 | 319.200 | 611.800 | 4.563.000 | 2.000 (equilibrio) |
 | Primer año | 425 | 319.200 | 1.436.500 | 10.714.250 | 5.328.550 |
-| Crecimiento | 1.000 | 1.200.000 ** | 3.380.000 | 25.210.000 | 17.000.000 |
-| Escala | 5.000 | 4.800.000 ** | 16.900.000 | 126.050.000 | 100.720.000 *** |
+| Crecimiento | 1.000 | 1.200.000 \*\* | 3.380.000 | 25.210.000 | 17.000.000 |
+| Escala | 5.000 | 4.800.000 \*\* | 16.900.000 | 126.050.000 | 100.720.000 \*\*\* |
 
 El margen descuenta, en todos los escenarios, los costos fijos no tecnológicos de 4.2 (soporte, contabilidad, facturación y pauta: COP 3.630.000 al mes). \*\* Servidores redundantes, base de datos con réplica y almacenamiento de objetos. \*\*\* A esta escala se suma un equipo de soporte de tres personas (unos COP 8 millones al mes), que deja el margen en unos COP 92,7 millones.
 
@@ -314,7 +314,7 @@ Antes de las sesiones, el equipo recorrió todo el flujo con la cuenta de prueba
 ## 5. Conclusiones
 
 1. **PaneLingo es eficiente y satisface:** con la versión final, los tres participantes (P3, P4 y el PO) completaron las 8 tareas sin ayuda, cada una en menos de 30 segundos. Los usuarios nuevos dieron un SUS promedio de 81,3 (por encima del promedio de la industria, 68) y el PO, 67,5, en el límite de la meta. El piloto dio la mejor calificación de satisfacción. La facilidad percibida (SEQ 4,1 con el PO) queda por debajo de la meta de 5,5: las tareas se logran, pero no todas se sienten fáciles.
-2. **El primer paso y el archivado son los puntos débiles:** crear el álbum y cargar la primera página costó ayuda en el piloto, y junto con archivar fue la tarea peor valorada (SEQ 2,5 ambas). Con la versión final, los dos participantes la completaron sin ayuda. Se mitigó con el manual de usuario y queda propuesto un asistente del primer álbum para un Sprint 4.
+2. **El primer paso y el archivado son los puntos débiles:** crear el álbum y cargar la primera página costó ayuda en el piloto, y junto con archivar fue la tarea peor valorada (SEQ 2,3 ambas, con el PO). Con la versión final, los tres participantes la completaron sin ayuda. Se mitigó con el manual de usuario y queda propuesto un asistente del primer álbum para un Sprint 4.
 3. **Las traducciones largas necesitan más espacio:** el texto traducido no cabe en globos pequeños y se recorta en la imagen. El editor ya lo avisa y permite ajustarlo; el ajuste automático de la caja queda como HU de un Sprint 4.
 4. La evaluación heurística del equipo encontró cinco problemas (U1 a U5); los sencillos se corrigieron antes de la entrega, entre ellos el fondo blanco detrás del texto que la limpieza no puede borrar (U5).
 5. **Peticiones para un Sprint 4:** aprobar todas las traducciones revisadas de una vez y detectar mejor las onomatopeyas fuera de los globos (hoy se añaden a mano con «Añadir región»).
@@ -439,9 +439,11 @@ La estrategia, la matriz HU → CA → CP → prueba y cómo reproducir la ejecu
 | «Completado» exige páginas maquetadas | ADR-003, P1-bis (decisión del PO pendiente) |
 | Cambiar el tipo globo/narración sin reprocesar | ADR-003, P10 |
 | Ajuste automático de la caja al texto traducido | Hallazgo U4 |
-| Asistente del primer álbum (crear y cargar en un paso) | Usabilidad, hallazgo H-1 |
+| Asistente del primer álbum (crear y cargar en un paso, con guía en la propia página) | Usabilidad, hallazgo H-1 |
+| Enlace a «Archivados» en el aviso de archivado | Usabilidad, hallazgo H-3 |
 | Aprobar todas las traducciones revisadas de una página | Usabilidad, hallazgo H-5 |
 | Mejor detección de onomatopeyas fuera de los globos | Usabilidad, hallazgo H-4 |
+| Descargar desde el aviso «Lista para descargar» | Usabilidad, hallazgo H-6 |
 | Envío real de correo de recuperación (proveedor transaccional) | Fuera del MVP; presupuestado en 4.2 |
 | PostgreSQL y almacenamiento de objetos para escalar | Sección 6.3, costos a escala |
 

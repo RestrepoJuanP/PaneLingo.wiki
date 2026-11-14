@@ -748,21 +748,21 @@ A continuación se muestran diferentes flujos propuestos y probados en el desarr
 ### Pantalla de Menú Principal
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/833a70f6-c835-448f-ad3a-f9efedff45d8" />
 
-## Flujo de creación de album y subida de páginas, visualización y eliminación de album
+## Flujo de creación de álbum y subida de páginas, visualización y eliminación de álbum
 
 ### Pantalla de Menú Principal
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/e735f024-d3d8-4d34-b7cc-977014fa1d92" />
 
-### Pantalla de creación de album
+### Pantalla de creación de álbum
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/268a4102-cc5d-4879-8804-41e6bfd51c26" />
 
-### Visualización de albumes 
+### Visualización de álbumes
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
 
-### Visualización de páginas del album 
+### Visualización de páginas del álbum
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/28dc50fd-6897-4f5f-8793-de23f4d99d7c" />
 
-### Eliminación de album
+### Eliminación de álbum
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/ae02161a-4380-4823-88d9-f35f74968d87" />
 
 ## Flujo de subida individual de páginas, revisión y edición de traducción y guardado de progreso 
@@ -770,16 +770,16 @@ A continuación se muestran diferentes flujos propuestos y probados en el desarr
 ### Pantalla principal de subida y escaneo de páginas 
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/70c315b6-92aa-4c0b-b462-08dc8bcc2158" />
 
-### Pantalla de visualización de albumes 
+### Pantalla de visualización de álbumes
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/718df2e1-ad9f-4782-a313-ae91317896c9" />
 
-### Pantalla de visualización de información de album, páginas y progreso individual de cada una
+### Pantalla de visualización de información de álbum, páginas y progreso individual de cada una
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/39b93226-05fc-460c-a1b1-19a49d0e156a" />
 
 ### Pantalla de edición de página con traducción previa con IA
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/ddcb8454-cb23-4583-92c5-736a66f7a462" />
 
-### Pantalla de revisión general del album
+### Pantalla de revisión general del álbum
 <img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/7724436e-573d-4567-8664-4198e83099fd" />
 
 ## Acuerdos con el Product Owner
@@ -793,3 +793,5 @@ El Product Owner aceptó el diseño y el enfoque del producto, con tres mejoras:
 3. **Traducción sin selector de estilo.** No pedir un tipo o estilo de traducción: un único bloque en el que la IA lea el contexto de la página y traduzca de forma lineal.
 
 La tercera ya se aplicó: el formulario de creación de álbum omite el estilo de traducción del mockup, y la historia [HU-16](https://github.com/RestrepoJuanP/PaneLingo/issues/16) la recoge como criterio. Las dos primeras implican editar la imagen, que el alcance del MVP deja fuera; quedan para una épica posterior.
+
+> **Actualización del Sprint 3.** La épica EP-08 Edición de imagen atendió ambas mejoras: la página limpia, sin el texto original, se genera en una capa aparte ([HU-88](https://github.com/RestrepoJuanP/PaneLingo/issues/88)), y la maquetación ofrece fuentes de cómic gratuitas con licencia SIL OFL ([HU-87](https://github.com/RestrepoJuanP/PaneLingo/issues/87) y [HU-89](https://github.com/RestrepoJuanP/PaneLingo/issues/89)). Subir fuentes propias con licencia no se implementó.

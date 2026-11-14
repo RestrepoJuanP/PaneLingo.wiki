@@ -344,7 +344,9 @@ artefacto temporal.
 
 La trazabilidad está completa para los 74 CP funcionales del Sprint 3 y para
 las seis regresiones de cierre. Las 678 pruebas finalizaron correctamente, la
-cobertura local es del 97 % y el Quality Gate quedó 7/7 en verde. Las
+cobertura local es del 97 % y el Quality Gate quedó 7/7 en verde. Con las 12
+pruebas del cierre (ver la actualización del 13 de noviembre al inicio), la
+suite de `main` suma **690 pruebas**, todas en verde. Las
 partes interactivas de CP-89.2, CP-89.3, CP-89.6 y CP-89.8 se verificaron a
 mano el 11/11/2026 con resultado correcto. Quedan pendientes la validación de
 HU-88 con páginas reales, la comprobación manual de CP-90.3 sobre la versión
